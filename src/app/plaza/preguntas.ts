@@ -66,7 +66,7 @@ export const PREGUNTAS: Pregunta[] = [
   {
     id: "cuando",
     texto: "¿Cuándo quieres empezar?",
-    opciones: ["En diciembre", "En enero", "En febrero o más adelante"],
+    opciones: ["Lo antes posible", "En diciembre", "En enero", "En febrero o más adelante"],
   },
 ];
 
@@ -85,7 +85,7 @@ export function calcularPrioridad(r: Record<string, string>): { prioridad: Prior
   else if (empieza("horas", "Depende")) puntos += 1;
   if (empieza("paga", "Yo", "El hotel")) puntos += 1;
   if (empieza("decide", "Decido yo")) puntos += 1;
-  if (empieza("cuando", "En diciembre", "En enero")) puntos += 1;
+  if (empieza("cuando", "Lo antes posible", "En diciembre", "En enero")) puntos += 1;
   if (empieza("horas", "No")) return { prioridad: "baja", puntos };
   return { prioridad: puntos >= 7 ? "alta" : puntos >= 4 ? "media" : "baja", puntos };
 }
