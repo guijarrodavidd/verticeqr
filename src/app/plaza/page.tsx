@@ -9,7 +9,7 @@ import { enviarSolicitud } from "./actions";
 type Props = { searchParams: Promise<{ error?: string; hotel?: string; ciudad?: string }> };
 
 const TITULO = "Solicita tu plaza";
-const SUBTITULO = "Abro 5 plazas para aprender, conmigo y con los datos de tu hotel, a tener agentes de Claude que trabajan solos. Cuéntame tu caso y, si encaja, te escribo para verlo en una llamada.";
+const SUBTITULO = "Abro 5 plazas para aprender, conmigo y con los datos de tu hotel, a tener tus propios agentes trabajando solos. Cuéntame tu caso y, si encaja, te escribo para verlo en una llamada.";
 
 const ERRORES: Record<string, string> = {
   hotel: "Escribe el nombre del hotel.",
