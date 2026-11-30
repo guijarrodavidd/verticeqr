@@ -118,8 +118,18 @@ export default async function AulaPage({ searchParams }: Props) {
       abierta,
       abreEl: conAlgo && !abierta ? fechaLarga(fechaApertura(alumno.fecha_alta, m.abre)) : "",
       noche: m.id === "final",
+      // La auditoría va aparte, antes del día 1.
+      antes: m.lecciones
+        .filter((l) => l.tipo === "auditoria")
+        .map((l) => ({
+          slug: l.slug,
+          titulo: l.titulo,
+          texto: "Antes del día 1",
+          estado: estado(l),
+          toca: siguiente?.leccion.slug === l.slug,
+        })),
       filas: m.lecciones
-        .filter((l) => l.tipo !== "documento")
+        .filter((l) => l.tipo !== "documento" && l.tipo !== "auditoria")
         .map((l, i) => ({
           slug: l.slug,
           num: String(l.numero ?? i + 1),

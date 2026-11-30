@@ -24,7 +24,7 @@ export type Contenido = {
 
 const CONTENIDOS_21: Record<string, Contenido> = {
   fundamentos: {
-    consigues: "Tienes Claude listo en el ordenador y en el móvil, y sabes qué le puedes pasar de tu hotel y qué no.",
+    consigues: "Dejas Claude listo en el ordenador y en el móvil, y sacas la radiografía de tu semana: qué tareas te puede quitar y cuánto tiempo te ahorra cada una.",
     tiempo: "20 minutos",
     secciones: [
       {
@@ -86,7 +86,7 @@ const CONTENIDOS_21: Record<string, Contenido> = {
         ],
       },
       {
-        titulo: "Tu primera prueba",
+        titulo: "Tu radiografía",
         bloques: [
           { tipo: "texto", texto: "Abre un chat nuevo, pega esto y rellena los corchetes. Si vas con el móvil, díctalo." },
           {
@@ -97,7 +97,7 @@ const CONTENIDOS_21: Record<string, Contenido> = {
 
 Antes de contestar, hazme las preguntas que te falten. Después dime qué tareas de las que te he contado podrías hacer tú, cuánto tiempo me ahorrarías en cada una y qué necesitarías de mí.`,
           },
-          { tipo: "texto", texto: "Guárdate la respuesta. Luego sigue con la siguiente lección de hoy, cómo pedirle las cosas." },
+          { tipo: "texto", texto: "Guárdate la respuesta, porque es tu lista de tareas para estas semanas. Mañana se abre el día 2, cómo pedirle las cosas." },
         ],
       },
     ],

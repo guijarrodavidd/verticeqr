@@ -1,7 +1,8 @@
 // Estructura del programa Director con Claude (aparte de Vértice).
 // Cada módulo se abre a los `abre` días del alta del alumno. La semana 1 va
-// día a día, como en la web (día 1 la radiografía, día 2 cómo pedirle las
-// cosas…), y desde la semana 2 se abre por semanas. El alumno solo ve lo que ya está abierto y listo: lo que aún no
+// día a día, como en la web: el día del alta la auditoría, al día siguiente el
+// día 1 (la radiografía), luego cómo pedirle las cosas…, y desde la semana 2 se
+// abre por semanas. El alumno solo ve lo que ya está abierto y listo: lo que aún no
 // toca o está sin hacer no sale en ningún sitio, ni como «en preparación».
 
 import { MODULOS_IMPLANTACION } from "./programa-implantacion";
@@ -92,30 +93,30 @@ const MODULOS_21: Modulo[] = [
     titulo: "Semana 1 · Tu punto de partida",
     subtitulo: "Del nivel 1 al 3",
     abre: 0,
-    // Día a día, como en la web: cada clase se abre su día y solo si ya tiene vídeo.
+    // Día a día, como en la web: la auditoría va antes del día 1, y cada día
+    // se abre el suyo y solo si ya tiene vídeo (Héctor, 30-nov-2026).
     lecciones: [
       {
         slug: "auditoria",
-        numero: 1,
-        titulo: "La radiografía de tu despacho",
-        resumen: "Sabes cuántas horas te comen los turnos y los informes, y por dónde empiezas.",
+        titulo: "Tu auditoría",
+        resumen: "Antes del día 1. Me cuentas tu semana y lo que buscas, y con ella te doy mis sugerencias para tu hotel.",
         listo: true,
         tipo: "auditoria",
         abre: 0,
       },
       {
         slug: "fundamentos",
-        numero: 2,
-        titulo: "Claude listo para trabajar",
-        resumen: "Tu cuenta, lo que le puedes pasar de tu hotel y dónde se queda cada cosa.",
+        numero: 1,
+        titulo: "La radiografía de tu despacho",
+        resumen: "Sabes cuántas horas te comen los turnos y los informes, y por dónde empiezas.",
         listo: true,
         abre: 1,
       },
-      { ...dia(2, "Cómo pedirle las cosas", "Le pides las cosas para que la respuesta salga bien a la primera.", true), abre: 1 },
-      { ...dia(3, "La ficha de tu hotel", "Claude conoce tu hotel y cómo trabajas.", true), abre: 2 },
-      { ...dia(4, "Tu primer agente", "Tu hotel queda dentro de un proyecto y creas tu primer agente."), abre: 3 },
-      { ...dia(5, "Claude en el bolsillo", "Dictas los partes desde el móvil mientras haces la ronda."), abre: 4 },
-      { ...documento(1), abre: 4 },
+      { ...dia(2, "Cómo pedirle las cosas", "Le pides las cosas para que la respuesta salga bien a la primera.", true), abre: 2 },
+      { ...dia(3, "La ficha de tu hotel", "Claude conoce tu hotel y cómo trabajas.", true), abre: 3 },
+      { ...dia(4, "Tu primer agente", "Tu hotel queda dentro de un proyecto y creas tu primer agente."), abre: 4 },
+      { ...dia(5, "Claude en el bolsillo", "Dictas los partes desde el móvil mientras haces la ronda."), abre: 5 },
+      { ...documento(1), abre: 5 },
     ],
   },
   {
