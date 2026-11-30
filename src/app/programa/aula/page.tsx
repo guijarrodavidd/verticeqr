@@ -15,6 +15,7 @@ import {
   hayClases,
   fechaLarga,
   hoyMadrid,
+  leccionAbierta,
   leccionVisible,
   leccionesAbiertas,
   moduloVisible,
@@ -106,7 +107,7 @@ export default async function AulaPage({ searchParams }: Props) {
     const conAlgo = m.lecciones.some(leccionVisible);
     const abierta = estaAbierto(alumno.fecha_alta, m.abre, hoy) && conAlgo;
     const estado = (l: Leccion): FilaPlanning["estado"] =>
-      !abierta || !leccionVisible(l) ? "cerrada" : hechas.has(l.slug) ? "hecha" : "abierta";
+      !abierta || !leccionAbierta(m, l, alumno.fecha_alta, hoy) ? "cerrada" : hechas.has(l.slug) ? "hecha" : "abierta";
     const doc = m.lecciones.find((l) => l.tipo === "documento");
     return {
       id: m.id,
@@ -131,7 +132,7 @@ export default async function AulaPage({ searchParams }: Props) {
       cierre: doc ? { slug: doc.slug, estado: estado(doc), texto: "Lo que has dejado funcionando y las horas que te devuelve." } : undefined,
     };
   });
-  const inicial = siguiente?.modulo.id ?? [...semanas].reverse().find((x) => x.abierta)?.id ?? "dia-1";
+  const inicial = siguiente?.modulo.id ?? [...semanas].reverse().find((x) => x.abierta)?.id ?? "semana-1";
   const trajeHoy = siguiente ? trajeDe(siguiente.leccion.slug, siguiente.modulo.id) : "graduado";
 
   return (

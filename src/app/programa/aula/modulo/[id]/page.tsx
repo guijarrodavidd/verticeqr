@@ -5,7 +5,7 @@ import s from "../../aula.module.css";
 import { Marca } from "../../../Marca";
 import { Bot, CheckPixel, TRAJE_SEMANA } from "../../Bot";
 import { alumnoActual, progresoDe } from "@/lib/programa";
-import { MODULOS, leccionVisible, moduloVisible } from "@/lib/programa-curriculo";
+import { MODULOS, leccionAbierta, moduloVisible } from "@/lib/programa-curriculo";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Módulo · Director con Claude", robots: { index: false, follow: false } };
@@ -24,7 +24,7 @@ export default async function ModuloPage({ params }: Props) {
 
   const hechas = await progresoDe(alumno);
   const [arriba, titulo] = m.titulo.includes(" · ") ? m.titulo.split(" · ") : [m.titulo, m.titulo];
-  const visibles = m.lecciones.filter(leccionVisible);
+  const visibles = m.lecciones.filter((l) => leccionAbierta(m, l, alumno.fecha_alta));
   // Las que aún no están listas salen bloqueadas, sin enlace.
   const dias = (m.compacto ? visibles : m.lecciones).filter((l) => l.tipo !== "documento");
   const doc = m.lecciones.find((l) => l.tipo === "documento");
@@ -74,7 +74,7 @@ export default async function ModuloPage({ params }: Props) {
               <div className={s.filas}>
                 {dias.map((l, i) => {
                   const hecha = hechas.has(l.slug);
-                  if (!leccionVisible(l)) {
+                  if (!leccionAbierta(m, l, alumno.fecha_alta)) {
                     return (
                       <div key={l.slug} className={`${s.d2} ${s.aparece} ${s.d2Cerrada}`} style={{ ["--d" as string]: i }}>
                         <span className={s.num}>{l.numero ?? i + 1}</span>
@@ -110,7 +110,7 @@ export default async function ModuloPage({ params }: Props) {
                 })}
               </div>
               {doc &&
-                (leccionVisible(doc) ? (
+                (leccionAbierta(m, doc, alumno.fecha_alta) ? (
                   <Link className={s.cierre} href={`/programa/aula/${doc.slug}`}>
                     <b>Revisión de la semana</b>
                     <span>{doc.resumen}</span>
