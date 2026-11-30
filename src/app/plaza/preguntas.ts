@@ -35,23 +35,6 @@ export const PREGUNTAS: Pregunta[] = [
     opciones: ["A mano, con Excel", "Lo hace alguien del equipo y lo reviso yo", "Con ChatGPT o Claude en el chat", "Con algún programa"],
   },
   {
-    id: "no_llegas",
-    texto: "¿Qué pasa la semana que no llegas?",
-    ayuda: "Puedes marcar varias.",
-    multiple: true,
-    opciones: ["Me lo llevo a casa o al fin de semana", "Llega tarde a la propiedad", "Lo hago a medias", "Se queda sin hacer"],
-  },
-  {
-    id: "habitaciones",
-    texto: "¿Cuántas habitaciones tiene el hotel?",
-    opciones: ["Menos de 40", "De 40 a 100", "De 100 a 250", "Más de 250"],
-  },
-  {
-    id: "tipo",
-    texto: "¿El hotel es independiente o de un grupo?",
-    opciones: ["Independiente", "Grupo pequeño (2 a 5 hoteles)", "Cadena"],
-  },
-  {
     id: "ia",
     texto: "¿Qué relación tienes hoy con la IA?",
     opciones: ["Casi no la uso", "La pruebo de vez en cuando", "La uso cada semana", "Ya tengo algo automatizado"],
