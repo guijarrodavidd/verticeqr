@@ -3,7 +3,8 @@
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { crearLead } from "@/lib/leads";
-import { getRecurso } from "@/lib/recursos";
+import { esDeHector, getRecurso } from "@/lib/recursos";
+import { calcularPrioridad, COOKIE_FILTRO, FILTRO, QUE_HACER, type RespuestasFiltro } from "../filtro";
 
 // Guarda el lead y abre la puerta del recurso. La página de entrega solo se
 // ve con la cookie que se pone aquí: sin formulario, no hay recurso.
@@ -26,12 +27,39 @@ export async function pedirRecurso(formData: FormData) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) volver("email");
   if (telefono.replace(/\D/g, "").length < 9) volver("telefono");
 
+  // Recursos de Héctor: nombre, ciudad del hotel y las cinco preguntas del
+  // filtro son obligatorios. Con ellas se decide a quién se llama primero.
+  const hector = esDeHector(recurso);
+  const ciudad = String(formData.get("ciudad") ?? "").trim();
+  const respuestas: RespuestasFiltro = {};
+  if (hector) {
+    if (!nombre) volver("nombre");
+    if (!ciudad) volver("ciudad");
+    for (const p of FILTRO) {
+      const v = String(formData.get(p.id) ?? "").trim();
+      if (!p.opciones.includes(v)) volver("filtro");
+      respuestas[p.id] = v;
+    }
+  }
+  const prioridad = hector ? calcularPrioridad(respuestas) : undefined;
+
+  const mensaje = hector
+    ? [
+        `PRIORIDAD ${prioridad!.toUpperCase()} · ${QUE_HACER[prioridad!]}`,
+        `Pidió el recurso: ${recurso.titulo}.`,
+        ...FILTRO.map((p) => `${p.texto} ${respuestas[p.id]}`),
+        `Ciudad del hotel: ${ciudad}. Acepta recibir información: ${acepta ? "sí" : "no"}.`,
+      ].join("\n")
+    : `Pidió el recurso: ${recurso.titulo}. Acepta recibir información: ${acepta ? "sí" : "no"}.`;
+
   try {
     await crearLead({
       nombre: nombre || "(sin nombre)",
       email,
       telefono,
-      mensaje: `Pidió el recurso: ${recurso.titulo}. Acepta recibir información: ${acepta ? "sí" : "no"}.`,
+      empresa: ciudad ? `Hotel (${ciudad})` : null,
+      sector: respuestas.puesto ?? null,
+      mensaje,
       origen: `recurso:${slug}`,
     });
   } catch (err) {
@@ -55,6 +83,7 @@ export async function pedirRecurso(formData: FormData) {
           acepta: acepta ? "sí" : "no",
           recurso: recurso.titulo,
           slug,
+          ...(hector ? { prioridad, ciudad, ...respuestas } : {}),
         }),
         signal: AbortSignal.timeout(5000),
       });
@@ -69,5 +98,14 @@ export async function pedirRecurso(formData: FormData) {
     path: "/recurso",
     maxAge: 60 * 60 * 24 * 90,
   });
+  // La página de entrega usa su respuesta para hablarle de lo suyo.
+  if (hector) {
+    (await cookies()).set(COOKIE_FILTRO, JSON.stringify({ tarea: respuestas.tarea, horas: respuestas.horas }), {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/recurso",
+      maxAge: 60 * 60 * 24 * 90,
+    });
+  }
   redirect(`/recurso/${slug}/gracias`);
 }
