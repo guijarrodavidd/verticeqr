@@ -188,7 +188,27 @@ const MODULOS_21: Modulo[] = [
 ];
 
 // Los 21 días y, aparte, la mentoría (solo para el plan Implantación).
-export const MODULOS: Modulo[] = [...MODULOS_21, ...MODULOS_IMPLANTACION];
+// Vídeos que valen para los dos programas (Héctor, 30-nov-2026): se graban una
+// vez, se publican en la lección de la mentoría con publicar_video.py y abren
+// también la de los 21 días. Cada clase mantiene su propio texto.
+export const COMPARTIDOS: Record<string, string> = {
+  "dia-03": "m-1-10", // La ficha de tu hotel
+  "dia-19": "m-6-9", // Las horas que te devuelve / Lo que gasta y lo que devuelve
+  "dia-21": "m-7-5", // El mapa de tu sistema
+};
+
+const LECCIONES_MENTORIA = new Map(MODULOS_IMPLANTACION.flatMap((m) => m.lecciones.map((l) => [l.slug, l] as const)));
+
+function conCompartido(l: Leccion): Leccion {
+  const par = COMPARTIDOS[l.slug] ? LECCIONES_MENTORIA.get(COMPARTIDOS[l.slug]) : undefined;
+  if (l.video || !par?.video) return l;
+  return { ...l, video: par.video, portada: par.portada, capitulos: par.capitulos };
+}
+
+export const MODULOS: Modulo[] = [
+  ...MODULOS_21.map((m) => ({ ...m, lecciones: m.lecciones.map(conCompartido) })),
+  ...MODULOS_IMPLANTACION,
+];
 
 export const RECURSOS: Recurso[] = [
   { titulo: "Plantilla de la ficha del hotel (Word)", semana: "Semana 1", abre: 2, archivo: "ficha-del-hotel" },
