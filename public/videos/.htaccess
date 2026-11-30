@@ -1,0 +1,6 @@
+# Vídeos de la mentoría: el nombre lleva huella, así que no cambian nunca.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(mp4|jpg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

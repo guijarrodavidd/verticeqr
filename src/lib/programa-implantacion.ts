@@ -5,7 +5,16 @@ import type { Modulo } from "./programa-curriculo";
 
 // slug de la lección → su vídeo (archivo editado en la web, o Loom), cuando esté grabada.
 type Video = { video: string; portada?: string; capitulos?: { t: number; titulo: string }[] };
-const VIDEOS: Record<string, Video> = {};
+const VIDEOS: Record<string, Video> = {
+  "m-0-1": {
+    "video": "/videos/mentoria/m-0-1-a2eb5a6081.mp4",
+    "portada": "/videos/mentoria/m-0-1-a2eb5a6081.jpg"
+  },
+  "m-0-2": {
+    "video": "/videos/mentoria/m-0-2-8ce60cc8dc.mp4",
+    "portada": "/videos/mentoria/m-0-2-8ce60cc8dc.jpg"
+  }
+};
 
 const BASE: Modulo[] = [
   {
