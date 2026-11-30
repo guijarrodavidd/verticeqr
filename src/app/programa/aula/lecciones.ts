@@ -24,91 +24,133 @@ export type Contenido = {
 
 const CONTENIDOS_21: Record<string, Contenido> = {
   fundamentos: {
-    consigues: "Dejas Claude listo en el ordenador y en el móvil, y sacas la radiografía de tu semana: qué tareas te puede quitar y cuánto tiempo te ahorra cada una.",
-    tiempo: "20 minutos",
+    consigues:
+      "Sabes cuántas horas a la semana se te van en el despacho y cuántas te puede quitar Claude. Y te llevas hoy mismo la primera tarea hecha.",
+    tiempo: "15 minutos",
     secciones: [
       {
-        titulo: "Tu cuenta, en el ordenador y en el móvil",
+        titulo: "Claude listo, en tres minutos",
         bloques: [
           {
             tipo: "pasos",
             items: [
-              "Entra en **claude.ai** con el correo que usas para trabajar.",
-              "Necesitas el plan **Pro**, de unos 20 € al mes. El gratis te vale para probar el primer día, pero en cuanto le pasas documentos enteros te quedas sin mensajes a mitad de tarea.",
-              "Descarga la app de Claude en el móvil y entra con la misma cuenta. Lo que empiezas en el despacho lo sigues durante la ronda.",
+              "Entra en **claude.ai** con el correo con el que trabajas y coge el plan **Pro**, de unos 20 € al mes. Con el gratis te quedas sin mensajes a mitad de tarea en cuanto le pasas un Excel entero.",
+              "En **Ajustes**, apartado **Privacidad**, quita la opción de ayudar a mejorar Claude. Así lo que hablas con él no se usa para entrenarlo.",
+              "En **Ajustes**, apartado **Perfil**, escribe quién eres y cómo quieres que te conteste. Por ejemplo: «Soy director de un hotel de 80 habitaciones en la costa. Contéstame corto, en castellano de España y sin tecnicismos».",
+              "Descarga la app de Claude en el móvil y entra con la misma cuenta. Lo que empiezas en el despacho lo sigues en la ronda.",
             ],
           },
         ],
       },
       {
-        titulo: "Dos ajustes antes de pasarle nada",
+        titulo: "Lo que le pasas y lo que nunca",
         bloques: [
-          {
-            tipo: "pasos",
-            items: [
-              "En **Ajustes**, apartado **Privacidad**, desactiva la opción de ayudar a mejorar Claude. Así tus conversaciones no se usan para entrenarlo.",
-              "En **Ajustes**, apartado **Perfil**, escribe en dos líneas quién eres y cómo quieres que te conteste. Por ejemplo: «Soy director de un hotel de 80 habitaciones en la costa. Contéstame corto, en castellano de España y sin tecnicismos».",
-            ],
-          },
-        ],
-      },
-      {
-        titulo: "Lo que le puedes pasar y lo que nunca",
-        bloques: [
-          {
-            tipo: "texto",
-            texto: "Trátalo como a un consultor de fuera. Le pasas números y procesos, y nunca datos de personas.",
-          },
           {
             tipo: "lista",
             items: [
-              "**Sí:** totales y porcentajes del mes, la ocupación prevista, la carta, tus procedimientos, tus borradores y los correos con los nombres quitados.",
+              "**Sí:** totales y porcentajes, la ocupación prevista, la carta, tus procedimientos y tus borradores.",
               "**Nunca:** nombres, DNI o pasaportes de huéspedes, tarjetas, nóminas con nombre, datos de salud ni contraseñas.",
             ],
           },
-          {
-            tipo: "texto",
-            texto: "Si dudas, cambia el nombre por el cargo. «Un huésped» o «la gobernanta» le sirven igual para ayudarte.",
-          },
-        ],
-      },
-      {
-        titulo: "Dónde se queda cada cosa",
-        bloques: [
-          {
-            tipo: "lista",
-            items: [
-              "**El chat** es para algo suelto, como un correo o una duda. Cada chat nuevo empieza de cero.",
-              "**Los proyectos** son para lo que se repite. Subes la ficha de tu hotel y tus instrucciones una vez, y cada chat que abres dentro ya se lo sabe. Lo montas en la práctica.",
-              "**Los artefactos** son los documentos que te prepara en una ventana aparte, como un cuadrante o un informe. Los copias, los cambias o los descargas.",
-            ],
-          },
+          { tipo: "texto", texto: "Si dudas, cambia el nombre por el cargo. «La gobernanta» le sirve igual para ayudarte." },
         ],
       },
       {
         titulo: "Tu radiografía",
         bloques: [
-          { tipo: "texto", texto: "Abre un chat nuevo, pega esto y rellena los corchetes. Si vas con el móvil, díctalo." },
+          {
+            tipo: "texto",
+            texto:
+              "Abre un chat nuevo, pega esto y rellena los corchetes. Cuéntale tu semana como se la contarías a alguien que entra a trabajar contigo. Si vas con el móvil, díctalo.",
+          },
           {
             tipo: "prompt",
-            texto: `Soy [tu puesto] de un hotel de [habitaciones] habitaciones en [zona]. Te cuento cómo es una semana normal en mi despacho.
+            texto: `Soy [tu puesto] de un hotel de [habitaciones] habitaciones en [zona]. Quiero saber cuánto tiempo se me va en el despacho y qué parte me puedes preparar tú.
 
-[cuéntalo como se lo contarías a alguien que empieza contigo: lo que haces cada día, lo que te llega cada semana y lo que te toca a fin de mes]
+MI SEMANA
+[lo que haces cada día, lo que te llega cada semana y lo que te toca a fin de mes, con lo que te lleva cada cosa, aunque sea a ojo]
 
-Antes de contestar, hazme las preguntas que te falten. Después dime qué tareas de las que te he contado podrías hacer tú, cuánto tiempo me ahorrarías en cada una y qué necesitarías de mí.`,
+LO QUE TE PIDO
+1. Antes de nada, hazme de una en una las preguntas que te falten, sobre todo de los tiempos.
+2. Después hazme un documento aparte con una tabla: la tarea, cada cuánto la hago, las horas que me lleva a la semana, si me la puedes preparar tú (sí, en parte o no) y las horas que me ahorrarías.
+3. Debajo, el total de horas a la semana y al mes que se me van, y las que podría recuperar.
+4. Por último, dime por qué tarea empezarías tú y por qué.
+
+REGLAS
+- Usa solo lo que yo te cuente. Si te falta un tiempo, pregúntamelo.
+- Calcula el ahorro con prudencia, contando que yo reviso siempre lo que preparas.
+- Comprueba que las sumas de la tabla cuadran antes de dármela.`,
           },
-          { tipo: "texto", texto: "Guárdate la respuesta, porque es tu lista de tareas para estas semanas. Mañana se abre el día 2, cómo pedirle las cosas." },
+        ],
+      },
+      {
+        titulo: "Tu primera tarea, hecha hoy",
+        bloques: [
+          {
+            tipo: "texto",
+            texto:
+              "En el mismo chat, coge de la tabla una tarea que tengas pendiente esta semana, como un correo, el parte o un resumen, y pídesela ahora.",
+          },
+          {
+            tipo: "prompt",
+            texto: `De la tabla, coge [la tarea que tengas pendiente]. Te pego lo que tengo para hacerla:
+
+[pega el parte, los números o el correo, sin nombres de personas]
+
+Antes de nada, pregúntame lo que te falte. Después prepárame el borrador para que yo solo tenga que revisarlo y mandarlo.`,
+          },
+          { tipo: "texto", texto: "Apunta lo que has tardado y compáralo con lo que pusiste en la tabla. Esa diferencia es la primera hora que recuperas." },
+        ],
+      },
+      {
+        titulo: "Mándame tu radiografía",
+        bloques: [
+          {
+            tipo: "texto",
+            texto:
+              "Hazle una captura a la tabla o descárgala y mándamela por WhatsApp. La miro con lo que me contaste en tu auditoría y te digo por dónde empezaría yo en tu hotel.",
+          },
         ],
       },
     ],
+    asiQueda: {
+      titulo: "Así queda · un ejemplo con una semana inventada",
+      bloques: [
+        { tipo: "texto", texto: "Director de un hotel de 80 habitaciones en la costa." },
+        {
+          tipo: "lista",
+          items: [
+            "**Cuadrante de recepción y pisos,** cada semana: 4 h. En parte. Ahorra 2,5 h.",
+            "**Cambios de turno por bajas:** 2 h. Sí. Ahorra 1,5 h.",
+            "**Parte diario para la propiedad,** 30 minutos cada día laborable: 2,5 h. Sí. Ahorra 2 h.",
+            "**Correos de huéspedes y reseñas:** 3 h. Sí. Ahorra 2 h.",
+            "**Cierre de mes,** 8 h al mes: 2 h a la semana. En parte. Ahorra 1 h.",
+            "**Reunión de jefes y su acta:** 1,5 h. En parte. Ahorra 0,5 h.",
+          ],
+        },
+        {
+          tipo: "texto",
+          texto:
+            "**Total:** 15 horas a la semana en el despacho, unas 60 al mes. Claude le puede preparar 9,5 horas a la semana, unas 38 al mes.",
+        },
+        {
+          tipo: "cita",
+          texto:
+            "Yo empezaría por el cuadrante y los cambios de turno. Entre los dos son 6 horas a la semana, y cada baja te obliga a rehacerlo todo. Con tus reglas escritas una vez, el cambio sale en minutos.",
+        },
+      ],
+    },
     revisalo: [
       "Que en lo que le has contado no haya nombres de personas.",
-      "Que las tareas que te propone salgan de lo que le has contado tú y no de un hotel cualquiera.",
+      "Que las horas de la tabla sean las tuyas y no un ejemplo genérico.",
+      "Que las sumas cuadren. Si no, dile «repasa los totales».",
     ],
     siNoTeSale: [
+      "Si no te hace un documento aparte, dile «ponme la tabla en un artefacto».",
       "Si te contesta largo y general, dile «más corto y solo con lo que te he contado yo».",
-      "Si no ves los ajustes en el móvil, hazlo desde claude.ai en el ordenador. Se guardan para las dos.",
+      "Si no ves los ajustes en el móvil, hazlo desde claude.ai en el ordenador. Se guardan para los dos.",
     ],
+    recibes: ["Tu radiografía, con las horas que se te van y las que recuperas.", "Tu primera tarea, hecha hoy.", "Mi respuesta por WhatsApp con por dónde empezaría yo."],
   },
 
   "dia-02": {
