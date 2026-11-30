@@ -30,7 +30,7 @@ export default async function GraciasAuditoriaPage() {
               <p className={s.entrada}>La leo con calma y te dejo en tu aula mis sugerencias para tu hotel.</p>
               {alumno.plan !== "implantacion" && (
                 <p className={s.entrada}>
-                  {estaAbierto(alumno.fecha_alta, 1) ? "Ya tienes abierto tu día 1 en el aula." : "Mañana se abre tu día 1 en el aula."}
+                  {estaAbierto(alumno.fecha_alta, 1) ? "Ya tienes abierto tu día 1 en el aula." : "Mañana a las 8:00 se abre tu día 1 en el aula."}
                 </p>
               )}
               <a className={s.empezar} href="/programa/aula">

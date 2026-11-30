@@ -92,7 +92,13 @@ export default async function AulaPage({ searchParams }: Props) {
   const siguiente = abiertas.find((x) => !hechas.has(x.leccion.slug) && x.leccion.tipo !== "documento");
   const proximo = proximoModulo(alumno.fecha_alta, alumno.plan, hoy);
   const abreProximo = proximo ? fechaApertura(alumno.fecha_alta, proximo.abre) : "";
-  const cuandoProximo = !abreProximo ? "" : abreProximo === sumarDias(hoy, 1) ? "mañana" : `el ${fechaLarga(abreProximo)}`;
+  const cuandoProximo = !abreProximo
+    ? ""
+    : abreProximo === hoy
+      ? "hoy a las 8:00"
+      : abreProximo === sumarDias(hoy, 1)
+        ? "mañana a las 8:00"
+        : `el ${fechaLarga(abreProximo)} a las 8:00`;
   const hayRecursos =
     hayClases(alumno.fecha_alta, alumno.plan, hoy) && RECURSOS.some((r) => r.archivo && estaAbierto(alumno.fecha_alta, r.abre, hoy));
 
@@ -116,7 +122,7 @@ export default async function AulaPage({ searchParams }: Props) {
       nivel: m.subtitulo,
       traje: TRAJE_SEMANA[m.id] ?? "botones",
       abierta,
-      abreEl: conAlgo && !abierta ? fechaLarga(fechaApertura(alumno.fecha_alta, m.abre)) : "",
+      abreEl: conAlgo && !abierta ? `${fechaLarga(fechaApertura(alumno.fecha_alta, m.abre))} a las 8:00` : "",
       noche: m.id === "final",
       // La auditoría va aparte, antes del día 1.
       antes: m.lecciones

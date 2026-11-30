@@ -241,8 +241,20 @@ export function fechaApertura(alta: string, abre: number): string {
   return sumarDias(alta, abre);
 }
 
+// Cada día nuevo se abre a las 8:00, hora de Madrid. Lo del día del alta (la
+// auditoría) está abierto desde que entra (Héctor, 30-nov-2026).
+export const HORA_APERTURA = 8;
+
+function horaMadrid(): number {
+  return Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", hour: "numeric", hourCycle: "h23" }).format(new Date()));
+}
+
 export function estaAbierto(alta: string, abre: number, hoy = hoyMadrid()): boolean {
-  return hoy >= fechaApertura(alta, abre);
+  const fecha = fechaApertura(alta, abre);
+  if (abre <= 0 || hoy !== fecha) return hoy >= fecha;
+  // Es el día en que se abre: solo a partir de las 8. Si «hoy» no es el día real
+  // (una simulación), se da por abierto.
+  return hoy !== hoyMadrid() || horaMadrid() >= HORA_APERTURA;
 }
 
 export function puedeVer(modulo: Modulo, plan: Plan): boolean {
