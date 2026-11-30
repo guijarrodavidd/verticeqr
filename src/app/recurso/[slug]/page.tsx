@@ -5,7 +5,6 @@ import { esDeHector, getRecurso, normalizarSlug, RECURSOS } from "@/lib/recursos
 import { pedirRecurso } from "./actions";
 import styles from "../recurso.module.css";
 import { Cabecera, Pie } from "../Marca";
-import { FILTRO } from "../filtro";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -14,9 +13,6 @@ type Props = {
 
 const ERRORES: Record<string, string> = {
   campos: "Rellena el email y el teléfono.",
-  nombre: "Escribe tu nombre.",
-  ciudad: "Escribe la ciudad de tu hotel.",
-  filtro: "Contesta las cinco preguntas, es un clic cada una.",
   email: "El email no parece válido.",
   telefono: "El teléfono no parece válido.",
 };
@@ -84,11 +80,7 @@ export default async function RecursoPage({ params, searchParams }: Props) {
           <div className={styles.cardCol}>
             <div className={styles.card} id="formulario">
               <h2 className={styles.cardTitle}>Recibe el recurso ahora</h2>
-              <p className={styles.cardSub}>
-                {hector
-                  ? "Cuéntame tu semana en cinco clics y lo tienes en la página siguiente."
-                  : "Lo tienes en la página siguiente. Sin esperas."}
-              </p>
+              <p className={styles.cardSub}>Lo tienes en la página siguiente. Sin esperas.</p>
 
               <form action={pedirRecurso} className={styles.form}>
                 <input type="hidden" name="slug" value={recurso.slug} />
@@ -98,24 +90,9 @@ export default async function RecursoPage({ params, searchParams }: Props) {
                   <div className={styles.error} role="alert">{ERRORES[error]}</div>
                 )}
 
-                {hector &&
-                  FILTRO.map((p) => (
-                    <fieldset key={p.id} className={styles.pregunta}>
-                      <legend>{p.texto}</legend>
-                      <div className={styles.opts}>
-                        {p.opciones.map((o, j) => (
-                          <label key={o} className={styles.opt}>
-                            <input type="radio" name={p.id} value={o} required={j === 0} />
-                            <span>{o}</span>
-                          </label>
-                        ))}
-                      </div>
-                    </fieldset>
-                  ))}
-
                 <label className={styles.field}>
-                  <span>{hector ? "Nombre y apellido *" : "Nombre y Apellido"}</span>
-                  <input name="nombre" type="text" autoComplete="name" placeholder="Nombre completo" required={hector} />
+                  <span>Nombre y Apellido</span>
+                  <input name="nombre" type="text" autoComplete="name" placeholder="Nombre completo" />
                 </label>
                 <label className={styles.field}>
                   <span>Email *</span>
@@ -131,12 +108,6 @@ export default async function RecursoPage({ params, searchParams }: Props) {
                   <span>Teléfono *</span>
                   <input name="telefono" type="tel" required autoComplete="tel" placeholder="+1 (555) 000-0000" pattern="[+0-9 ()-]{9,}" />
                 </label>
-                {hector && (
-                  <label className={styles.field}>
-                    <span>Ciudad de tu hotel *</span>
-                    <input name="ciudad" type="text" required autoComplete="address-level2" placeholder="Ej.: Valencia" />
-                  </label>
-                )}
 
                 <label className={styles.check}>
                   <input name="acepta" type="checkbox" />
