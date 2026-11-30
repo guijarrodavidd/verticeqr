@@ -95,8 +95,6 @@ const nextConfig: NextConfig = {
       // Solicitud de plaza de la Implantación: los enlaces que la gente escribe a mano llevan a /plaza.
       { source: "/recurso/plaza", destination: "/plaza", permanent: false },
       { source: "/recurso/agentes-plaza", destination: "/plaza", permanent: false },
-      { source: "/Plaza", destination: "/plaza", permanent: false },
-      { source: "/PLAZA", destination: "/plaza", permanent: false },
       { source: "/solicitud", destination: "/plaza", permanent: false },
     ];
   },
