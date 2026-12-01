@@ -7,7 +7,8 @@ export type Bloque =
   | { tipo: "pasos"; items: string[] }
   | { tipo: "lista"; items: string[] }
   | { tipo: "prompt"; texto: string }
-  | { tipo: "cita"; texto: string };
+  | { tipo: "cita"; texto: string }
+  | { tipo: "casos"; items: { titulo: string; texto: string }[] };
 
 export type Seccion = { titulo: string; bloques: Bloque[] };
 
@@ -187,7 +188,20 @@ Antes de nada, pregúntame lo que te falte. Después prepárame el borrador para
       },
       {
         titulo: "Forma 3 · Dale un ejemplo de cómo escribes tú",
-        bloques: [{ tipo: "texto", texto: "Pega un correo tuyo que te guste y dile: «Así escribo yo. Escribe el nuevo con este tono»." }],
+        bloques: [
+          {
+            tipo: "texto",
+            texto:
+              "Busca en tu bandeja de enviados un correo que te guste cómo quedó, corto y con tu forma de hablar. Pégalo en el mismo chat y debajo pídele el nuevo. Este es el que uso yo en el vídeo:",
+          },
+          {
+            tipo: "cita",
+            texto:
+              "Hola Marta, gracias por avisarnos. Lo de la toalla en la 108 no tendría que haber pasado y ya lo hemos hablado con el equipo de pisos. Esta noche te dejamos en la habitación una botella de vino de la casa. Cualquier cosa, me escribes directamente. Un abrazo, Héctor",
+          },
+          { tipo: "prompt", texto: "Así escribo yo. Escribe el correo del minibar con este tono, en 60 palabras." },
+          { tipo: "texto", texto: "Si lo quieres más largo, cambia 60 por 80 o 100." },
+        ],
       },
       {
         titulo: "Las tres juntas",
@@ -209,9 +223,32 @@ Antes de escribir nada, hazme las preguntas que necesites para hacerlo bien. Des
           },
         ],
       },
+      {
+        titulo: "Casos ya rellenados",
+        bloques: [
+          {
+            tipo: "texto",
+            texto:
+              "Si te cuesta arrancar, toca el que más se parezca a lo que tienes pendiente, cópialo y cambia los datos por los tuyos. En «Así escribo yo» pega siempre un correo tuyo: es lo que hace que suene a ti.",
+          },
+          {
+            tipo: "casos",
+            items: [
+              { titulo: "Reseña de una estrella por el desayuno", texto: "Necesito responder a una reseña de una estrella en Google. La respuesta la va a leer cualquiera que mire el hotel.\n\nQUÉ HA PASADO\nUn cliente dice que el desayuno del domingo estaba frío y que a las 10:15 ya no quedaba fruta ni zumo natural. Es verdad: ese día se nos juntaron dos grupos y la reposición fue tarde. En el resto de la reseña habla bien de la habitación y de recepción.\n\nLO QUE PUEDO OFRECER\nNada en concreto, porque no sé quién es. Sí contar que desde esta semana hay una persona solo para el buffet los fines de semana.\n\nASÍ ESCRIBO YO\n[pega un correo tuyo que te guste]\n\nAntes de escribir nada, hazme las preguntas que necesites para hacerlo bien. Después dame dos versiones, una de 80 palabras y otra de 40, con el tono de mi ejemplo. Sin discutir con el cliente y sin frases de plantilla." },
+              { titulo: "Ruido en la habitación de al lado y pide la noche gratis", texto: "Necesito responder a un huésped por correo.\n\nQUÉ HA PASADO\nUn huésped de la 312 se queja de que en la habitación de al lado hubo fiesta hasta las 2 de la madrugada. Llamó a recepción a la 1:10, subió el recepcionista y bajaron el volumen, pero a la media hora volvieron a empezar. Pide que le devolvamos la noche, que fueron 118 €.\n\nLO QUE PUEDO OFRECER\nDevolverle la mitad de esa noche, 59 €, o invitarle a cenar a dos personas en su próxima estancia. La noche entera no.\n\nASÍ ESCRIBO YO\n[pega un correo tuyo que te guste]\n\nAntes de escribir nada, hazme las preguntas que necesites para hacerlo bien. Después dame dos versiones, una de 120 palabras y otra de 60, con el tono de mi ejemplo." },
+              { titulo: "Overbooking: tienes que mandarle a otro hotel", texto: "Necesito escribir a un cliente que llega esta tarde y al que no puedo alojar esta noche.\n\nQUÉ HA PASADO\nTenemos overbooking por un fallo con una agencia. Este cliente reservó directo hace dos meses una doble para dos noches. La primera noche le mando a otro hotel de la misma categoría a 600 metros.\n\nLO QUE PUEDO OFRECER\nLa noche en el otro hotel la pagamos nosotros, y el taxi de ida y vuelta también. La segunda noche ya duerme aquí, en una habitación superior al mismo precio.\n\nASÍ ESCRIBO YO\n[pega un correo tuyo que te guste]\n\nAntes de escribir nada, hazme las preguntas que necesites para hacerlo bien. Después dame el correo y un WhatsApp de tres líneas para mandárselo antes de que salga hacia aquí." },
+              { titulo: "La propiedad pregunta por qué ha bajado el restaurante", texto: "Necesito responder a la propiedad por correo.\n\nQUÉ HA PASADO\nMe preguntan por qué el restaurante ha facturado 38.400 € en noviembre, frente a 44.100 € el año pasado. Este año hemos tenido 9 días menos de grupos con media pensión, y el cocinero de los fines de semana estuvo de baja tres semanas, así que cerramos las cenas de los domingos.\n\nLO QUE PUEDO OFRECER\nEl plan para diciembre: ya tenemos 4 cenas de empresa cerradas y las cenas de los domingos vuelven desde el día 7.\n\nASÍ ESCRIBO YO\n[pega un correo tuyo que te guste]\n\nAntes de escribir nada, hazme las preguntas que necesites para hacerlo bien. Después dame dos versiones, una de 150 palabras y otra de 70, con el tono de mi ejemplo. Que explique lo que ha pasado sin excusarse." },
+              { titulo: "La lavandería vuelve a llegar tarde", texto: "Necesito escribir por correo a la empresa de lavandería.\n\nQUÉ HA PASADO\nEs la tercera vez este mes que la ropa de cama llega después de las 12:00, cuando lo pactado son las 9:00. El martes tuvimos 14 habitaciones sin poder hacer hasta las 13:30 y dos clientes esperando en recepción.\n\nLO QUE PUEDO OFRECER\nNada. Quiero que me digan qué van a cambiar, y avisar de que si vuelve a pasar en diciembre buscamos otra lavandería.\n\nASÍ ESCRIBO YO\n[pega un correo tuyo que te guste]\n\nAntes de escribir nada, hazme las preguntas que necesites para hacerlo bien. Después dame una versión de 100 palabras, firme y educada, con el tono de mi ejemplo." },
+              { titulo: "Un grupo cancela fuera de plazo y no quiere pagar", texto: "Necesito responder por correo a una empresa que ha cancelado un grupo.\n\nQUÉ HA PASADO\nTenían 18 habitaciones para el 12 y el 13 de diciembre y han cancelado hace 5 días. Según el contrato, si se cancela con menos de 15 días se paga la mitad de la primera noche: 18 habitaciones a 95 € son 1.710 €, y la mitad, 855 €. Piden que no se lo cobremos porque se les ha suspendido el evento.\n\nLO QUE PUEDO OFRECER\nSi reservan otra fecha antes del 31 de marzo, les descontamos los 855 € de esa estancia. Si no, se cobran.\n\nASÍ ESCRIBO YO\n[pega un correo tuyo que te guste]\n\nAntes de escribir nada, hazme las preguntas que necesites para hacerlo bien. Después dame dos versiones, una de 120 palabras y otra de 60, con el tono de mi ejemplo. Que quede claro lo que dice el contrato sin sonar a abogado." },
+              { titulo: "Alguien del equipo pide vacaciones que no puedes dar", texto: "Necesito responder por correo a una persona del equipo.\n\nQUÉ HA PASADO\nLa segunda de recepción pide las dos primeras semanas de agosto. En esas fechas ya tienen vacaciones otras dos personas de recepción y vamos a estar al 95 % de ocupación.\n\nLO QUE PUEDO OFRECER\nLa segunda quincena de julio o la segunda de septiembre, y que elija ella.\n\nASÍ ESCRIBO YO\n[pega un correo tuyo que te guste]\n\nAntes de escribir nada, hazme las preguntas que necesites para hacerlo bien. Después dame una versión de 90 palabras con el tono de mi ejemplo. Que quede claro que esas fechas no pueden ser y que se note que cuento con ella." },
+              { titulo: "Dice que le habéis cobrado dos veces", texto: "Necesito responder a un huésped por correo.\n\nQUÉ HA PASADO\nUn huésped dice que le hemos cobrado dos veces la estancia, 342 € cada vez. Lo he mirado: el primer cobro falló y el banco solo tiene el dinero retenido, sin cobrar. Se libera solo en 5 a 7 días hábiles.\n\nLO QUE PUEDO OFRECER\nMandarle el justificante de que solo hay un cobro. Si pasados 7 días hábiles lo sigue viendo, que me escriba y lo miro yo con el banco.\n\nASÍ ESCRIBO YO\n[pega un correo tuyo que te guste]\n\nAntes de escribir nada, hazme las preguntas que necesites para hacerlo bien. Después dame dos versiones, una de 100 palabras y otra de 50, con el tono de mi ejemplo. Que lo entienda alguien que no sabe nada de pagos con tarjeta." },
+            ],
+          },
+        ],
+      },
     ],
     asiQueda: {
-      titulo: "Así queda · Hotel Brisalta",
+      titulo: "Así queda",
       bloques: [
         { tipo: "texto", texto: "**Lo que pregunta Claude**" },
         {
@@ -227,11 +264,11 @@ Antes de escribir nada, hazme las preguntas que necesites para hacerlo bien. Des
           texto:
             "**Lo que le contestas:** se revisó al salir y faltaban una botella pequeña de cava, 15,50 €, y una bolsa de almendras, 8 €. Es su primera vez. Puedo anular las almendras.",
         },
-        { tipo: "texto", texto: "**La versión corta**" },
+        { tipo: "texto", texto: "**La versión corta, con tu tono**" },
         {
           tipo: "cita",
           texto:
-            "Estimado señor, gracias por escribirnos. Hemos revisado el cargo del minibar. Al salir faltaban una botella pequeña de cava y una bolsa de almendras, 23,50 € en total. Entendemos que pueda haber una confusión, así que hemos anulado las almendras y el cargo queda en 15,50 €. Si lo desea, le enviamos el detalle. Un saludo, Laura Martín, directora del Hotel Brisalta.",
+            "Hola, gracias por escribirnos. Al salir faltaban un cava pequeño, de 15,50 €, y unas almendras, de 8 €. Como es tu primera vez con nosotros, las almendras corren de nuestra cuenta y el cargo se queda en 15,50 €. Si quieres el detalle, me escribes directamente. Un abrazo, Héctor",
         },
       ],
     },

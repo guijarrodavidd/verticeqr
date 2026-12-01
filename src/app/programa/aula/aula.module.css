@@ -444,3 +444,13 @@ a.d2:hover { transform: translateX(4px); }
   .titulo { font-size: 34px; }
   .portadaTexto { padding-right: 96px; }
 }
+
+/* Casos ya rellenados: un desplegable por caso con su prompt para copiar (1-dic) */
+.casos { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.casoItem { border: 1px solid var(--linea, rgba(11, 18, 32, 0.12)); border-radius: 16px; background: #fff; overflow: hidden; }
+.casoItem summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; font-weight: 600; font-size: 16px; }
+.casoItem summary::-webkit-details-marker { display: none; }
+.casoItem summary::after { content: "+"; font-size: 22px; font-weight: 400; color: #8a8f98; line-height: 1; }
+.casoItem[open] summary::after { content: "–"; }
+.casoItem .prompt { margin: 0 12px 12px; }
+.casoItem[open] summary { border-bottom: 1px solid rgba(11, 18, 32, 0.08); margin-bottom: 12px; }

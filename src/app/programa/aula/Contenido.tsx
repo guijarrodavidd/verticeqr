@@ -46,6 +46,17 @@ function PintaBloque({ b, id }: { b: Bloque; id: string }) {
           <pre id={id}>{b.texto}</pre>
         </div>
       );
+    case "casos":
+      return (
+        <div className={s.casos}>
+          {b.items.map((c, i) => (
+            <details key={i} className={s.casoItem}>
+              <summary>{c.titulo}</summary>
+              <PintaBloque b={{ tipo: "prompt", texto: c.texto }} id={`${id}-${i}`} />
+            </details>
+          ))}
+        </div>
+      );
   }
 }
 
