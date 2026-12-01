@@ -6,6 +6,7 @@
 // toca o está sin hacer no sale en ningún sitio, ni como «en preparación».
 
 import { MODULOS_IMPLANTACION } from "./programa-implantacion";
+import { VIDEOS_21 } from "./videos-programa";
 
 export type Plan = "director" | "hotel" | "implantacion";
 
@@ -200,6 +201,8 @@ export const COMPARTIDOS: Record<string, string> = {
 const LECCIONES_MENTORIA = new Map(MODULOS_IMPLANTACION.flatMap((m) => m.lecciones.map((l) => [l.slug, l] as const)));
 
 function conCompartido(l: Leccion): Leccion {
+  const propio = VIDEOS_21[l.slug];
+  if (propio && !l.video) return { ...l, ...propio };
   const par = COMPARTIDOS[l.slug] ? LECCIONES_MENTORIA.get(COMPARTIDOS[l.slug]) : undefined;
   if (l.video || !par?.video) return l;
   return { ...l, video: par.video, portada: par.portada, capitulos: par.capitulos };
