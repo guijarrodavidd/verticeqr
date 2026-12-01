@@ -7,8 +7,8 @@ import type { Modulo } from "./programa-curriculo";
 type Video = { video: string; portada?: string; capitulos?: { t: number; titulo: string }[] };
 const VIDEOS: Record<string, Video> = {
   "m-0-1": {
-    "video": "/videos/mentoria/m-0-1-a2eb5a6081.mp4",
-    "portada": "/videos/mentoria/m-0-1-a2eb5a6081.jpg"
+    "video": "/videos/mentoria/m-0-1-80d058b716.mp4",
+    "portada": "/videos/mentoria/m-0-1-80d058b716.jpg"
   },
   "m-0-2": {
     "video": "/videos/mentoria/m-0-2-ca339fb62c.mp4",
