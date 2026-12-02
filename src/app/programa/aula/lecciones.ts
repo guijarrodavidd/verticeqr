@@ -289,15 +289,37 @@ Antes de escribir nada, hazme las preguntas que necesites para hacerlo bien. Des
     tiempo: "15 minutos",
     secciones: [
       {
+        titulo: "Cómo se hace hoy en un hotel",
+        bloques: [
+          {
+            tipo: "texto",
+            texto:
+              "Cada vez que le pides algo a Claude empiezas igual: cuántas habitaciones tienes, a qué hora cierra el restaurante, si a los dueños les hablas de tú. Son unos 5 minutos cada vez. Si lo usas 6 veces al día, se va media hora diaria en explicar el hotel, y 2 horas y media a la semana.",
+          },
+          {
+            tipo: "texto",
+            texto:
+              "Y cuando se te olvida un dato, Claude lo rellena con algo que suena bien. Un precio de parking que no es el tuyo, o una cena en la terraza que en invierno está cerrada. Lo tienes que leer con lupa y al final tardas lo mismo que haciéndolo a mano.",
+          },
+          {
+            tipo: "texto",
+            texto:
+              "La información ya existe, repartida: el manual del recepcionista nuevo, la hoja de precios pegada en recepción, las normas que la gobernanta tiene en un cajón. Hoy la juntas en dos o tres páginas. Más largo no ayuda: si le pegas el manual de calidad de 40 páginas, se entretiene en cosas que no usa y contesta peor.",
+          },
+        ],
+      },
+      {
         titulo: "Paso a paso",
         bloques: [
           {
             tipo: "pasos",
             items: [
-              "Descarga la plantilla **Ficha del hotel**, en Word, en Recursos.",
+              "Descarga la plantilla **Ficha del hotel**, en Word, en Recursos. Si ya tienes una ficha de tu hotel, usa esa.",
               "Rellena lo que sepas de memoria y deja en blanco lo demás. No le dediques más de 10 minutos.",
               "Abre un chat nuevo en Claude, adjunta la ficha con el clip y pega el prompt de abajo.",
-              "Contesta lo que te pregunte y pídele la ficha completa. Guárdala, porque con ella montas tu proyecto.",
+              "Contesta sus preguntas como hablas. Si un dato no lo sabes, dile que lo deje entre corchetes.",
+              "Pídele «enséñame la ficha completa» y haz las tres pruebas de más abajo.",
+              "Guárdala con la fecha de hoy arriba del todo, porque con ella montas tu proyecto.",
             ],
           },
         ],
@@ -308,13 +330,14 @@ Antes de escribir nada, hazme las preguntas que necesites para hacerlo bien. Des
           {
             tipo: "lista",
             items: [
-              "**El hotel:** nombre, ubicación, tipo y habitaciones por tipo.",
-              "**Servicios y horarios:** restaurante, bar, piscina y recepción.",
-              "**Lo que se vende aparte,** con su precio: parking, salida tardía, cenas especiales o traslados.",
-              "**El equipo por cargos,** sin nombres: qué departamentos hay y quién manda en cada uno.",
+              "**El hotel:** tipo, dónde está, si abre todo el año y habitaciones por tipo. Y lo que sabe cualquiera que lleve un mes dentro: qué habitaciones tienen vistas, cuáles dan a la calle, cuáles están adaptadas.",
+              "**Servicios y horarios,** con las excepciones. Si no pone que el bar de la piscina solo abre de mayo a octubre, Claude da por hecho que abre todo el año.",
+              "**Lo que se vende aparte,** con su precio. Es lo que más se olvida y lo que más dinero da, porque Claude lo puede proponer en un correo o en una respuesta.",
+              "**El equipo por cargos,** nunca con nombres.",
+              "**Quién puede aprobar qué.** Por ejemplo, recepción hasta un 10 % de descuento y lo demás lo decides tú. Así Claude sabe cuándo decir «lo consulto con dirección».",
               "**Las temporadas:** qué meses son altos, medios y bajos.",
-              "**Cómo escribes:** de tú o de usted, tu firma y el tono.",
-              "**Lo que nunca debe hacer,** por ejemplo prometer una mejora gratis o un descuento sin consultarte.",
+              "**Cómo escribes:** de tú o de usted, tu firma y dos correos tuyos que te gusten, sin nombres, para que copie el tono.",
+              "**Lo que nunca debe hacer,** y una línea que no puede faltar: «Si algo no está en la ficha, pregúntame antes de contestar».",
             ],
           },
         ],
@@ -325,33 +348,112 @@ Antes de escribir nada, hazme las preguntas que necesites para hacerlo bien. Des
           {
             tipo: "prompt",
             texto:
-              "Te adjunto la ficha de mi hotel. Léela entera y dime qué te falta para ayudarme en el día a día con correos, reseñas, informes y el equipo. Hazme las preguntas de una en una. Cuando acabemos, devuélveme la ficha completa con todo lo que te haya contado, en el mismo orden.",
+              "Te adjunto la ficha de mi hotel. Léela entera y dime qué te falta para ayudarme en el día a día con correos, reseñas, informes y el equipo. Hazme las preguntas de una en una y espera mi respuesta antes de la siguiente. Si te digo que un dato no lo sé, déjalo entre corchetes y sigue. Cuando acabemos, devuélveme la ficha completa con todo lo que te haya contado, en el mismo orden.",
+          },
+        ],
+      },
+      {
+        titulo: "Las tres pruebas",
+        bloques: [
+          { tipo: "texto", texto: "Con la ficha completa, en el mismo chat, comprueba que se la sabe. Cambia lo que va entre corchetes por algo de tu hotel." },
+          { tipo: "prompt", texto: "Un huésped pregunta si puede quedarse hasta las [3] el día de salida. ¿Qué le contesto?" },
+          {
+            tipo: "prompt",
+            texto:
+              "Prepárame la respuesta a esta queja de un huésped:\n\n«Estuvimos en noviembre y el bar de la piscina estaba cerrado. Nadie nos avisó al reservar.»",
+          },
+          { tipo: "prompt", texto: "¿El hotel admite perros?" },
+          {
+            tipo: "texto",
+            texto:
+              "La tercera es la que más importa. Si no lo has puesto en la ficha, tiene que preguntarte cuál es la norma. Se la dices y le pides que la añada a la ficha.",
+          },
+        ],
+      },
+      {
+        titulo: "Casos ya rellenados",
+        bloques: [
+          {
+            tipo: "texto",
+            texto: "Las partes que más cuestan, escritas para ocho hoteles distintos. Copia la que se parezca al tuyo y cambia los datos.",
+          },
+          {
+            tipo: "casos",
+            items: [
+              {
+                titulo: "Urbano de empresa, 120 habitaciones",
+                texto:
+                  "Servicios y horarios\n- Desayuno de 6:30 a 10:30 entre semana y de 7:30 a 11:00 el fin de semana.\n- El restaurante solo abre a mediodía de lunes a viernes. Por la noche no hay cena.\n- Sala de reuniones para 20 personas, de 8:00 a 20:00.\n\nLo que se vende aparte\n- Parking, 22 € al día.\n- Salida tardía hasta las 15:00, 30 €.\n- Sala de reuniones, 180 € la jornada con café.\n\nQuién puede aprobar qué\n- Recepción puede cambiar la fecha de una reserva de empresa sin coste si avisan con 24 horas.\n- Las tarifas de empresa nuevas las aprueba el director.",
+              },
+              {
+                titulo: "Vacacional de playa, 200 habitaciones",
+                texto:
+                  "Servicios y horarios\n- Piscina de 9:00 a 20:00, de abril a octubre.\n- Club infantil de 10:00 a 13:00 y de 16:00 a 19:00, solo en julio y agosto.\n- Buffet de cena de 19:00 a 22:30. En temporada baja cierra un comedor y se cena en el otro.\n\nLo que se vende aparte\n- Hamaca con sombrilla en la playa, 15 € al día.\n- Media pensión, 28 € por adulto y noche, 14 € por niño.\n\nQuién puede aprobar qué\n- Recepción puede regalar un cóctel de bienvenida si hay una queja.\n- Cualquier noche gratis o descuento en la factura lo decide el director.",
+              },
+              {
+                titulo: "Rural con restaurante, 18 habitaciones",
+                texto:
+                  "El hotel\n- Casa de piedra a 3 km del pueblo, con camino de tierra los últimos 800 metros.\n- Sin ascensor. Las habitaciones 1 y 2 están en planta baja.\n\nServicios y horarios\n- Recepción de 9:00 a 21:00. Fuera de esa hora hay un teléfono de guardia.\n- El restaurante cierra domingo noche y lunes todo el día.\n\nLo que se vende aparte\n- Cena de temporada, 38 € por persona, con reserva el día antes.\n- Ruta guiada a caballo, 45 € por persona.",
+              },
+              {
+                titulo: "Boutique en el centro, 30 habitaciones",
+                texto:
+                  "El hotel\n- Edificio de 1900 rehabilitado. Las habitaciones exteriores dan a una calle con terrazas y hay ruido hasta la 1:00. Las interiores son tranquilas.\n\nServicios y horarios\n- Sin restaurante. Desayuno de 8:00 a 11:00.\n- Sin parking propio. Hay uno público a 200 metros.\n\nQuién puede aprobar qué\n- Si alguien se queja del ruido, recepción puede cambiarle a una interior si hay libre.\n\nLo que nunca debe hacer\n- Prometer una habitación interior antes de que el huésped llegue.",
+              },
+              {
+                titulo: "Resort con spa, 150 habitaciones",
+                texto:
+                  "Servicios y horarios\n- Spa de 10:00 a 21:00. Menores de 16 años solo de 10:00 a 12:00.\n- Restaurante gastronómico de jueves a domingo, con reserva.\n\nLo que se vende aparte\n- Circuito de spa, 35 €. Gratis para quien reserva una suite.\n- Masaje de 50 minutos, 75 €.\n- Mejora a suite, 90 € por noche, según disponibilidad.\n\nQuién puede aprobar qué\n- El spa puede regalar el circuito como compensación.\n- La mejora gratis solo la da el director.",
+              },
+              {
+                titulo: "Hotel de carretera, 60 habitaciones",
+                texto:
+                  "El hotel\n- Al lado de la autovía, salida 42. La mayoría son una sola noche: transportistas, comerciales y familias de paso.\n\nServicios y horarios\n- Recepción 24 horas.\n- Desayuno desde las 6:00.\n- Cena de menú de 20:00 a 22:30.\n\nLo que se vende aparte\n- Aparcamiento para camión, 12 € la noche.\n- Bolsa de desayuno para llevar, 7 €, encargándola la noche antes.\n\nCómo escribo\n- De tú a los transportistas habituales y de usted al resto.",
+              },
+              {
+                titulo: "Hostal familiar, 12 habitaciones",
+                texto:
+                  "El hotel\n- Sin desayuno propio. Damos un 10 % de descuento en la cafetería de abajo.\n\nServicios y horarios\n- Recepción de 8:00 a 23:00. Quien llega más tarde recibe un código para la puerta el mismo día por la tarde.\n\nLo que nunca debe hacer\n- Mandar el código de la puerta antes del mismo día de llegada.\n- Decir que hay ascensor. No lo hay.\n\nSi algo no está en la ficha, pregúntame antes de contestar.",
+              },
+              {
+                titulo: "Hotel de montaña, 45 habitaciones",
+                texto:
+                  "Servicios y horarios\n- Abierto de diciembre a abril y de junio a septiembre. Cerrado en mayo, octubre y noviembre.\n- Guardaesquís con taquilla, de 8:00 a 19:00.\n\nLo que se vende aparte\n- Forfait con un 10 % de descuento si se compra en recepción.\n- Alquiler de material, 25 € al día.\n\nTemporadas\n- Alta en Navidad, Semana Santa y los fines de semana de enero a marzo.\n- Baja entre semana en enero y en junio.",
+              },
+            ],
           },
         ],
       },
     ],
     asiQueda: {
-      titulo: "Así queda · Hotel Brisalta",
+      titulo: "Así queda",
       bloques: [
-        { tipo: "texto", texto: "**La respuesta de Claude**" },
+        { tipo: "texto", texto: "**La respuesta de Claude al leer la ficha del vídeo**" },
         {
           tipo: "cita",
           texto:
-            "He leído la ficha del Hotel Brisalta. Las habitaciones y los horarios están muy completos. Para ayudarte bien me faltan cuatro cosas. Quién lleva cada departamento, por cargo. Cómo firmas los correos y si a los dueños les hablas de tú o de usted. Lo que se paga aparte y a qué precio. Y las temporadas del hotel. Empezamos por la primera. ¿Qué departamentos tiene el hotel y quién es el responsable de cada uno?",
+            "He leído la ficha. Las habitaciones y los horarios están completos. Me faltan cuatro cosas: quién lleva cada departamento, cómo firmas, lo que se cobra aparte y las temporadas. Empezamos por la primera. ¿Qué departamentos tiene el hotel y quién es el responsable de cada uno?",
         },
-        { tipo: "texto", texto: "Al acabar, Claude te devuelve la ficha completa. La del Hotel Brisalta la tienes de ejemplo en Recursos." },
+        {
+          tipo: "texto",
+          texto:
+            "Son justo los cuatro huecos que se dejaron a propósito. Al acabar, Claude devuelve la ficha completa. La del vídeo la tienes en Recursos como **Ficha del hotel (ejemplo)**.",
+        },
       ],
     },
     revisalo: [
-      "Que no haya nombres de empleados ni datos de huéspedes. Solo cargos.",
+      "Que no haya nombres de empleados ni datos de huéspedes. Solo cargos y tu firma.",
       "Que los precios y los horarios sean los de este año.",
-      "Que el tono que describe sea el tuyo.",
+      "Que el tono que describe sea el tuyo, el que usas cuando escribes tú.",
+      "Que cuente lo que pasa de verdad en el hotel. Si el folleto dice servicio de habitaciones 24 horas y por la noche lo sube el recepcionista cuando puede, escribe eso.",
+      "Que no se contradiga. Si en un sitio el desayuno acaba a las 10:30 y en otro a las 11:00, Claude se queda con una y no sabes con cuál.",
     ],
     siNoTeSale: [
       "Si te pregunta demasiado, dile «pregúntame solo lo imprescindible».",
       "Si no puede leer el Word, copia el texto y pégalo en el chat.",
+      "Si un día contesta con un precio del año pasado, casi siempre es que la ficha se ha quedado vieja. Cámbiala y pon la fecha nueva arriba.",
     ],
-    recibes: ["La plantilla de la ficha del hotel, en Word.", "La ficha del Hotel Brisalta ya rellena, como ejemplo."],
+    recibes: ["La plantilla de la ficha del hotel, en Word.", "La ficha del vídeo ya rellena, como ejemplo.", "Las tres pruebas y ocho casos ya rellenados para copiar."],
   },
 };
 

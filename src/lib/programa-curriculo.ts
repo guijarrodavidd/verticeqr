@@ -215,7 +215,7 @@ export const MODULOS: Modulo[] = [
 
 export const RECURSOS: Recurso[] = [
   { titulo: "Plantilla de la ficha del hotel (Word)", semana: "Semana 1", abre: 2, archivo: "ficha-del-hotel" },
-  { titulo: "Ficha del Hotel Brisalta rellena, de ejemplo (Word)", semana: "Semana 1", abre: 2, archivo: "ficha-brisalta" },
+  { titulo: "Ficha de ejemplo ya rellena, la del vídeo (Word)", semana: "Semana 1", abre: 2, archivo: "ficha-ejemplo" },
   { titulo: "6 asistentes por departamento", semana: "Semana 1", abre: 2 },
   { titulo: "Plantilla del cuadrante", semana: "Semana 2", abre: 7 },
   { titulo: "Plantillas del informe del mes y de la presentación para los dueños", semana: "Semana 3", abre: 14 },
@@ -229,7 +229,7 @@ export const RECURSOS: Recurso[] = [
 // descargan con sesión de alumno y con su semana abierta.
 export const DESCARGAS: Record<string, { fichero: string; nombre: string }> = {
   "ficha-del-hotel": { fichero: "ficha-del-hotel.docx", nombre: "Ficha del hotel.docx" },
-  "ficha-brisalta": { fichero: "ficha-hotel-brisalta.docx", nombre: "Ficha del Hotel Brisalta.docx" },
+  "ficha-ejemplo": { fichero: "ficha-de-ejemplo.docx", nombre: "Ficha del hotel (ejemplo).docx" },
 };
 
 export const TOTAL_DIAS = 21;
