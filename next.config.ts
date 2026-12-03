@@ -31,6 +31,8 @@ const nextConfig: NextConfig = {
       { source: "/nivel", destination: "/nivel/index.html" },
       { source: "/gm", destination: "/gm/index.html" },
       { source: "/skills", destination: "/skills/index.html" },
+      // Recurso del post CARPETA (3-dic-2026): las 40 skills de Claude para tu hotel, en 8 carpetas.
+      { source: "/skills-hotel", destination: "/skills-hotel/index.html" },
       { source: "/equipo-ia", destination: "/equipo-ia/index.html" },
       { source: "/despacho", destination: "/despacho/index.html" },
       { source: "/informe", destination: "/informe/index.html" },
