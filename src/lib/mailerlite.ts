@@ -1,13 +1,24 @@
 // Alta en MailerLite de quien pide un recurso, para que arranque la bienvenida.
 //
-// Variables en el servidor (si falta la clave, no hace nada):
-//   MAILERLITE_API_KEY        clave de API de MailerLite (Integraciones → API)
-//   MAILERLITE_GROUP_HECTOR   id del grupo «Recursos Héctor» (programa y mentoría)
-//   MAILERLITE_GROUP_VERTICE  id del grupo «Recursos Vértice» (opcional)
+// La clave y los grupos se leen primero de las variables del servidor y, si no
+// están, de los ajustes que Héctor guarda en el panel (/app/ajustes):
+//   MAILERLITE_API_KEY        · ajuste mailerlite_api_key
+//   MAILERLITE_GROUP_HECTOR   · ajuste mailerlite_group_hector (por defecto «Recursos Héctor»)
+//   MAILERLITE_GROUP_VERTICE  · ajuste mailerlite_group_vertice (opcional)
+// Sin clave no hace nada. Sin grupo para su marca, el contacto no se envía.
 //
-// En MailerLite hay que crear antes el campo personalizado «recurso» (texto):
-// el correo 1 de la bienvenida lo usa para nombrar el recurso que pidió.
-// La llamada es un alta o actualización: si ya existe, se le suma el grupo.
+// En MailerLite existe el campo personalizado «recurso» (texto): el correo 1 de
+// la bienvenida lo usa para nombrar el recurso que pidió. La llamada es un alta
+// o actualización: si ya existe, se le suma el grupo.
+
+import { leerAjuste, guardarAjuste } from "./ajustes";
+import { getPool } from "./db";
+import { getRecurso, esDeHector } from "./recursos";
+
+const API = "https://connect.mailerlite.com/api";
+const GRUPO_HECTOR_POR_DEFECTO = "205829822247601186"; // «Recursos Héctor»
+
+type Marca = "hector" | "vertice";
 
 type Alta = {
   email: string;
@@ -15,32 +26,141 @@ type Alta = {
   telefono?: string;
   recurso: string; // título del recurso
   slug: string;
-  marca: "hector" | "vertice";
+  marca: Marca;
 };
 
-export async function altaMailerLite({ email, nombre, telefono, recurso, slug, marca }: Alta) {
-  const clave = process.env.MAILERLITE_API_KEY;
-  if (!clave) return;
+async function config() {
+  const clave = process.env.MAILERLITE_API_KEY || (await leerAjuste("mailerlite_api_key"));
+  const grupoHector =
+    process.env.MAILERLITE_GROUP_HECTOR || (await leerAjuste("mailerlite_group_hector")) || GRUPO_HECTOR_POR_DEFECTO;
+  const grupoVertice = process.env.MAILERLITE_GROUP_VERTICE || (await leerAjuste("mailerlite_group_vertice"));
+  return {
+    clave,
+    origenClave: process.env.MAILERLITE_API_KEY ? "servidor" : clave ? "panel" : null,
+    grupos: { hector: grupoHector, vertice: grupoVertice } as Record<Marca, string | null>,
+  };
+}
 
-  const grupo = marca === "hector" ? process.env.MAILERLITE_GROUP_HECTOR : process.env.MAILERLITE_GROUP_VERTICE;
-  const fields: Record<string, string> = { recurso };
-  if (nombre) fields.name = nombre;
-  if (telefono) fields.phone = telefono;
+async function enviar(clave: string, grupo: string, a: Alta) {
+  const fields: Record<string, string> = { recurso: a.recurso };
+  if (a.nombre) fields.name = a.nombre;
+  if (a.telefono) fields.phone = a.telefono;
+  const res = await fetch(`${API}/subscribers`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ email: a.email, fields, groups: [grupo] }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 300)}`);
+}
 
+export async function altaMailerLite(a: Alta) {
   try {
-    const res = await fetch("https://connect.mailerlite.com/api/subscribers", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${clave}`,
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({ email, fields, ...(grupo ? { groups: [grupo] } : {}) }),
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) console.error("[mailerlite] alta rechazada", res.status, (await res.text()).slice(0, 300));
+    const { clave, grupos } = await config();
+    const grupo = grupos[a.marca];
+    if (!clave || !grupo) return;
+    await enviar(clave, grupo, a);
   } catch (err) {
     // Si MailerLite falla, el lead sigue guardado en la BD y en la hoja.
-    console.error("[mailerlite] no se pudo dar de alta", slug, err);
+    console.error("[mailerlite] no se pudo dar de alta", a.slug, err);
   }
+}
+
+/** Para el panel: si hay clave, de dónde sale y sus últimos 4 caracteres. */
+export async function estadoMailerLite() {
+  const { clave, origenClave, grupos } = await config();
+  return {
+    conectado: !!clave,
+    origenClave,
+    terminaEn: clave ? clave.slice(-4) : null,
+    grupoHector: grupos.hector,
+    grupoVertice: grupos.vertice,
+  };
+}
+
+/** Comprueba una clave antes de guardarla: pide el grupo «Recursos Héctor». */
+export async function probarClave(clave: string, grupo: string): Promise<string | null> {
+  try {
+    const res = await fetch(`${API}/groups/${encodeURIComponent(grupo)}`, {
+      headers: { Authorization: `Bearer ${clave}`, Accept: "application/json" },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (res.status === 401) return "MailerLite no acepta esa clave.";
+    if (res.status === 404) return "La clave vale, pero ese grupo no existe en tu cuenta.";
+    if (!res.ok) return `MailerLite respondió ${res.status}.`;
+    return null;
+  } catch {
+    return "No se pudo conectar con MailerLite.";
+  }
+}
+
+type FilaLead = { nombre: string; email: string; telefono: string | null; origen: string };
+
+/** Contactos de recursos guardados antes de conectar MailerLite que aceptaron recibir correos. */
+async function anterioresQueAceptaron(): Promise<Alta[]> {
+  const [rows] = await getPool().query(
+    `SELECT nombre, email, telefono, origen FROM leads
+     WHERE origen LIKE 'recurso:%' AND mensaje LIKE '%Acepta recibir información: sí%'
+     ORDER BY created_at`,
+  );
+  const vistos = new Set<string>();
+  const out: Alta[] = [];
+  for (const f of rows as FilaLead[]) {
+    const email = f.email.trim().toLowerCase();
+    if (!email || vistos.has(email)) continue;
+    vistos.add(email);
+    const slug = f.origen.slice("recurso:".length);
+    const r = getRecurso(slug);
+    out.push({
+      email,
+      nombre: f.nombre && f.nombre !== "(sin nombre)" ? f.nombre : undefined,
+      telefono: f.telefono ?? undefined,
+      recurso: r?.titulo ?? slug,
+      slug,
+      marca: esDeHector(r) ? "hector" : "vertice",
+    });
+  }
+  return out;
+}
+
+const POR_TANDA = 80; // ~50 s por clic, para no pasarse del tiempo de la petición
+
+async function yaPasados(marca: Marca): Promise<Set<string>> {
+  const v = await leerAjuste(`mailerlite_pasados_${marca}`);
+  return new Set((v ?? "").split("\n").filter(Boolean));
+}
+
+/** Pendientes de pasar a MailerLite, por marca. */
+export async function contarAnteriores() {
+  const lista = await anterioresQueAceptaron();
+  const [h, v] = await Promise.all([yaPasados("hector"), yaPasados("vertice")]);
+  return {
+    hector: lista.filter((a) => a.marca === "hector" && !h.has(a.email)).length,
+    vertice: lista.filter((a) => a.marca === "vertice" && !v.has(a.email)).length,
+  };
+}
+
+/** Pasa a MailerLite una tanda de contactos anteriores de una marca (límite de MailerLite: 120 por minuto). */
+export async function pasarAnteriores(marca: Marca) {
+  const { clave, grupos } = await config();
+  const grupo = grupos[marca];
+  if (!clave || !grupo) return { enviados: 0, fallos: 0, quedan: 0, error: "Falta la clave o el grupo." };
+  const pasados = await yaPasados(marca);
+  const pendientes = (await anterioresQueAceptaron()).filter((a) => a.marca === marca && !pasados.has(a.email));
+  const tanda = pendientes.slice(0, POR_TANDA);
+  let enviados = 0;
+  let fallos = 0;
+  for (const a of tanda) {
+    try {
+      await enviar(clave, grupo, a);
+      pasados.add(a.email);
+      enviados++;
+    } catch (err) {
+      fallos++;
+      console.error("[mailerlite] fallo al pasar", a.email, err);
+    }
+    await new Promise((r) => setTimeout(r, 550));
+  }
+  await guardarAjuste(`mailerlite_pasados_${marca}`, [...pasados].join("\n"));
+  return { enviados, fallos, quedan: pendientes.length - enviados, error: null };
 }
