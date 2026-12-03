@@ -20,12 +20,18 @@ const GRUPO_HECTOR_POR_DEFECTO = "205829822247601186"; // «Recursos Héctor»
 
 type Marca = "hector" | "vertice";
 
+/** El destino del recurso como dirección completa (los de la web vienen como /ruta). */
+export function enlaceRecurso(destino: string) {
+  return destino.startsWith("/") ? `https://verticeqr.com${destino}` : destino;
+}
+
 type Alta = {
   email: string;
   nombre?: string;
   telefono?: string;
   recurso: string; // título del recurso
   slug: string;
+  enlace?: string; // dirección completa del recurso, para el correo 1
   marca: Marca;
 };
 
@@ -43,6 +49,7 @@ async function config() {
 
 async function enviar(clave: string, grupo: string, a: Alta) {
   const fields: Record<string, string> = { recurso: a.recurso };
+  if (a.enlace) fields.enlace = a.enlace;
   if (a.nombre) fields.name = a.nombre;
   if (a.telefono) fields.phone = a.telefono;
   const res = await fetch(`${API}/subscribers`, {
@@ -117,6 +124,7 @@ async function anterioresQueAceptaron(): Promise<Alta[]> {
       telefono: f.telefono ?? undefined,
       recurso: r?.titulo ?? slug,
       slug,
+      enlace: r ? enlaceRecurso(r.destino) : undefined,
       marca: esDeHector(r) ? "hector" : "vertice",
     });
   }
