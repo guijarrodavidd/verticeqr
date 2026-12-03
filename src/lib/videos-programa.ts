@@ -5,6 +5,10 @@ export const VIDEOS_21: Record<string, { video: string; portada?: string; capitu
     "portada": "/videos/programa/p-dia-02-19d190fc67.jpg",
     "video": "/videos/programa/p-dia-02-19d190fc67.mp4"
   },
+  "dia-04": {
+    "portada": "/videos/programa/p-dia-04-b1493edeb7.jpg",
+    "video": "/videos/programa/p-dia-04-b1493edeb7.mp4"
+  },
   "fundamentos": {
     "portada": "/videos/programa/p-fundamentos-86d48b2bba.jpg",
     "video": "/videos/programa/p-fundamentos-86d48b2bba.mp4"
