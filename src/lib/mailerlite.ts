@@ -14,6 +14,7 @@
 import { leerAjuste, guardarAjuste } from "./ajustes";
 import { getPool } from "./db";
 import { getRecurso, esDeHector } from "./recursos";
+import { asignarVersion } from "./puntuacion";
 
 const API = "https://connect.mailerlite.com/api";
 const GRUPO_HECTOR_POR_DEFECTO = "205829822247601186"; // «Recursos Héctor»
@@ -35,19 +36,35 @@ type Alta = {
   marca: Marca;
 };
 
-async function config() {
+export async function config() {
   const clave = process.env.MAILERLITE_API_KEY || (await leerAjuste("mailerlite_api_key"));
   const grupoHector =
     process.env.MAILERLITE_GROUP_HECTOR || (await leerAjuste("mailerlite_group_hector")) || GRUPO_HECTOR_POR_DEFECTO;
   const grupoVertice = process.env.MAILERLITE_GROUP_VERTICE || (await leerAjuste("mailerlite_group_vertice"));
+  // Test de la bienvenida: cada contacto de Héctor entra además en «Bienvenida A» o «Bienvenida B».
+  const versiones = {
+    A: await leerAjuste("mailerlite_group_a"),
+    B: await leerAjuste("mailerlite_group_b"),
+  };
   return {
+    versiones,
     clave,
     origenClave: process.env.MAILERLITE_API_KEY ? "servidor" : clave ? "panel" : null,
     grupos: { hector: grupoHector, vertice: grupoVertice } as Record<Marca, string | null>,
   };
 }
 
-async function enviar(clave: string, grupo: string, a: Alta) {
+/** Los grupos de un contacto: el de su marca y, si es de Héctor, el de su versión de la bienvenida. */
+async function gruposDe(a: Alta, c: Awaited<ReturnType<typeof config>>): Promise<string[]> {
+  const grupo = c.grupos[a.marca];
+  if (!grupo) return [];
+  if (a.marca !== "hector") return [grupo];
+  const v = await asignarVersion(a.email);
+  const grupoVersion = c.versiones[v];
+  return grupoVersion ? [grupo, grupoVersion] : [grupo];
+}
+
+async function enviar(clave: string, grupos: string[], a: Alta) {
   const fields: Record<string, string> = { recurso: a.recurso };
   if (a.enlace) fields.enlace = a.enlace;
   if (a.nombre) fields.name = a.nombre;
@@ -55,7 +72,7 @@ async function enviar(clave: string, grupo: string, a: Alta) {
   const res = await fetch(`${API}/subscribers`, {
     method: "POST",
     headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ email: a.email, fields, groups: [grupo] }),
+    body: JSON.stringify({ email: a.email, fields, groups: grupos }),
     signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 300)}`);
@@ -63,10 +80,11 @@ async function enviar(clave: string, grupo: string, a: Alta) {
 
 export async function altaMailerLite(a: Alta) {
   try {
-    const { clave, grupos } = await config();
-    const grupo = grupos[a.marca];
-    if (!clave || !grupo) return;
-    await enviar(clave, grupo, a);
+    const c = await config();
+    if (!c.clave) return;
+    const grupos = await gruposDe(a, c);
+    if (!grupos.length) return;
+    await enviar(c.clave, grupos, a);
   } catch (err) {
     // Si MailerLite falla, el lead sigue guardado en la BD y en la hoja.
     console.error("[mailerlite] no se pudo dar de alta", a.slug, err);
@@ -75,8 +93,10 @@ export async function altaMailerLite(a: Alta) {
 
 /** Para el panel: si hay clave, de dónde sale y sus últimos 4 caracteres. */
 export async function estadoMailerLite() {
-  const { clave, origenClave, grupos } = await config();
+  const { clave, origenClave, grupos, versiones } = await config();
   return {
+    grupoA: versiones.A,
+    grupoB: versiones.B,
     conectado: !!clave,
     origenClave,
     terminaEn: clave ? clave.slice(-4) : null,
@@ -150,9 +170,9 @@ export async function contarAnteriores() {
 
 /** Pasa a MailerLite una tanda de contactos anteriores de una marca (límite de MailerLite: 120 por minuto). */
 export async function pasarAnteriores(marca: Marca) {
-  const { clave, grupos } = await config();
-  const grupo = grupos[marca];
-  if (!clave || !grupo) return { enviados: 0, fallos: 0, quedan: 0, error: "Falta la clave o el grupo." };
+  const c = await config();
+  const { clave } = c;
+  if (!clave || !c.grupos[marca]) return { enviados: 0, fallos: 0, quedan: 0, error: "Falta la clave o el grupo." };
   const pasados = await yaPasados(marca);
   const pendientes = (await anterioresQueAceptaron()).filter((a) => a.marca === marca && !pasados.has(a.email));
   const tanda = pendientes.slice(0, POR_TANDA);
@@ -160,7 +180,7 @@ export async function pasarAnteriores(marca: Marca) {
   let fallos = 0;
   for (const a of tanda) {
     try {
-      await enviar(clave, grupo, a);
+      await enviar(clave, await gruposDe(a, c), a);
       pasados.add(a.email);
       enviados++;
     } catch (err) {

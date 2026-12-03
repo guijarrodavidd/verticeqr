@@ -44,11 +44,15 @@ export default function LeadsList({
   cambiarEstadoAction,
   guardarAction,
   borrarAction,
+  puntos = {},
+  contestoAction,
 }: {
   leads: Lead[];
   cambiarEstadoAction: ServerAction;
   guardarAction: ServerAction;
   borrarAction: ServerAction;
+  puntos?: Record<string, { total: number; version: string }>;
+  contestoAction?: ServerAction;
 }) {
   const [seleccionado, setSeleccionado] = useState<Lead | null>(null);
 
@@ -98,6 +102,19 @@ export default function LeadsList({
                 <span style={{ color: origen.color, fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600 }}>
                   {origen.label}
                 </span>
+                {puntos[l.email.toLowerCase()] && (
+                  <span title="Puntos (abrir 2, clic 6, contestar 8, otro recurso 10) y versión de la bienvenida" style={{ color: "#5ee6d8", fontSize: "0.78rem", fontWeight: 600 }}>
+                    {puntos[l.email.toLowerCase()].total} pts · {puntos[l.email.toLowerCase()].version}
+                  </span>
+                )}
+                {contestoAction && puntos[l.email.toLowerCase()] && (
+                  <form action={contestoAction} onClick={(e) => e.stopPropagation()}>
+                    <input type="hidden" name="email" value={l.email} />
+                    <button type="submit" title="Ha contestado a un correo: +8" style={{ background: "transparent", border: "1px solid #5ee6d855", color: "#5ee6d8", borderRadius: 999, fontSize: "0.72rem", padding: "0.1rem 0.5rem", cursor: "pointer" }}>
+                      +8
+                    </button>
+                  </form>
+                )}
                 <span style={{ color: "#6b7280", fontSize: "0.78rem" }}>
                   {formatFechaCorta(l.created_at)}
                 </span>

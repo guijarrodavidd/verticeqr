@@ -13,6 +13,9 @@ import {
   type FiltrosLeads,
 } from "@/lib/leads";
 import LeadsList from "./LeadsList";
+import { config as configMailerLite } from "@/lib/mailerlite";
+import { sincronizarSiToca, puntosPorEmail, sumarRespuesta, UMBRAL_LLAMAR, type Puntos } from "@/lib/puntuacion";
+import { getRecurso } from "@/lib/recursos";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +49,46 @@ export default async function LeadsPage({
     listarLeads(filtros),
     contarLeadsPorEstado(),
   ]);
+
+  // Puntuación de Abreu (abrir 2, clic 6, contestar 8, otro recurso 10) y test A/B de la bienvenida.
+  let puntos: Record<string, Puntos> = {};
+  try {
+    const ml = await configMailerLite();
+    await sincronizarSiToca(ml.clave, ml.grupos.hector);
+    puntos = await puntosPorEmail();
+  } catch (err) {
+    console.error("[leads] sin puntuación", err);
+  }
+  const todos = await listarLeads({ estado: "todos" });
+  const ultimoPorEmail = new Map<string, (typeof todos)[number]>();
+  for (const l of todos) {
+    const e = l.email.toLowerCase();
+    if (!ultimoPorEmail.has(e)) ultimoPorEmail.set(e, l);
+  }
+  const paraLlamar = [...ultimoPorEmail.entries()]
+    .map(([e, l]) => ({ lead: l, p: puntos[e] }))
+    .filter((x) => x.p && x.p.total >= UMBRAL_LLAMAR && x.lead.estado !== "cerrado" && x.lead.estado !== "perdido")
+    .sort((a, b) => b.p.total - a.p.total)
+    .slice(0, 20);
+  const resumenAB = (["A", "B"] as const).map((v) => {
+    const lista = Object.values(puntos).filter((p) => p.version === v);
+    return {
+      v,
+      contactos: lista.length,
+      calientes: lista.filter((p) => p.total >= UMBRAL_LLAMAR).length,
+      media: lista.length ? Math.round(lista.reduce((a, p) => a + p.total, 0) / lista.length) : 0,
+    };
+  });
+  const puntosTarjeta: Record<string, { total: number; version: string }> = {};
+  for (const [e, p] of Object.entries(puntos)) puntosTarjeta[e] = { total: p.total, version: p.version };
+
+  async function contesto(formData: FormData) {
+    "use server";
+    const email = String(formData.get("email") ?? "");
+    if (!email) return;
+    await sumarRespuesta(email);
+    revalidatePath("/app/leads");
+  }
 
   async function cambiarEstado(formData: FormData) {
     "use server";
@@ -98,6 +141,45 @@ export default async function LeadsPage({
         páginas de demo. Cambia el estado conforme avanza la negociación.
       </p>
 
+      {Object.keys(puntos).length > 0 && (
+        <section style={{ background: "rgba(94,230,216,0.06)", border: "1px solid rgba(94,230,216,0.25)", borderRadius: 14, padding: "1.1rem 1.2rem", marginBottom: "1.8rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.8rem" }}>
+            <h2 style={{ margin: 0, fontSize: "1.15rem" }}>Para llamar hoy · {UMBRAL_LLAMAR} puntos o más</h2>
+            <span style={{ fontSize: "0.82rem", color: "#9ca3af" }}>
+              Abrir 2 · clic 6 · contestar 8 · otro recurso 10 ·{" "}
+              {resumenAB.map((r) => `Versión ${r.v}: ${r.contactos} contactos, ${r.calientes} con ${UMBRAL_LLAMAR}+, media ${r.media}`).join(" · ")}
+            </span>
+          </div>
+          {paraLlamar.length === 0 ? (
+            <div style={{ color: "#9ca3af", fontSize: "0.92rem" }}>Nadie pasa de {UMBRAL_LLAMAR} todavía.</div>
+          ) : (
+            <div style={{ display: "grid", gap: "0.5rem" }}>
+              {paraLlamar.map(({ lead, p }) => {
+                const slug = lead.origen.startsWith("recurso:") ? lead.origen.slice(9) : "";
+                return (
+                  <div key={lead.id} style={{ display: "flex", alignItems: "center", gap: "0.9rem", flexWrap: "wrap", background: "rgba(0,0,0,0.2)", borderRadius: 10, padding: "0.6rem 0.8rem" }}>
+                    <strong style={{ fontSize: "1.15rem", color: "#5ee6d8", minWidth: 42 }}>{p.total}</strong>
+                    <div style={{ flex: 1, minWidth: 180 }}>
+                      <div style={{ fontWeight: 600 }}>{lead.nombre}</div>
+                      <div style={{ fontSize: "0.8rem", color: "#9ca3af" }}>
+                        {getRecurso(slug)?.titulo ?? lead.origen} · versión {p.version} · {p.aperturas} aperturas, {p.clics} clics, {p.respuestas} respuestas, {p.recursos} recursos
+                      </div>
+                    </div>
+                    {lead.telefono && (
+                      <a href={`tel:${lead.telefono}`} style={{ color: "#cdcdd9" }}>📞 {lead.telefono}</a>
+                    )}
+                    <form action={contesto}>
+                      <input type="hidden" name="email" value={lead.email} />
+                      <button type="submit" className="vqr-filter-chip">Ha contestado +8</button>
+                    </form>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Filtros */}
       <div className="vqr-filters-grid">
         <div className="vqr-filter-group">
@@ -148,6 +230,8 @@ export default async function LeadsPage({
           cambiarEstadoAction={cambiarEstado}
           guardarAction={guardarNotas}
           borrarAction={borrar}
+          puntos={puntosTarjeta}
+          contestoAction={contesto}
         />
       )}
     </div>

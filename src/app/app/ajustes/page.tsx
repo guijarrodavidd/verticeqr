@@ -58,6 +58,12 @@ export default async function AjustesPage({ searchParams }: { searchParams: Prom
       await guardarAjuste("mailerlite_api_key", clave);
     }
     await guardarAjuste("mailerlite_group_hector", grupo);
+    const grupoA = String(formData.get("grupoA") ?? "").trim();
+    const grupoB = String(formData.get("grupoB") ?? "").trim();
+    if (grupoA) await guardarAjuste("mailerlite_group_a", grupoA);
+    else await borrarAjuste("mailerlite_group_a");
+    if (grupoB) await guardarAjuste("mailerlite_group_b", grupoB);
+    else await borrarAjuste("mailerlite_group_b");
     redirect("/app/ajustes?ok=" + encodeURIComponent("Guardado. Los contactos nuevos ya pasan a MailerLite."));
   }
 
@@ -116,6 +122,19 @@ export default async function AjustesPage({ searchParams }: { searchParams: Prom
             <span style={{ fontSize: "0.88rem", color: "#9ca3af" }}>Id del grupo «Recursos Héctor»</span>
             <input name="grupo" defaultValue={estado.grupoHector ?? ""} style={campo} />
           </label>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.8rem" }}>
+            <label style={{ display: "grid", gap: "0.35rem" }}>
+              <span style={{ fontSize: "0.88rem", color: "#9ca3af" }}>Id del grupo «Bienvenida A» (comprar tiempo)</span>
+              <input name="grupoA" defaultValue={estado.grupoA ?? ""} style={campo} />
+            </label>
+            <label style={{ display: "grid", gap: "0.35rem" }}>
+              <span style={{ fontSize: "0.88rem", color: "#9ca3af" }}>Id del grupo «Bienvenida B» (directa a la llamada)</span>
+              <input name="grupoB" defaultValue={estado.grupoB ?? ""} style={campo} />
+            </label>
+          </div>
+          <p style={{ margin: 0, fontSize: "0.85rem", color: "#9ca3af" }}>
+            Cada contacto nuevo entra al azar en A o en B, y cada grupo dispara su automatización. Sin estos dos ids, entran solo en «Recursos Héctor».
+          </p>
           <div style={{ display: "flex", gap: "0.7rem", flexWrap: "wrap" }}>
             <button type="submit" style={boton}>Guardar</button>
           </div>
