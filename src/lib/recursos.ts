@@ -357,6 +357,22 @@ export const RECURSOS: Recurso[] = [
     destino: "/equipo-ia",
     cta: "Ver los 52 agentes",
   },
+  {
+    slug: "skills-hotel",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "Las skills de Claude para tu hotel",
+    subtitulo:
+      "40 skills para el despacho de un hotel, en 8 carpetas. Las subes a Claude una vez y desde ese momento sabe hacer cada tarea a tu manera, con los datos que le pases.",
+    incluye: [
+      "Dirección, números y cierre, recepción, personas y turnos",
+      "Pisos y mantenimiento, restaurante y cocina, comercial y eventos",
+      "«Tu Claude del hotel»: la ficha, tu forma de escribir y cómo pedirle las cosas",
+      "Cada skill en un .zip listo para subir a Claude, con un ejemplo ya hecho",
+    ],
+    destino: "/skills-hotel",
+    cta: "Abrir las 40 skills",
+  },
   // Plantilla: copia este bloque, cambia el slug, el título y el enlace, y ya
   // está publicada en /recurso/<slug>.
   {
