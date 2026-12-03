@@ -56,6 +56,7 @@ export async function pedirRecurso(formData: FormData) {
           acepta: acepta ? "sí" : "no",
           recurso: recurso.titulo,
           slug,
+          marca: esDeHector(recurso) ? "hector" : "vertice",
         }),
         signal: AbortSignal.timeout(5000),
       });
