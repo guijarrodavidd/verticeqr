@@ -12,7 +12,7 @@ type Props = {
 };
 
 const ERRORES: Record<string, string> = {
-  campos: "Rellena el email y el teléfono.",
+  campos: "Rellena el email y el teléfono, y marca la casilla.",
   email: "El email no parece válido.",
   telefono: "El teléfono no parece válido.",
 };
@@ -110,8 +110,12 @@ export default async function RecursoPage({ params, searchParams }: Props) {
                 </label>
 
                 <label className={styles.check}>
-                  <input name="acepta" type="checkbox" />
-                  <span>Acepto recibir información relativa al recurso que solicito</span>
+                  <input name="acepta" type="checkbox" required />
+                  <span>
+                    {hector
+                      ? "Acepto recibir el recurso y los correos de Héctor con rutinas de IA para hoteles y sus propuestas. Me doy de baja cuando quiera."
+                      : "Acepto recibir el recurso y los correos de Vértice con ideas y propuestas para mi hotel. Me doy de baja cuando quiera."}
+                  </span>
                 </label>
 
                 <button type="submit" className={styles.submit}>Obtener recurso</button>

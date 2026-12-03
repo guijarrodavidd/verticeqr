@@ -3,7 +3,8 @@
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { crearLead } from "@/lib/leads";
-import { getRecurso } from "@/lib/recursos";
+import { getRecurso, esDeHector } from "@/lib/recursos";
+import { altaMailerLite } from "@/lib/mailerlite";
 
 // Guarda el lead y abre la puerta del recurso. La página de entrega solo se
 // ve con la cookie que se pone aquí: sin formulario, no hay recurso.
@@ -22,7 +23,7 @@ export async function pedirRecurso(formData: FormData) {
   const telefono = String(formData.get("telefono") ?? "").trim();
   const acepta = formData.get("acepta") === "on";
 
-  if (!email || !telefono) volver("campos");
+  if (!email || !telefono || !acepta) volver("campos");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) volver("email");
   if (telefono.replace(/\D/g, "").length < 9) volver("telefono");
 
@@ -62,6 +63,15 @@ export async function pedirRecurso(formData: FormData) {
       console.error("[recurso] no se pudo enviar el lead a Google Sheets", slug, err);
     }
   }
+
+  await altaMailerLite({
+    email,
+    nombre,
+    telefono,
+    recurso: recurso.titulo,
+    slug,
+    marca: esDeHector(recurso) ? "hector" : "vertice",
+  });
 
   (await cookies()).set(`rec_${slug}`, "1", {
     httpOnly: true,
