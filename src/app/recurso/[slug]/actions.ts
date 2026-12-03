@@ -6,6 +6,11 @@ import { crearLead } from "@/lib/leads";
 import { getRecurso, esDeHector } from "@/lib/recursos";
 import { altaMailerLite, enlaceRecurso } from "@/lib/mailerlite";
 
+// Aplicación web del Apps Script de la hoja «Leads recursos Vertice» (cuenta de Héctor).
+const HOJA_HECTOR =
+  process.env.HOJA_HECTOR_URL ??
+  "https://script.google.com/macros/s/AKfycbwg7QNuN_iAK0mDh_wxJplv8PAloYnd6hzQt2Yp-bFd8aALLJ_IoPrImZvYVtmhREM/exec";
+
 // Guarda el lead y abre la puerta del recurso. La página de entrega solo se
 // ve con la cookie que se pone aquí: sin formulario, no hay recurso.
 export async function pedirRecurso(formData: FormData) {
@@ -62,6 +67,30 @@ export async function pedirRecurso(formData: FormData) {
       });
     } catch (err) {
       console.error("[recurso] no se pudo enviar el lead a Google Sheets", slug, err);
+    }
+  }
+
+  // Hoja de Héctor (su cuenta de Google): guarda la fila y da de alta en
+  // MailerLite desde el script. Solo los recursos con su marca.
+  if (esDeHector(recurso)) {
+    try {
+      await fetch(HOJA_HECTOR, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fecha: new Date().toISOString(),
+          nombre,
+          email,
+          telefono,
+          acepta: "sí",
+          recurso: recurso.titulo,
+          slug,
+          marca: "hector",
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
+    } catch (err) {
+      console.error("[recurso] no se pudo enviar el lead a la hoja de Héctor", slug, err);
     }
   }
 
