@@ -23,8 +23,8 @@ const VIDEOS: Record<string, Video> = {
     "portada": "/videos/mentoria/m-0-4-f89e47c674.jpg"
   },
   "m-1-10": {
-    "video": "/videos/mentoria/m-1-10-fe54f40c7e.mp4",
-    "portada": "/videos/mentoria/m-1-10-fe54f40c7e.jpg"
+    "video": "/videos/mentoria/m-1-10-1a40d0857c.mp4",
+    "portada": "/videos/mentoria/m-1-10-1a40d0857c.jpg"
   }
 };
 
