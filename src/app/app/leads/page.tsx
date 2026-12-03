@@ -87,7 +87,10 @@ export default async function LeadsPage({
           Solicitudes de demo
         </h1>
         <div style={{ fontSize: "0.88rem", color: "#9ca3af" }}>
-          {contadores.nuevo} sin atender · {total} totales
+          {contadores.nuevo} sin atender · {total} totales ·{" "}
+          <a href="/app/leads/exportar" style={{ color: "inherit", textDecoration: "underline" }}>
+            Descargar CSV
+          </a>
         </div>
       </div>
       <p style={{ color: "#9ca3af", marginTop: "0.4rem", marginBottom: "2rem" }}>
