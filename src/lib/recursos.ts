@@ -4,6 +4,11 @@
 // el formulario y la página de entrega salen de la misma plantilla. El lead
 // se guarda en la tabla `leads` con origen "recurso:<slug>", así que aparece
 // en /app/leads sin tocar nada más.
+//
+// Todos los recursos, también los que se añadan, dan de alta en MailerLite al
+// pedirlos (src/lib/mailerlite.ts): con marca "hector" o sin marca, entran en
+// «Recursos Héctor» con su bienvenida. Un recurso nuevo va siempre aquí y por
+// /recurso/<slug>; un formulario aparte no pasa por MailerLite.
 
 export type Recurso = {
   slug: string;

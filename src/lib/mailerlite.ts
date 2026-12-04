@@ -5,7 +5,8 @@
 //   MAILERLITE_API_KEY        · ajuste mailerlite_api_key
 //   MAILERLITE_GROUP_HECTOR   · ajuste mailerlite_group_hector (por defecto «Recursos Héctor»)
 //   MAILERLITE_GROUP_VERTICE  · ajuste mailerlite_group_vertice (opcional)
-// Sin clave no hace nada. Sin grupo para su marca, el contacto no se envía.
+// Sin clave no hace nada. Todos los recursos dan de alta: los de Vértice van a su
+// grupo si está puesto y, si no, al de Héctor con su bienvenida (decisión del 4-dic-2026).
 //
 // En MailerLite existe el campo personalizado «recurso» (texto): el correo 1 de
 // la bienvenida lo usa para nombrar el recurso que pidió. La llamada es un alta
@@ -54,11 +55,17 @@ export async function config() {
   };
 }
 
+/** La marca con la que entra: un recurso de Vértice sin grupo propio entra como los de Héctor. */
+function marcaEfectiva(marca: Marca, c: Awaited<ReturnType<typeof config>>): Marca {
+  return marca === "vertice" && !c.grupos.vertice ? "hector" : marca;
+}
+
 /** Los grupos de un contacto: el de su marca y, si es de Héctor, el de su versión de la bienvenida. */
 async function gruposDe(a: Alta, c: Awaited<ReturnType<typeof config>>): Promise<string[]> {
-  const grupo = c.grupos[a.marca];
+  const marca = marcaEfectiva(a.marca, c);
+  const grupo = c.grupos[marca];
   if (!grupo) return [];
-  if (a.marca !== "hector") return [grupo];
+  if (marca !== "hector") return [grupo];
   const v = await asignarVersion(a.email);
   const grupoVersion = c.versiones[v];
   return grupoVersion ? [grupo, grupoVersion] : [grupo];
@@ -86,8 +93,28 @@ export async function altaMailerLite(a: Alta) {
     if (!grupos.length) return;
     await enviar(c.clave, grupos, a);
   } catch (err) {
-    // Si MailerLite falla, el lead sigue guardado en la BD y en la hoja.
+    // Si MailerLite falla, el lead sigue guardado en la BD y en la hoja, y el fallo se ve en /app/ajustes.
     console.error("[mailerlite] no se pudo dar de alta", a.slug, err);
+    await apuntarFallo(a.email, err);
+  }
+}
+
+/** Guarda el último fallo de alta para enseñarlo en /app/ajustes. */
+async function apuntarFallo(email: string, err: unknown) {
+  try {
+    const texto = err instanceof Error ? err.message : String(err);
+    await guardarAjuste("mailerlite_ultimo_fallo", `${new Date().toISOString()} · ${email} · ${texto}`.slice(0, 500));
+  } catch {
+    // Si tampoco se puede guardar, queda el log del servidor.
+  }
+}
+
+/** El último fallo de alta, si lo hay (para el panel). */
+export async function ultimoFallo() {
+  try {
+    return await leerAjuste("mailerlite_ultimo_fallo");
+  } catch {
+    return null;
   }
 }
 
@@ -121,12 +148,17 @@ export async function probarClave(clave: string, grupo: string): Promise<string 
   }
 }
 
-type FilaLead = { nombre: string; email: string; telefono: string | null; origen: string };
+type FilaLead = { nombre: string; email: string; telefono: string | null; origen: string; created_at: Date | string };
+
+// Los recursos de Vértice dan de alta desde el 4-dic-2026. De antes solo se pasan los que llegaron
+// con MailerLite ya conectado (3-dic); los de septiembre a noviembre se quedan fuera para no
+// mandarles la bienvenida meses después.
+const VERTICE_DESDE = new Date("2026-12-03T00:00:00+01:00");
 
 /** Contactos de recursos guardados antes de conectar MailerLite que aceptaron recibir correos. */
 async function anterioresQueAceptaron(): Promise<Alta[]> {
   const [rows] = await getPool().query(
-    `SELECT nombre, email, telefono, origen FROM leads
+    `SELECT nombre, email, telefono, origen, created_at FROM leads
      WHERE origen LIKE 'recurso:%' AND mensaje LIKE '%Acepta recibir información: sí%'
      ORDER BY created_at`,
   );
@@ -134,10 +166,11 @@ async function anterioresQueAceptaron(): Promise<Alta[]> {
   const out: Alta[] = [];
   for (const f of rows as FilaLead[]) {
     const email = f.email.trim().toLowerCase();
-    if (!email || vistos.has(email)) continue;
-    vistos.add(email);
     const slug = f.origen.slice("recurso:".length);
     const r = getRecurso(slug);
+    if (!esDeHector(r) && new Date(f.created_at) < VERTICE_DESDE) continue;
+    if (!email || vistos.has(email)) continue;
+    vistos.add(email);
     out.push({
       email,
       nombre: f.nombre && f.nombre !== "(sin nombre)" ? f.nombre : undefined,
@@ -172,7 +205,7 @@ export async function contarAnteriores() {
 export async function pasarAnteriores(marca: Marca) {
   const c = await config();
   const { clave } = c;
-  if (!clave || !c.grupos[marca]) return { enviados: 0, fallos: 0, quedan: 0, error: "Falta la clave o el grupo." };
+  if (!clave || !c.grupos[marcaEfectiva(marca, c)]) return { enviados: 0, fallos: 0, quedan: 0, error: "Falta la clave o el grupo." };
   const pasados = await yaPasados(marca);
   const pendientes = (await anterioresQueAceptaron()).filter((a) => a.marca === marca && !pasados.has(a.email));
   const tanda = pendientes.slice(0, POR_TANDA);

@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { guardarAjuste, borrarAjuste } from "@/lib/ajustes";
-import { estadoMailerLite, probarClave, contarAnteriores, pasarAnteriores } from "@/lib/mailerlite";
+import { estadoMailerLite, probarClave, contarAnteriores, pasarAnteriores, ultimoFallo } from "@/lib/mailerlite";
 
 export const dynamic = "force-dynamic";
 
@@ -44,7 +44,8 @@ type SP = { ok?: string; error?: string };
 export default async function AjustesPage({ searchParams }: { searchParams: Promise<SP> }) {
   await soloHector();
   const sp = await searchParams;
-  const [estado, pendientes] = await Promise.all([estadoMailerLite(), contarAnteriores().catch(() => null)]);
+  const [estado, pendientes, fallo] = await Promise.all([estadoMailerLite(), contarAnteriores().catch(() => null), ultimoFallo()]);
+  const totalPendientes = pendientes ? pendientes.hector + pendientes.vertice : 0;
 
   async function guardar(formData: FormData) {
     "use server";
@@ -77,7 +78,13 @@ export default async function AjustesPage({ searchParams }: { searchParams: Prom
   async function pasar() {
     "use server";
     await soloHector();
-    const r = await pasarAnteriores("hector");
+    // Primero los de los recursos de Héctor y, cuando no quedan, los de Vértice.
+    let r = await pasarAnteriores("hector");
+    if (!r.error && r.enviados === 0 && r.quedan === 0) r = await pasarAnteriores("vertice");
+    else if (!r.error && r.quedan === 0) {
+      const v = await contarAnteriores();
+      r = { ...r, quedan: v.vertice };
+    }
     if (r.error) redirect("/app/ajustes?error=" + encodeURIComponent(r.error));
     const msg =
       `Pasados ${r.enviados}` +
@@ -149,17 +156,20 @@ export default async function AjustesPage({ searchParams }: { searchParams: Prom
       </section>
 
       <section style={caja}>
+        {fallo && (
+          <p style={{ margin: "0 0 1rem", color: "#f87171", fontSize: "0.9rem" }}>Último alta que falló: {fallo}</p>
+        )}
         <h2 style={{ fontSize: "1.1rem", margin: "0 0 0.8rem" }}>Contactos de antes</h2>
         <p style={{ margin: "0 0 0.8rem", color: "#9ca3af" }}>
-          Los que pidieron un recurso de Héctor antes de conectar MailerLite y marcaron que aceptaban recibir información.
-          {pendientes ? ` Pendientes de pasar: ${pendientes.hector}.` : ""}
+          Los que pidieron un recurso y marcaron que aceptaban recibir información, pero no están en MailerLite (los de Vértice, desde el 3 de diciembre).
+          {pendientes ? ` Pendientes de pasar: ${totalPendientes} (${pendientes.hector} de recursos de Héctor y ${pendientes.vertice} de Vértice).` : ""}
         </p>
         <p style={{ margin: "0 0 1rem", color: "#fbbf24", fontSize: "0.9rem" }}>
           Si la bienvenida ya está activada en MailerLite, empezará para todos ellos a la vez. Púlsalo cuando lo tengas decidido.
           Pasa hasta 80 por clic.
         </p>
         <form action={pasar}>
-          <button type="submit" disabled={!estado.conectado || !pendientes?.hector} style={{ ...boton, opacity: !estado.conectado || !pendientes?.hector ? 0.4 : 1 }}>
+          <button type="submit" disabled={!estado.conectado || !totalPendientes} style={{ ...boton, opacity: !estado.conectado || !totalPendientes ? 0.4 : 1 }}>
             Pasar a MailerLite
           </button>
         </form>
