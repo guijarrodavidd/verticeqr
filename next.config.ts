@@ -33,6 +33,11 @@ const nextConfig: NextConfig = {
       { source: "/skills", destination: "/skills/index.html" },
       // Recurso del post CARPETA (3-dic-2026): las 40 skills de Claude para tu hotel, en 8 carpetas.
       { source: "/skills-hotel", destination: "/skills-hotel/index.html" },
+      // Los 4 recursos de diciembre (2026): el manual, la guía de los informes, el organigrama y los 100 recursos.
+      { source: "/manual", destination: "/manual/index.html" },
+      { source: "/guia-informes", destination: "/guia-informes/index.html" },
+      { source: "/organigrama", destination: "/organigrama/index.html" },
+      { source: "/100-recursos", destination: "/100-recursos/index.html" },
       { source: "/equipo-ia", destination: "/equipo-ia/index.html" },
       { source: "/despacho", destination: "/despacho/index.html" },
       { source: "/informe", destination: "/informe/index.html" },
