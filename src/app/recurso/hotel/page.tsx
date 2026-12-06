@@ -94,6 +94,10 @@ export default async function HotelPage({ searchParams }: Props) {
             <input id="nombre" name="nombre" type="text" required className={q.text} placeholder="Tu nombre" autoComplete="name" />
             <input id="telefono" name="telefono" type="tel" required minLength={9} pattern="[+0-9 ()\-]{9,}" className={q.text} placeholder="Teléfono o WhatsApp" aria-label="Teléfono o WhatsApp" autoComplete="tel" inputMode="tel" style={{ marginTop: 10 }} />
             <input id="email" name="email" type="email" className={q.text} placeholder="Email (opcional)" aria-label="Email (opcional)" autoComplete="email" style={{ marginTop: 10 }} />
+            <label className={styles.check} style={{ marginTop: 12 }}>
+              <input name="acepta" type="checkbox" />
+              <span>Acepto recibir los correos de Vértice con ideas y propuestas para mi hotel. Me doy de baja cuando quiera.</span>
+            </label>
           </fieldset>
 
           <button type="submit" className={q.submit}>Quiero ver mi hotel →</button>

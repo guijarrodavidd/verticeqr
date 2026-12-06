@@ -378,6 +378,22 @@ export const RECURSOS: Recurso[] = [
     destino: "/skills-hotel",
     cta: "Abrir las 40 skills",
   },
+  {
+    slug: "manual",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "El manual completo de Claude para tu hotel",
+    subtitulo:
+      "El manual con el que un director de hotel deja a Claude 8 h 30 min de sus 15 horas de despacho a la semana. Cada agente es un prompt listo para pegar, con lo que le pasas y lo que te devuelve.",
+    incluye: [
+      "6 principios que siguen los directores que ya lo usan",
+      "24 agentes paso a paso, del cuadrante del lunes al informe para los dueños",
+      "El agente que reparte el trabajo de la semana entre los demás",
+      "La tabla para medir tus horas y 7 prompts para pegar hoy",
+    ],
+    destino: "/manual",
+    cta: "Abrir el manual",
+  },
   // Plantilla: copia este bloque, cambia el slug, el título y el enlace, y ya
   // está publicada en /recurso/<slug>.
   {

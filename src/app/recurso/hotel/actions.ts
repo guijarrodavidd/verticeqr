@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { crearLead } from "@/lib/leads";
+import { altaMailerLite } from "@/lib/mailerlite";
 import { PREGUNTAS } from "./preguntas";
 
 // Guarda las respuestas del cuestionario como lead (origen "recurso:hotel").
@@ -31,11 +32,13 @@ export async function pedirHotel(formData: FormData) {
 
   const emailBruto = String(formData.get("email") ?? "").trim();
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailBruto) ? emailBruto : "";
+  const acepta = formData.get("acepta") === "on";
 
   const mensaje = [
     `Pidió que le monten su hotel: ${hotel} (${ciudad}).`,
     ...PREGUNTAS.map((p) => `${p.texto} ${respuestas[p.id]}`),
     `Contacto: ${nombre} · ${telefono}${email ? ` · ${email}` : ""}`,
+    `Acepta recibir información: ${acepta ? "sí" : "no"}.`,
   ].join("\n");
 
   try {
@@ -66,7 +69,7 @@ export async function pedirHotel(formData: FormData) {
           telefono,
           hotel,
           ciudad,
-          acepta: "",
+          acepta: acepta ? "sí" : "no",
           recurso: "Así quedaría tu hotel vendiendo",
           slug: "hotel",
           ...respuestas,
@@ -76,6 +79,19 @@ export async function pedirHotel(formData: FormData) {
     } catch (err) {
       console.error("[recurso:hotel] no se pudo enviar a Google Sheets", err);
     }
+  }
+
+  // Como el resto de recursos, pasa a MailerLite si dejó el correo y aceptó recibir información.
+  if (email && acepta) {
+    await altaMailerLite({
+      email,
+      nombre,
+      telefono,
+      recurso: "Así quedaría tu hotel vendiendo",
+      slug: "hotel",
+      enlace: "https://verticeqr.com/recurso/hotel",
+      marca: "vertice",
+    });
   }
 
   redirect("/recurso/hotel/gracias");
