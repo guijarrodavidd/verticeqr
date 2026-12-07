@@ -19,6 +19,10 @@ import { asignarVersion } from "./puntuacion";
 
 const API = "https://connect.mailerlite.com/api";
 const GRUPO_HECTOR_POR_DEFECTO = "205829822247601186"; // «Recursos Héctor»
+// Los grupos que disparan la bienvenida (A y B). «Recursos Héctor» solo no envía nada, así que
+// si el panel los pierde se usan estos (7-dic-2026: la web dejó a la gente sin correo por eso).
+const GRUPO_A_POR_DEFECTO = "205836427053761545"; // «Bienvenida A»
+const GRUPO_B_POR_DEFECTO = "205836440584586945"; // «Bienvenida B»
 
 type Marca = "hector" | "vertice";
 
@@ -44,8 +48,8 @@ export async function config() {
   const grupoVertice = process.env.MAILERLITE_GROUP_VERTICE || (await leerAjuste("mailerlite_group_vertice"));
   // Test de la bienvenida: cada contacto de Héctor entra además en «Bienvenida A» o «Bienvenida B».
   const versiones = {
-    A: await leerAjuste("mailerlite_group_a"),
-    B: await leerAjuste("mailerlite_group_b"),
+    A: (await leerAjuste("mailerlite_group_a")) || GRUPO_A_POR_DEFECTO,
+    B: (await leerAjuste("mailerlite_group_b")) || GRUPO_B_POR_DEFECTO,
   };
   return {
     versiones,
@@ -71,6 +75,34 @@ async function gruposDe(a: Alta, c: Awaited<ReturnType<typeof config>>): Promise
   return grupoVersion ? [grupo, grupoVersion] : [grupo];
 }
 
+type Existente = { status: string; grupos: string[] } | null;
+
+/** Si el contacto ya está en MailerLite: su estado y sus grupos. */
+async function buscar(clave: string, email: string): Promise<Existente> {
+  const res = await fetch(`${API}/subscribers/${encodeURIComponent(email)}`, {
+    headers: { Authorization: `Bearer ${clave}`, Accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 300)}`);
+  const d = (await res.json()).data ?? {};
+  return { status: String(d.status ?? ""), grupos: ((d.groups ?? []) as { id: string }[]).map((g) => String(g.id)) };
+}
+
+/**
+ * Da de alta o actualiza sin repetir bienvenidas: a quien se dio de baja o rebotó no se le toca,
+ * y a quien ya está en A o en B solo se le actualizan los campos (recurso y enlace).
+ * Devuelve false si no se ha tocado.
+ */
+async function altaSegura(clave: string, grupos: string[], a: Alta, c: Awaited<ReturnType<typeof config>>) {
+  const ya = await buscar(clave, a.email);
+  if (ya && ya.status && ya.status !== "active") return false;
+  const bienvenidas = [c.versiones.A, c.versiones.B].filter(Boolean) as string[];
+  const enBienvenida = !!ya && ya.grupos.some((g) => bienvenidas.includes(g));
+  await enviar(clave, enBienvenida ? [] : grupos, a);
+  return true;
+}
+
 async function enviar(clave: string, grupos: string[], a: Alta) {
   const fields: Record<string, string> = { recurso: a.recurso };
   if (a.enlace) fields.enlace = a.enlace;
@@ -88,10 +120,10 @@ async function enviar(clave: string, grupos: string[], a: Alta) {
 export async function altaMailerLite(a: Alta) {
   try {
     const c = await config();
-    if (!c.clave) return;
+    if (!c.clave) throw new Error("Falta la clave de MailerLite en /app/ajustes: este contacto no ha pasado.");
     const grupos = await gruposDe(a, c);
-    if (!grupos.length) return;
-    await enviar(c.clave, grupos, a);
+    if (!grupos.length) throw new Error("Falta el grupo de MailerLite: este contacto no ha pasado.");
+    await altaSegura(c.clave, grupos, a, c);
   } catch (err) {
     // Si MailerLite falla, el lead sigue guardado en la BD y en la hoja, y el fallo se ve en /app/ajustes.
     console.error("[mailerlite] no se pudo dar de alta", a.slug, err);
@@ -150,10 +182,12 @@ export async function probarClave(clave: string, grupo: string): Promise<string 
 
 type FilaLead = { nombre: string; email: string; telefono: string | null; origen: string; created_at: Date | string };
 
-// Los recursos de Vértice dan de alta desde el 4-dic-2026. De antes solo se pasan los que llegaron
-// con MailerLite ya conectado (3-dic); los de septiembre a noviembre se quedan fuera para no
-// mandarles la bienvenida meses después.
-const VERTICE_DESDE = new Date("2026-12-03T00:00:00+01:00");
+// Todo lo de antes del 3-dic-2026 a las 11:08 entró en MailerLite con la importación «Contactos
+// anteriores» (y los de Vértice de septiembre a noviembre se quedan fuera a propósito). Desde esa hora
+// solo quedan pendientes los que la web no pudo pasar (del 3 al 7-dic se quedó sin clave).
+const IMPORTADOS_HASTA = new Date("2026-12-03T11:08:00+01:00");
+// Las pruebas de la web no se pasan nunca.
+const ES_PRUEBA = /prueba|test|@example\.|@ejemplo\.|^a@b\.com$|hectorcavani/i;
 
 /** Contactos de recursos guardados antes de conectar MailerLite que aceptaron recibir correos. */
 async function anterioresQueAceptaron(): Promise<Alta[]> {
@@ -168,8 +202,8 @@ async function anterioresQueAceptaron(): Promise<Alta[]> {
     const email = f.email.trim().toLowerCase();
     const slug = f.origen.slice("recurso:".length);
     const r = getRecurso(slug);
-    if (!esDeHector(r) && new Date(f.created_at) < VERTICE_DESDE) continue;
-    if (!email || vistos.has(email)) continue;
+    if (new Date(f.created_at) < IMPORTADOS_HASTA) continue;
+    if (!email || ES_PRUEBA.test(email) || vistos.has(email)) continue;
     vistos.add(email);
     out.push({
       email,
@@ -191,13 +225,15 @@ async function yaPasados(marca: Marca): Promise<Set<string>> {
   return new Set((v ?? "").split("\n").filter(Boolean));
 }
 
-/** Pendientes de pasar a MailerLite, por marca. */
+/** Pendientes de pasar a MailerLite, por marca, y quiénes son (para verlo antes de pasarlos). */
 export async function contarAnteriores() {
   const lista = await anterioresQueAceptaron();
   const [h, v] = await Promise.all([yaPasados("hector"), yaPasados("vertice")]);
+  const quedan = lista.filter((a) => !(a.marca === "hector" ? h : v).has(a.email));
   return {
-    hector: lista.filter((a) => a.marca === "hector" && !h.has(a.email)).length,
-    vertice: lista.filter((a) => a.marca === "vertice" && !v.has(a.email)).length,
+    hector: quedan.filter((a) => a.marca === "hector").length,
+    vertice: quedan.filter((a) => a.marca === "vertice").length,
+    quienes: quedan.map((a) => `${a.nombre ?? "(sin nombre)"} · ${a.email} · ${a.recurso}`),
   };
 }
 
@@ -210,12 +246,13 @@ export async function pasarAnteriores(marca: Marca) {
   const pendientes = (await anterioresQueAceptaron()).filter((a) => a.marca === marca && !pasados.has(a.email));
   const tanda = pendientes.slice(0, POR_TANDA);
   let enviados = 0;
+  let hechos = 0;
   let fallos = 0;
   for (const a of tanda) {
     try {
-      await enviar(clave, await gruposDe(a, c), a);
+      if (await altaSegura(clave, await gruposDe(a, c), a, c)) enviados++;
       pasados.add(a.email);
-      enviados++;
+      hechos++;
     } catch (err) {
       fallos++;
       console.error("[mailerlite] fallo al pasar", a.email, err);
@@ -223,5 +260,5 @@ export async function pasarAnteriores(marca: Marca) {
     await new Promise((r) => setTimeout(r, 550));
   }
   await guardarAjuste(`mailerlite_pasados_${marca}`, [...pasados].join("\n"));
-  return { enviados, fallos, quedan: pendientes.length - enviados, error: null };
+  return { enviados, fallos, quedan: pendientes.length - hechos, error: null };
 }

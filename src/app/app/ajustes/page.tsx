@@ -161,13 +161,20 @@ export default async function AjustesPage({ searchParams }: { searchParams: Prom
         )}
         <h2 style={{ fontSize: "1.1rem", margin: "0 0 0.8rem" }}>Contactos de antes</h2>
         <p style={{ margin: "0 0 0.8rem", color: "#9ca3af" }}>
-          Los que pidieron un recurso y marcaron que aceptaban recibir información, pero no están en MailerLite (los de Vértice, desde el 3 de diciembre).
+          Los que pidieron un recurso desde el 3 de diciembre a las 11:08 (lo de antes entró con la importación) y la web no pudo pasar a MailerLite. Las pruebas no cuentan.
           {pendientes ? ` Pendientes de pasar: ${totalPendientes} (${pendientes.hector} de recursos de Héctor y ${pendientes.vertice} de Vértice).` : ""}
         </p>
         <p style={{ margin: "0 0 1rem", color: "#fbbf24", fontSize: "0.9rem" }}>
-          Si la bienvenida ya está activada en MailerLite, empezará para todos ellos a la vez. Púlsalo cuando lo tengas decidido.
-          Pasa hasta 80 por clic.
+          Entran en Bienvenida A o B y les llega el correo 1 con su recurso. A quien ya está en una bienvenida solo se le rellenan el recurso y el enlace,
+          y a quien se dio de baja no se le toca. Pasa hasta 80 por clic.
         </p>
+        {pendientes && pendientes.quienes.length > 0 && (
+          <ul style={{ margin: "0 0 1rem", paddingLeft: "1.2rem", color: "#d1d5db", fontSize: "0.85rem", lineHeight: 1.6 }}>
+            {pendientes.quienes.map((q) => (
+              <li key={q}>{q}</li>
+            ))}
+          </ul>
+        )}
         <form action={pasar}>
           <button type="submit" disabled={!estado.conectado || !totalPendientes} style={{ ...boton, opacity: !estado.conectado || !totalPendientes ? 0.4 : 1 }}>
             Pasar a MailerLite
