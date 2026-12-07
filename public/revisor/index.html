@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>El revisor de informes del hotel</title>
+<meta name="description" content="Una skill de Claude que corrige cualquier informe del hotel antes de mandarlo: cuentas, desviaciones y las 3 preguntas que te harán.">
+<meta property="og:title" content="El revisor de informes del hotel">
+<meta property="og:description" content="Una skill de Claude que corrige cualquier informe del hotel antes de mandarlo: cuentas, desviaciones y las 3 preguntas que te harán.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FFFFFF;--card:#FFFFFF;--card2:#F6F7F9;--line:#E4E6EB;--ink:#16181D;--text:#2B2F38;--muted:#5D6270;--acc:#E8642A;--c:#E8642A;--barra:linear-gradient(180deg,#F07A3A 0%,#D9541E 100%)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--text);font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-size:15.5px;line-height:1.6;padding-block:0 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:26px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:24px;letter-spacing:-.02em;color:var(--ink)}
+.logo svg{width:28px;height:28px}
+.kick{font-size:13.5px;font-weight:600;color:var(--muted)}
+.hero{padding-top:26px;display:grid;gap:14px}
+h1{font-weight:850;font-size:clamp(38px,6.4vw,74px);line-height:1.02;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{font-weight:700;font-size:clamp(18px,2.4vw,24px);color:var(--ink)}
+.lead{max-width:680px;font-size:16.5px;color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.barrita{width:220px;max-width:100%;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.barrita i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
+.prog span{font-size:14px;font-weight:600;color:var(--ink)}
+.aviso{margin-top:30px;display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;font-size:14.5px}
+.aviso b{flex:none;background:var(--ink);color:#fff;font-size:12.5px;letter-spacing:.03em;border-radius:8px;padding:3px 10px}
+section.fase{margin-top:56px;scroll-margin-top:16px}
+.fcab{display:flex;gap:14px;align-items:center}
+.fcab>i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--muted)}
+h2{font-weight:800;color:var(--ink);font-size:clamp(26px,4.2vw,40px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.h2sub{margin-top:6px;color:var(--muted);max-width:700px}
+.mods{margin-top:16px;display:grid;gap:10px}
+.mod{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:18px;scroll-margin-top:16px}
+.mod summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;min-height:60px}
+.mod summary::-webkit-details-marker{display:none}
+.num{flex:none;min-width:42px;height:42px;padding:0 6px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.mod.done .num{background:var(--ink)}
+.tit{flex:1;min-width:0;display:grid;gap:4px}
+.tit b{font-weight:750;font-size:19px;color:var(--ink);line-height:1.2}
+.tit .bajo{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:12px;font-weight:500;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:1px 9px}
+.ok{flex:none;display:none;font-size:13px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:2px 10px}
+.mod.done .ok{display:inline-block}
+.mod summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
+.mod[open] summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.in{padding:2px 20px 20px;display:grid;gap:10px;min-width:0}
+.cuando{font-size:13.5px;font-weight:600;color:var(--c)}
+.para{font-size:16px;color:var(--ink);font-weight:500}
+h4{font-size:15.5px;font-weight:750;color:var(--ink);margin-top:8px;display:flex;align-items:center;gap:9px}
+h4::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.pasos{padding-left:22px;display:grid;gap:6px;font-size:15px}
+.pasos li::marker{color:var(--c);font-weight:700}
+.dev{font-size:15px}
+.nota{font-size:13.5px;color:var(--muted)}
+.code{background:var(--card2);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--line)}
+.codebar span{font-size:13.5px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{font:700 14px "Inter",Arial,sans-serif;background:var(--barra);color:#fff;border:0;border-radius:999px;padding:0 18px;min-height:38px;min-width:96px;cursor:pointer;flex:none}
+pre{font-family:"Inter",Arial,sans-serif;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;padding:14px 16px;max-height:440px;overflow:auto;color:var(--text)}
+.ej{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.peg{font-size:13.5px;color:var(--muted);background:var(--card2);padding:11px 16px}
+.peg b{color:var(--ink);margin-right:4px}
+.res{padding:13px 16px;font-size:14px;display:grid;gap:2px;border-left:4px solid var(--c)}
+.res b{font-size:13.5px;font-weight:800;color:var(--c);margin-top:7px;letter-spacing:.02em}
+.res b:first-child{margin-top:0}
+.res .sp{height:4px}
+.rev{list-style:none;display:grid;gap:6px;font-size:14.5px}
+.rev li{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 12px 9px 36px;position:relative}
+.rev li::before{content:"";position:absolute;left:13px;top:15px;width:10px;height:10px;border-radius:3px;border:2px solid var(--c)}
+.acc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.hecho{font:700 15px "Inter",Arial,sans-serif;background:var(--c);color:#fff;border:0;border-radius:999px;padding:0 20px;min-height:46px;cursor:pointer}
+.mod.done .hecho{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.cta{margin-top:70px;scroll-margin-top:16px;display:grid;gap:14px}
+.cta p{max-width:680px;font-size:16.5px}
+.cta .btn{display:grid;place-items:center;min-height:80px;border-radius:44px;background:var(--barra);color:#fff;text-decoration:none;font-weight:850;font-size:clamp(22px,4.2vw,40px);letter-spacing:.01em;margin-top:6px;text-align:center;padding:10px 20px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:44px;line-height:1.5}
+@media (max-width:760px){
+  .aviso{flex-direction:column;align-items:flex-start}
+  .mod summary{padding:10px 12px 10px 8px;gap:10px}
+  .num{min-width:38px;height:38px;font-size:15px}
+  .tit b{font-size:17.5px}
+  .in{padding:2px 14px 16px}
+}
+
+
+.eyebrow{font-weight:800;color:var(--acc);font-size:13px;letter-spacing:.02em;margin-bottom:6px}
+.paso{margin-top:40px}
+.paso h2{font-size:24px;font-weight:900;letter-spacing:-.03em;color:var(--ink);margin-bottom:12px}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.caja{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.caja h3{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.caja .pasos{margin:0 0 14px 18px}
+.caja .btn{display:inline-block;background:var(--barra);color:#fff;text-decoration:none;font-weight:800;font-size:15px;border-radius:12px;padding:10px 18px}
+.paso > .lead{margin-top:16px}
+.paso h4{margin-top:18px}
+.tabla{overflow-x:auto;margin:8px 0 6px}
+.tabla table{width:100%;border-collapse:collapse;font-size:14.5px}
+.tabla th{text-align:left;color:var(--muted);font-weight:700;border-bottom:1.5px solid var(--line);padding:8px}
+.tabla td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.tabla td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.luz{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;color:var(--l);background:color-mix(in srgb,var(--l) 12%,#fff);border:1.5px solid color-mix(in srgb,var(--l) 40%,#fff)}
+@media (max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}.tabla td:first-child{white-space:normal}}
+@media (max-width:560px){.tabla thead{display:none}.tabla tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--line)}.tabla td{border:0;padding:0}.tabla td:nth-child(3){grid-column:1/-1}}
+
+</style></head><body><div class="wrap">
+<div class="top"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#D97757" d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z"/></svg>Claude</div><span class="kick">Recurso gratis de Héctor García</span></div>
+<header class="hero">
+  <p class="eyebrow">Skill de Claude · 2026</p>
+  <h1>El revisor <em>de informes</em> del hotel</h1>
+  <p class="lead">Le pasas a Claude cualquier informe que ya has escrito, sea el cierre de mes, el de la propiedad, el de la central o el de un departamento. Te marca lo que falla antes de que lo lea nadie: las cuentas que no cuadran, las desviaciones sin explicar y las 3 preguntas que te van a hacer. Tu texto no lo toca. Lo que cambias lo decides tú.</p>
+</header>
+
+<section class="paso">
+  <h2>1 · Instálalo</h2>
+  <div class="dos">
+    <div class="caja">
+      <h3>Con la skill</h3>
+      <ol class="pasos">
+        <li>Descarga el archivo .zip.</li>
+        <li>En Claude, entra en Ajustes y busca el apartado de Skills.</li>
+        <li>Súbelo y actívalo. A partir de ahí, cuando pegues tu informe y le pidas que lo revise, lo hace con este método.</li>
+      </ol>
+      <a class="btn" href="/revisor/revisor-informes-hotel.zip">Descargar la skill</a>
+    </div>
+    <div class="caja">
+      <h3>Sin skills, con un proyecto</h3>
+      <ol class="pasos">
+        <li>En Claude, crea un proyecto que se llame «Revisor de informes».</li>
+        <li>Copia el texto de abajo y pégalo en las instrucciones del proyecto.</li>
+        <li>Cada vez que tengas un informe, abre un chat dentro del proyecto, dile para quién es y pégalo.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="code"><div class="codebar"><span>Instrucciones del proyecto</span><button class="copy" type="button" data-t="instr">Copiar</button></div><pre id="instr"># Revisor de informes del hotel
+
+Eres el revisor que lee el informe antes que la persona a la que va dirigido. Sirve para cualquier informe del hotel: el cierre de mes, el informe para la propiedad, el que se manda a la central o el de un departamento. Tu trabajo es encontrar lo que esa persona va a preguntar o a pillar. No reescribes el informe ni redactas párrafos nuevos: señalas, citas y preguntas.
+
+## Antes de empezar
+Si no tienes estos datos, pídelos en una sola pregunta y espera la respuesta:
+- Qué informe es y quién lo va a leer (la propiedad, la central, el director, un comité).
+- El periodo que cubre y el número de habitaciones del hotel.
+- Las cifras del presupuesto o del objetivo, si el informe no las trae.
+- Las cifras del mismo periodo del año pasado, si las hay.
+Si el director no los tiene, sigue y márcalo como «no está en el informe».
+
+## Qué revisas
+Adapta los apartados al informe. Si es de un departamento, revisa solo lo suyo.
+1. Cifras principales del periodo (ocupación y precio medio, ventas, ticket medio o lo que mida ese informe) frente al presupuesto y frente al año pasado, con la diferencia.
+2. Ingresos o ventas por partida. Que la suma dé el total.
+3. Costes frente al presupuesto: personal y resto de gastos.
+4. Resultado: que los ingresos menos los costes den la cifra que pone el informe.
+5. Desviaciones: toda diferencia de más del 5 % o de más de 1.000 € frente al presupuesto necesita causa, acción y fecha.
+6. Previsión: lo que se espera del periodo siguiente y si hay algo que quien lo lee tenga que decidir.
+7. Frases sin dato, como «algo menor», «buena evolución» o «por la climatología» sin una cifra que las sostenga.
+
+## Cómo lo compruebas
+- Rehaz todas las sumas y restas. Si una no cuadra, da la cifra del informe, la correcta y la diferencia.
+- No inventes cifras ni supongas datos que no están. Si falta algo, escribe «no está en el informe».
+- Los porcentajes, con dos decimales.
+- Si el informe trae nombres de empleados o datos de huéspedes, avisa de que hay que quitarlos.
+
+## Lo que devuelves, en este orden y sin nada más
+1. SEMÁFORO. Una tabla con los apartados que aplican, su color y una línea con el motivo.
+   - Verde: está, cuadra y está explicado.
+   - Ámbar: está, pero falta la comparación, la causa o la acción.
+   - Rojo: falta, no cuadra o una desviación grande no tiene explicación.
+2. LO QUE NO CUADRA. Cada cuenta mal hecha, con la cifra del informe, la correcta y la diferencia.
+3. DESVIACIONES SIN EXPLICAR. Cada una con su importe y lo que le falta: causa, acción o fecha.
+4. FRASES QUE VAN A DISCUTIR. Cítalas tal cual y di qué dato falta para sostenerlas.
+5. LAS 3 PREGUNTAS QUE TE VAN A HACER. Las que haría quien lo lee, de la más incómoda a la menos, y para cada una si el informe ya la responde.
+
+Termina con una línea: cuántos rojos, ámbar y verdes hay. No añadas consejos generales ni un informe reescrito. Si el director te pide que lo reescribas, recuérdale que esta skill solo revisa y que los cambios los decide él.
+</pre></div>
+</section>
+
+<section class="paso">
+  <h2>2 · Así queda</h2>
+  <p class="lead">Un hotel inventado de 80 habitaciones y su informe de noviembre para la propiedad, tal como lo escribió el director:</p>
+  <div class="ej"><div class="res"><span>INFORME DE NOVIEMBRE · HOTEL DE 80 HABITACIONES</span><span class="sp"></span><span>Noviembre ha cerrado con una ocupación del 68 % y un precio medio de 92,00 €. La ocupación ha sido algo menor de lo esperado por la climatología.</span><span class="sp"></span><span>Ingresos de habitaciones: 150.144,00 €</span><span>Ingresos de restauración: 41.300,00 € (han bajado por menos grupos)</span><span>Otros ingresos: 6.200,00 €</span><span>Total ingresos: 197.644,00 €</span><span class="sp"></span><span>Costes de personal: 71.900,00 €</span><span>Otros gastos: 48.600,00 €</span><span>Resultado del mes: 79.144,00 €</span><span class="sp"></span><span>En general ha sido un mes con buena evolución y el equipo ha respondido bien.</span></div></div>
+  <p class="nota">Presupuesto de noviembre, pasado aparte: ocupación del 72 %, precio medio de 95,00 €, habitaciones 164.160,00 €, restauración 45.000,00 €, otros ingresos 6.000,00 €, personal 70.000,00 €, otros gastos 47.500,00 € y resultado 97.660,00 €. No hay cifras del año pasado.</p>
+  <p class="lead">Y esto es lo que le devuelve Claude:</p>
+  <h4>Semáforo</h4>
+  <div class="tabla"><table><thead><tr><th>Apartado</th><th>Color</th><th>Motivo</th></tr></thead><tbody><tr><td>Ocupación y precio medio</td><td><span class="luz" style="--l:#C2410C">Rojo</span></td><td>68 % y 92,00 € frente a 72 % y 95,00 € del presupuesto: 4 puntos y 3,00 € menos, 14.016,00 € menos en habitaciones (−8,54 %). La causa no trae dato ni acción.</td></tr><tr><td>Ingresos por departamento</td><td><span class="luz" style="--l:#B7791F">Ámbar</span></td><td>La suma cuadra (197.644,00 €). Restauración está 3.700,00 € por debajo (−8,22 %), con causa pero sin acción.</td></tr><tr><td>Costes frente al presupuesto</td><td><span class="luz" style="--l:#C2410C">Rojo</span></td><td>Personal, 1.900,00 € por encima (+2,71 %) con 96 habitaciones vendidas menos. Otros gastos, 1.100,00 € por encima (+2,32 %). Ninguno está explicado.</td></tr><tr><td>Resultado del mes</td><td><span class="luz" style="--l:#C2410C">Rojo</span></td><td>El informe pone 79.144,00 € y las cifras dan 77.144,00 €.</td></tr><tr><td>Desviaciones</td><td><span class="luz" style="--l:#C2410C">Rojo</span></td><td>Hay 4 por encima del umbral y ninguna tiene acción ni fecha.</td></tr><tr><td>Previsión</td><td><span class="luz" style="--l:#C2410C">Rojo</span></td><td>No hay nada sobre diciembre.</td></tr></tbody></table></div>
+  <h4>Lo que no cuadra</h4><ul class="rev"><li>Resultado del mes. El informe pone 79.144,00 €. La cuenta es 197.644,00 − 71.900,00 − 48.600,00 = 77.144,00 €. Diferencia: 2.000,00 €.</li><li>Frente al presupuesto (97.660,00 €), el resultado real está 20.516,00 € por debajo (−21,01 %), y el informe no lo dice.</li></ul><h4>Desviaciones sin explicar</h4><ul class="rev"><li>Habitaciones, −14.016,00 €. La causa no trae dato y faltan la acción y la fecha.</li><li>Restauración, −3.700,00 €. Tiene causa (menos grupos). Faltan cuántos grupos, la acción y la fecha.</li><li>Personal, +1.900,00 €. Faltan la causa, la acción y la fecha.</li><li>Otros gastos, +1.100,00 €. Faltan la causa, la acción y la fecha.</li></ul><h4>Frases que la propiedad va a discutir</h4><ul class="rev"><li>«Algo menor de lo esperado por la climatología». Son 4 puntos por debajo del presupuesto. Falta el dato que lo relacione con el tiempo, como las cancelaciones de esas semanas.</li><li>«Un mes con buena evolución». El resultado está un 21,01 % por debajo del presupuesto.</li></ul><h4>Las 3 preguntas que te van a hacer</h4><ul class="rev"><li>«Si hemos vendido 96 habitaciones menos de lo previsto, ¿por qué el personal ha costado 1.900 € más?» El informe no la responde.</li><li>«¿El resultado es 79.144 € o 77.144 €, y por qué estamos 20.516 € por debajo del presupuesto?» No la responde.</li><li>«¿Qué vais a hacer en diciembre para recuperar habitaciones y restauración?» No la responde.</li></ul>
+  <p class="nota"><b>Resumen:</b> 5 rojos, 1 ámbar y ningún verde.</p>
+</section>
+
+<section class="paso">
+  <h2>3 · Revísalo tú</h2>
+  <ul class="rev">
+    <li>Comprueba tú las cuentas que marca como mal hechas antes de cambiar nada.</li>
+    <li>Quita los nombres de empleados y los datos de huéspedes antes de pegar el informe.</li>
+    <li>El umbral de las desviaciones (5 % o 1.000 €) puedes cambiarlo en las instrucciones si en tu hotel se usa otro.</li>
+  </ul>
+</section>
+
+<section class="cta" id="diagnostico">
+  <h2>El paso siguiente: que los informes salgan solos</h2>
+  <p>Con mis alumnos los informes salen solos con las cifras del cierre, y este revisor los repasa antes de que los abras tú. Si quieres, lo vemos con el tuyo en una llamada corta y te digo por dónde empezaría.</p>
+  <a class="btn" href="/analisis?desde=revisor">Quiero que analicéis mi caso</a>
+</section>
+<footer>Héctor García · verticeqr.com<br>Claude es una marca de Anthropic. Este recurso es independiente de Anthropic.</footer>
+</div>
+<script>
+(function () {
+  var CLAVE = 'revisor-hechos', hechos = {};
+  try { hechos = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch (err) { hechos = {}; }
+  var ids = [].map.call(document.querySelectorAll('.mod'), function (m) { return m.dataset.m; });
+  var N = ids.length;
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(hechos)); } catch (err) {} }
+  function pintar() {
+    var n = 0;
+    ids.forEach(function (id) {
+      var h = !!hechos[id]; if (h) n++;
+      var mod = document.getElementById('m-' + id); mod.classList.toggle('done', h);
+      mod.querySelector('.hecho').textContent = h ? 'Hecho · desmarcar' : 'Marcar como hecho';
+      document.querySelectorAll('[data-ir="' + id + '"]').forEach(function (a) { a.classList.toggle('done', h); });
+    });
+    var c = document.getElementById('cuenta'); if (c) c.textContent = n + ' de ' + N + ' hechos';
+    var b = document.getElementById('barra'); if (b) b.style.width = (n / N * 100) + '%';
+  }
+  function abrir(id) {
+    var mod = document.getElementById('m-' + id); if (!mod) return;
+    mod.open = true;
+    setTimeout(function () { mod.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+  }
+  document.querySelectorAll('[data-ir]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault(); abrir(a.dataset.ir);
+      try { history.replaceState(null, '', '#m-' + a.dataset.ir); } catch (err) {}
+    });
+  });
+  document.querySelectorAll('.hecho').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.dataset.m; if (hechos[id]) delete hechos[id]; else hechos[id] = 1; guardar(); pintar();
+    });
+  });
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.dataset.t), t = el.innerText;
+      var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1600); };
+      var sel = function () { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Seleccionado'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, sel); else sel();
+    });
+  });
+  var m = location.hash.match(/^#m-([a-z0-9-]+)$/); if (m) abrir(m[1]);
+  pintar();
+})();
+</script>
+</body></html>

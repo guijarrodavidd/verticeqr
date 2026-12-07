@@ -379,6 +379,38 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir las 40 skills",
   },
   {
+    slug: "horas",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "El director de hotel de Claude",
+    subtitulo:
+      "Las 100 tareas de mesa de un hotel que Claude te deja preparadas, en 10 áreas. Marcas las que haces tú a mano y te sale cuántas horas a la semana se te van en ellas.",
+    incluye: [
+      "Las 100 tareas, de dirección y recepción a números y propiedad",
+      "Tu número de horas a la semana, calculado con tus tiempos",
+      "2 tareas resueltas con su prompt, el cierre de mes y el informe para los dueños",
+      "Cada una con lo que le pasas a Claude y cómo queda",
+    ],
+    destino: "/horas",
+    cta: "Abrir la calculadora",
+  },
+  {
+    slug: "revisor",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "El revisor de informes del hotel",
+    subtitulo:
+      "Una skill de Claude que te corrige cualquier informe del hotel antes de mandarlo, del cierre de mes al de la propiedad o la central. Te marca lo que falla y no te toca el texto.",
+    incluye: [
+      "La skill para subirla a Claude",
+      "La versión para pegar en un proyecto, si no usas skills",
+      "Un semáforo por apartado y las 3 preguntas que te van a hacer",
+      "Un informe de ejemplo ya revisado",
+    ],
+    destino: "/revisor",
+    cta: "Abrir el revisor",
+  },
+  {
     slug: "manual",
     marca: "hector",
     etiqueta: "Recurso gratuito",
@@ -393,6 +425,54 @@ export const RECURSOS: Recurso[] = [
     ],
     destino: "/manual",
     cta: "Abrir el manual",
+  },
+  {
+    slug: "guia-informes",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "La guía completa de los informes de tu hotel",
+    subtitulo:
+      "50 recursos en 10 áreas para que Claude te deje hechos los informes de tu hotel, del resumen del lunes a la obra que tienes que justificar ante los dueños.",
+    incluye: [
+      "La semana del director, partes del día, turnos y personal",
+      "Cierre de mes, informe para los dueños y presupuesto del año",
+      "Reuniones y actas, huéspedes y reseñas, proveedores, obras e inversiones",
+      "Cada recurso con su prompt para copiar y un ejemplo ya hecho",
+    ],
+    destino: "/guia-informes",
+    cta: "Abrir la guía",
+  },
+  {
+    slug: "organigrama",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "El equipo de tu hotel dentro de Claude",
+    subtitulo:
+      "36 agentes de Claude repartidos en 6 áreas, con un jefe de despacho que decide cada lunes qué toca. Tú le pasas tus datos y revisas lo que te deja hecho.",
+    incluye: [
+      "Recepción, pisos y mantenimiento, restaurante y cocina",
+      "Comercial y eventos, personas y turnos, números y propiedad",
+      "El jefe de despacho, que reparte el trabajo de la semana",
+      "Cada agente con su prompt para copiar y un ejemplo ya hecho",
+    ],
+    destino: "/organigrama",
+    cta: "Abrir el organigrama",
+  },
+  {
+    slug: "100-recursos",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "El equipo completo de Claude para tu hotel",
+    subtitulo:
+      "100 recursos de Claude, 10 en cada departamento, del parte del día al balance del año. Cada uno es un prompt listo para pegar, con lo que le pasas y lo que te devuelve.",
+    incluye: [
+      "Dirección, recepción, pisos, mantenimiento y restaurante y bar",
+      "Cocina, comercial y eventos, marketing y reseñas, personas y turnos",
+      "Números y propiedad: cierre, presupuesto e informe para los dueños",
+      "Cada recurso con su prompt para copiar y un ejemplo ya hecho",
+    ],
+    destino: "/100-recursos",
+    cta: "Abrir los 100 recursos",
   },
   // Plantilla: copia este bloque, cambia el slug, el título y el enlace, y ya
   // está publicada en /recurso/<slug>.

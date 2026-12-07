@@ -38,6 +38,10 @@ const nextConfig: NextConfig = {
       { source: "/guia-informes", destination: "/guia-informes/index.html" },
       { source: "/organigrama", destination: "/organigrama/index.html" },
       { source: "/100-recursos", destination: "/100-recursos/index.html" },
+      // Recurso del post HORAS (dic-2026): la calculadora de las horas de despacho.
+      { source: "/horas", destination: "/horas/index.html" },
+      // Recurso del post del revisor (dic-2026): la skill que corrige los informes del hotel.
+      { source: "/revisor", destination: "/revisor/index.html" },
       { source: "/equipo-ia", destination: "/equipo-ia/index.html" },
       { source: "/despacho", destination: "/despacho/index.html" },
       { source: "/informe", destination: "/informe/index.html" },
