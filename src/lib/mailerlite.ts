@@ -108,12 +108,23 @@ async function enviar(clave: string, grupos: string[], a: Alta) {
   if (a.enlace) fields.enlace = a.enlace;
   if (a.nombre) fields.name = a.nombre;
   if (a.telefono) fields.phone = a.telefono;
-  const res = await fetch(`${API}/subscribers`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ email: a.email, fields, groups: grupos }),
-    signal: AbortSignal.timeout(8000),
-  });
+  const mandar = (f: Record<string, string>) =>
+    fetch(`${API}/subscribers`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ email: a.email, fields: f, groups: grupos }),
+      signal: AbortSignal.timeout(8000),
+    });
+  let res = await mandar(fields);
+  // Si MailerLite rechaza los datos (422), se reintenta sin el teléfono, que es el campo con formato.
+  if (res.status === 422 && fields.phone) {
+    const primero = (await res.text()).slice(0, 200);
+    const resto = { ...fields };
+    delete resto.phone;
+    res = await mandar(resto);
+    if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)} · antes: ${primero}`);
+    return;
+  }
   if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 300)}`);
 }
 
@@ -241,12 +252,13 @@ export async function contarAnteriores() {
 export async function pasarAnteriores(marca: Marca) {
   const c = await config();
   const { clave } = c;
-  if (!clave || !c.grupos[marcaEfectiva(marca, c)]) return { enviados: 0, fallos: 0, quedan: 0, error: "Falta la clave o el grupo." };
+  if (!clave || !c.grupos[marcaEfectiva(marca, c)]) return { enviados: 0, fallos: 0, quedan: 0, error: "Falta la clave o el grupo.", detalle: null };
   const pasados = await yaPasados(marca);
   const pendientes = (await anterioresQueAceptaron()).filter((a) => a.marca === marca && !pasados.has(a.email));
   const tanda = pendientes.slice(0, POR_TANDA);
   let enviados = 0;
   let hechos = 0;
+  let primerError = "";
   let fallos = 0;
   for (const a of tanda) {
     try {
@@ -256,9 +268,12 @@ export async function pasarAnteriores(marca: Marca) {
     } catch (err) {
       fallos++;
       console.error("[mailerlite] fallo al pasar", a.email, err);
+      if (!primerError) primerError = `${a.email}: ${err instanceof Error ? err.message : String(err)}`;
     }
     await new Promise((r) => setTimeout(r, 550));
   }
   await guardarAjuste(`mailerlite_pasados_${marca}`, [...pasados].join("\n"));
-  return { enviados, fallos, quedan: pendientes.length - hechos, error: null };
+  // El error se queda a la vista en /app/ajustes (antes solo iba al log del servidor).
+  if (primerError) await apuntarFallo("pasar a MailerLite", new Error(primerError));
+  return { enviados, fallos, quedan: pendientes.length - hechos, error: null, detalle: primerError || null };
 }

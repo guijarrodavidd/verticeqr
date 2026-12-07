@@ -86,9 +86,10 @@ export default async function AjustesPage({ searchParams }: { searchParams: Prom
       r = { ...r, quedan: v.vertice };
     }
     if (r.error) redirect("/app/ajustes?error=" + encodeURIComponent(r.error));
+    if (r.fallos && !r.enviados) redirect("/app/ajustes?error=" + encodeURIComponent(`No ha pasado ninguno. MailerLite dice: ${r.detalle ?? "sin detalle"}`));
     const msg =
       `Pasados ${r.enviados}` +
-      (r.fallos ? `, ${r.fallos} con error` : "") +
+      (r.fallos ? `, ${r.fallos} con error (${r.detalle ?? "sin detalle"})` : "") +
       (r.quedan > 0 ? `. Quedan ${r.quedan}: vuelve a pulsar el botón.` : ". No queda ninguno.");
     redirect("/app/ajustes?ok=" + encodeURIComponent(msg));
   }
