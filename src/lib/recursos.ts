@@ -459,6 +459,23 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir la guía",
   },
   {
+    // Recurso del post AÑO (11-dic-2026): la rueda de los 10 momentos del año.
+    slug: "calendario",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "El año completo del director de hotel con Claude",
+    subtitulo:
+      "10 momentos del año y 40 guías para llevar tu hotel de enero a diciembre. Empiezas por el mes en el que estás.",
+    incluye: [
+      "Enero, el presupuesto que pide la propiedad, y febrero, los precios de cada temporada",
+      "Contratar en marzo, formar al equipo en mayo y aguantar julio con el hotel lleno",
+      "Reseñas en agosto, balance en septiembre, Navidad en octubre y obras en noviembre",
+      "El cierre del año en diciembre. Cada guía con su prompt para copiar y un ejemplo ya hecho",
+    ],
+    destino: "/calendario",
+    cta: "Abrir el año completo",
+  },
+  {
     slug: "organigrama",
     marca: "hector",
     etiqueta: "Recurso gratuito",
