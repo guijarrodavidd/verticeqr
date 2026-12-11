@@ -332,6 +332,22 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir las 36 guías",
   },
   {
+    slug: "desde-0",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "Aprende Claude desde 0 en tu hotel",
+    subtitulo:
+      "8 temas y 40 clases cortas, desde abrir tu cuenta hasta el cierre de mes. Cada clase trae la explicación, el prompt para copiar y un ejemplo ya hecho.",
+    incluye: [
+      "Primeros pasos, para empezar aunque no hayas abierto Claude nunca",
+      "Dirección, recepción, personas, números, restaurante, pisos y comercial",
+      "El prompt de cada clase, listo para copiar",
+      "«Revísalo tú»: lo que tienes que comprobar antes de usarlo",
+    ],
+    destino: "/desde-0",
+    cta: "Empezar por la clase 1",
+  },
+  {
     slug: "curso",
     marca: "hector",
     etiqueta: "Recurso gratuito",

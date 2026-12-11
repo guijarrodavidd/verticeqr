@@ -47,6 +47,8 @@ const nextConfig: NextConfig = {
       { source: "/informe", destination: "/informe/index.html" },
       // Recurso del post CURSO (18-nov-2026): el curso de Claude, 8 líneas y 40 módulos. Abierto, sin formulario.
       { source: "/curso", destination: "/curso/index.html" },
+      // Recurso del post CLAUDE (11-dic-2026): «Aprende Claude desde 0 en tu hotel», el curso con 8 temas y 40 clases.
+      { source: "/desde-0", destination: "/desde-0/index.html" },
       { source: "/propiedad", destination: "/propiedad/index.html" },
       // Recurso del post DIRECTOR (25-nov-2026): «Claude, director de hotel», 9 rutinas. Abierto, sin formulario.
       { source: "/director", destination: "/director/index.html" },
