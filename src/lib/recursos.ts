@@ -476,6 +476,23 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir el año completo",
   },
   {
+    // Recurso del post PROPIEDAD (11-dic-2026, clon de la guía de Ramiro): las 36 guías de la propiedad con el título del post.
+    slug: "guia-claude",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "La guía completa de Claude para tu hotel",
+    subtitulo:
+      "36 guías en 7 fases, del presupuesto del año al plan de 90 días. Cada guía es un prompt listo para pegar, con lo que le pasas a Claude y un ejemplo ya hecho.",
+    incluye: [
+      "El presupuesto del año y la previsión, el cierre de mes y lo que no cuadra",
+      "El informe del mes para los dueños y la reunión con la propiedad",
+      "Las obras y las inversiones, la plantilla y los costes de personal",
+      "El cierre del año y el plan de 90 días, con un ejemplo hecho en cada guía",
+    ],
+    destino: "/guia-claude",
+    cta: "Abrir la guía completa",
+  },
+  {
     slug: "organigrama",
     marca: "hector",
     etiqueta: "Recurso gratuito",

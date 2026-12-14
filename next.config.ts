@@ -45,6 +45,8 @@ const nextConfig: NextConfig = {
       { source: "/equipo-ia", destination: "/equipo-ia/index.html" },
       // Recurso del post AÑO (11-dic-2026): el año completo del director de hotel, 10 momentos y 40 guías.
       { source: "/calendario", destination: "/calendario/index.html" },
+      // Recurso del post PROPIEDAD (11-dic-2026): la guía completa de Claude para tu hotel (las 36 guías de la propiedad).
+      { source: "/guia-claude", destination: "/guia-claude/index.html" },
       { source: "/despacho", destination: "/despacho/index.html" },
       { source: "/informe", destination: "/informe/index.html" },
       // Recurso del post CURSO (18-nov-2026): el curso de Claude, 8 líneas y 40 módulos. Abierto, sin formulario.
