@@ -493,6 +493,23 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir la guía completa",
   },
   {
+    // Recurso del post RUTINAS (14-dic-2026, clon de «Claude Code como jefe de marketing»): 9 rutinas del director.
+    slug: "rutinas",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "Claude como director de hotel",
+    subtitulo:
+      "9 rutinas, 5 cada semana y 4 cada mes, con el día y la hora en que se lanza cada una. Cada rutina es un prompt listo para pegar, con un ejemplo ya hecho.",
+    incluye: [
+      "Lunes, la reunión de jefes, y martes, la ocupación y los precios",
+      "Miércoles, comida y bebida, jueves, equipo y turnos, y viernes, el resumen para los dueños",
+      "Cada mes, el cierre, el coste de personal, el mantenimiento y el informe para los dueños",
+      "Un ejemplo hecho en cada rutina, con un hotel de 80 habitaciones",
+    ],
+    destino: "/rutinas",
+    cta: "Abrir las 9 rutinas",
+  },
+  {
     slug: "organigrama",
     marca: "hector",
     etiqueta: "Recurso gratuito",
