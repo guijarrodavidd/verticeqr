@@ -54,7 +54,7 @@ export default async function LeadsPage({
   let puntos: Record<string, Puntos> = {};
   try {
     const ml = await configMailerLite();
-    await sincronizarSiToca(ml.clave, ml.grupos.hector);
+    await sincronizarSiToca(ml.clave);
     puntos = await puntosPorEmail();
   } catch (err) {
     console.error("[leads] sin puntuación", err);
@@ -162,7 +162,7 @@ export default async function LeadsPage({
                     <div style={{ flex: 1, minWidth: 180 }}>
                       <div style={{ fontWeight: 600 }}>{lead.nombre}</div>
                       <div style={{ fontSize: "0.8rem", color: "#9ca3af" }}>
-                        {getRecurso(slug)?.titulo ?? lead.origen} · versión {p.version} · {p.aperturas} aperturas, {p.clics} clics, {p.respuestas} respuestas, {p.recursos} recursos
+                        {getRecurso(slug)?.titulo ?? lead.origen} · {p.version === "-" ? "contacto anterior" : `versión ${p.version}`} · {p.aperturas} aperturas, {p.clics} clics, {p.respuestas} respuestas, {p.recursos} recursos
                       </div>
                     </div>
                     {lead.telefono && (
