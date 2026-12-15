@@ -31,14 +31,18 @@ async function ensureTabla() {
   ensured = true;
 }
 
-/** La versión de un contacto: la que ya tenía o una al azar la primera vez. */
+/**
+ * La versión de un contacto: la que ya tenía o, si es nuevo, la A.
+ * 15-dic-2026: la B («Directa a la llamada») daba peores números y se apaga. Los nuevos
+ * entran todos en la A; quien ya estaba en la B termina su flujo.
+ */
 export async function asignarVersion(email: string): Promise<Version> {
   await ensureTabla();
   const e = email.trim().toLowerCase();
   const [rows] = await getPool().query("SELECT version FROM puntos_correo WHERE email = ?", [e]);
   const fila = (rows as { version: Version }[])[0];
   if (fila) return fila.version;
-  const version: Version = Math.random() < 0.5 ? "A" : "B";
+  const version: Version = "A";
   await getPool().query("INSERT IGNORE INTO puntos_correo (email, version) VALUES (?, ?)", [e, version]);
   return version;
 }
