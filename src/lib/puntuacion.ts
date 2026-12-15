@@ -2,7 +2,7 @@
 // y versión de la bienvenida que recibe cada uno (test A/B).
 //
 //   abrir un correo 2 · clic 6 · contestar 8 (botón del panel) · cada recurso pedido de más 10
-//   30 o más: «Para llamar hoy».
+//   «Para llamar hoy»: los 20 con más puntos que tengan al menos un clic o una respuesta.
 //
 // Aperturas y clics salen de MailerLite (opens_count / clicks_count de TODOS los suscriptores de la
 // cuenta, campañas incluidas), sincronizados como mucho cada 10 minutos al abrir el panel.
@@ -11,7 +11,15 @@
 import { getPool } from "./db";
 import { leerAjuste, guardarAjuste } from "./ajustes";
 
-export const UMBRAL_LLAMAR = 30;
+/**
+ * «Para llamar hoy», como Abreu: ordenar por puntos y llamar a los de arriba. Sin listón fijo
+ * (los 30 puntos eran nuestros): los 20 primeros que tengan al menos un clic o una respuesta,
+ * porque las aperturas solas pueden ser automáticas (el correo de Apple las abre al cargar).
+ */
+export const MAX_PARA_LLAMAR = 20;
+export function cuentaParaLlamar(p: { clics: number; respuestas: number }) {
+  return p.clics > 0 || p.respuestas > 0;
+}
 export type Version = "A" | "B";
 /** «-»: contacto de antes del test (reactivación), sin versión de bienvenida. */
 export type VersionPuntos = Version | "-";

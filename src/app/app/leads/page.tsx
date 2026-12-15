@@ -14,7 +14,7 @@ import {
 } from "@/lib/leads";
 import LeadsList from "./LeadsList";
 import { config as configMailerLite } from "@/lib/mailerlite";
-import { sincronizarSiToca, puntosPorEmail, sumarRespuesta, UMBRAL_LLAMAR, type Puntos } from "@/lib/puntuacion";
+import { sincronizarSiToca, puntosPorEmail, sumarRespuesta, MAX_PARA_LLAMAR, cuentaParaLlamar, type Puntos } from "@/lib/puntuacion";
 import { getRecurso } from "@/lib/recursos";
 
 export const dynamic = "force-dynamic";
@@ -67,15 +67,15 @@ export default async function LeadsPage({
   }
   const paraLlamar = [...ultimoPorEmail.entries()]
     .map(([e, l]) => ({ lead: l, p: puntos[e] }))
-    .filter((x) => x.p && x.p.total >= UMBRAL_LLAMAR && x.lead.estado !== "cerrado" && x.lead.estado !== "perdido")
+    .filter((x) => x.p && cuentaParaLlamar(x.p) && x.lead.estado !== "cerrado" && x.lead.estado !== "perdido")
     .sort((a, b) => b.p.total - a.p.total)
-    .slice(0, 20);
+    .slice(0, MAX_PARA_LLAMAR);
   const resumenAB = (["A", "B"] as const).map((v) => {
     const lista = Object.values(puntos).filter((p) => p.version === v);
     return {
       v,
       contactos: lista.length,
-      calientes: lista.filter((p) => p.total >= UMBRAL_LLAMAR).length,
+      calientes: lista.filter((p) => cuentaParaLlamar(p)).length,
       media: lista.length ? Math.round(lista.reduce((a, p) => a + p.total, 0) / lista.length) : 0,
     };
   });
@@ -144,14 +144,14 @@ export default async function LeadsPage({
       {Object.keys(puntos).length > 0 && (
         <section style={{ background: "rgba(94,230,216,0.06)", border: "1px solid rgba(94,230,216,0.25)", borderRadius: 14, padding: "1.1rem 1.2rem", marginBottom: "1.8rem" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.8rem" }}>
-            <h2 style={{ margin: 0, fontSize: "1.15rem" }}>Para llamar hoy · {UMBRAL_LLAMAR} puntos o más</h2>
+            <h2 style={{ margin: 0, fontSize: "1.15rem" }}>Para llamar hoy · los {MAX_PARA_LLAMAR} con más puntos y al menos un clic o una respuesta</h2>
             <span style={{ fontSize: "0.82rem", color: "#9ca3af" }}>
               Abrir 2 · clic 6 · contestar 8 · otro recurso 10 ·{" "}
-              {resumenAB.map((r) => `Versión ${r.v}: ${r.contactos} contactos, ${r.calientes} con ${UMBRAL_LLAMAR}+, media ${r.media}`).join(" · ")}
+              {resumenAB.map((r) => `Versión ${r.v}: ${r.contactos} contactos, ${r.calientes} con clic o respuesta, media ${r.media}`).join(" · ")}
             </span>
           </div>
           {paraLlamar.length === 0 ? (
-            <div style={{ color: "#9ca3af", fontSize: "0.92rem" }}>Nadie pasa de {UMBRAL_LLAMAR} todavía.</div>
+            <div style={{ color: "#9ca3af", fontSize: "0.92rem" }}>Nadie ha hecho clic ni ha contestado todavía.</div>
           ) : (
             <div style={{ display: "grid", gap: "0.5rem" }}>
               {paraLlamar.map(({ lead, p }) => {
