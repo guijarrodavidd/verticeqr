@@ -49,6 +49,8 @@ const nextConfig: NextConfig = {
       { source: "/guia-claude", destination: "/guia-claude/index.html" },
       // Recurso del post RUTINAS (14-dic-2026): Claude como director de hotel, 9 rutinas.
       { source: "/rutinas", destination: "/rutinas/index.html" },
+      // Recurso del post SUBDIRECTOR (16-dic-2026): el subdirector de hotel en Claude Code, 8 tareas al día.
+      { source: "/subdirector", destination: "/subdirector/index.html" },
       { source: "/despacho", destination: "/despacho/index.html" },
       { source: "/informe", destination: "/informe/index.html" },
       // Recurso del post CURSO (18-nov-2026): el curso de Claude, 8 líneas y 40 módulos. Abierto, sin formulario.

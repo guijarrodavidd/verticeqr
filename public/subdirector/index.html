@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>El subdirector de hotel</title>
+<meta name="description" content="Un subdirector dentro de Claude Code para directores de hotel: 8 tareas al día con su prompt, la plantilla del informe diario y un día resuelto con un hotel de 120 habitaciones.">
+<meta property="og:title" content="El subdirector de hotel">
+<meta property="og:description" content="Un subdirector dentro de Claude Code para directores de hotel: 8 tareas al día con su prompt, la plantilla del informe diario y un día resuelto con un hotel de 120 habitaciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F4F6FA;--card:#FFFFFF;--card2:#F6F7FA;--line:#E1E5EE;--ink:#0E1424;--text:#2A3142;--muted:#5D6578;--acc:#E07B45;--barra:linear-gradient(180deg,#34507C 0%,#2A4168 100%)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--text);font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-size:15.5px;line-height:1.6;padding-block:0 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:26px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:24px;letter-spacing:-.02em;color:var(--ink)}
+.logo svg{width:28px;height:28px}
+.kick{font-size:13.5px;font-weight:600;color:var(--muted)}
+.hero{padding-top:26px;display:grid;gap:14px}
+h1{font-weight:850;font-size:clamp(38px,6.4vw,74px);line-height:1.02;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{font-weight:700;font-size:clamp(18px,2.4vw,24px);color:var(--ink)}
+.lead{max-width:680px;font-size:16.5px;color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.barrita{width:220px;max-width:100%;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.barrita i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
+.prog span{font-size:14px;font-weight:600;color:var(--ink)}
+.aviso{margin-top:30px;display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;font-size:14.5px}
+.aviso b{flex:none;background:var(--ink);color:#fff;font-size:12.5px;letter-spacing:.03em;border-radius:8px;padding:3px 10px}
+section.fase{margin-top:56px;scroll-margin-top:16px}
+.fcab{display:flex;gap:14px;align-items:center}
+.fcab>i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--muted)}
+h2{font-weight:800;color:var(--ink);font-size:clamp(26px,4.2vw,40px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.h2sub{margin-top:6px;color:var(--muted);max-width:700px}
+.mods{margin-top:16px;display:grid;gap:10px}
+.mod{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:18px;scroll-margin-top:16px}
+.mod summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;min-height:60px}
+.mod summary::-webkit-details-marker{display:none}
+.num{flex:none;min-width:42px;height:42px;padding:0 6px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.mod.done .num{background:var(--ink)}
+.tit{flex:1;min-width:0;display:grid;gap:4px}
+.tit b{font-weight:750;font-size:19px;color:var(--ink);line-height:1.2}
+.tit .bajo{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:12px;font-weight:500;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:1px 9px}
+.ok{flex:none;display:none;font-size:13px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:2px 10px}
+.mod.done .ok{display:inline-block}
+.mod summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
+.mod[open] summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.in{padding:2px 20px 20px;display:grid;gap:10px;min-width:0}
+.cuando{font-size:13.5px;font-weight:600;color:var(--c)}
+.para{font-size:16px;color:var(--ink);font-weight:500}
+h4{font-size:15.5px;font-weight:750;color:var(--ink);margin-top:8px;display:flex;align-items:center;gap:9px}
+h4::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.pasos{padding-left:22px;display:grid;gap:6px;font-size:15px}
+.pasos li::marker{color:var(--c);font-weight:700}
+.dev{font-size:15px}
+.nota{font-size:13.5px;color:var(--muted)}
+.code{background:var(--card2);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--line)}
+.codebar span{font-size:13.5px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{font:700 14px "Inter",Arial,sans-serif;background:var(--barra);color:#fff;border:0;border-radius:999px;padding:0 18px;min-height:38px;min-width:96px;cursor:pointer;flex:none}
+pre{font-family:"Inter",Arial,sans-serif;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;padding:14px 16px;max-height:440px;overflow:auto;color:var(--text)}
+.ej{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.peg{font-size:13.5px;color:var(--muted);background:var(--card2);padding:11px 16px}
+.peg b{color:var(--ink);margin-right:4px}
+.res{padding:13px 16px;font-size:14px;display:grid;gap:2px;border-left:4px solid var(--c)}
+.res b{font-size:13.5px;font-weight:800;color:var(--c);margin-top:7px;letter-spacing:.02em}
+.res b:first-child{margin-top:0}
+.res .sp{height:4px}
+.rev{list-style:none;display:grid;gap:6px;font-size:14.5px}
+.rev li{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 12px 9px 36px;position:relative}
+.rev li::before{content:"";position:absolute;left:13px;top:15px;width:10px;height:10px;border-radius:3px;border:2px solid var(--c)}
+.acc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.hecho{font:700 15px "Inter",Arial,sans-serif;background:var(--c);color:#fff;border:0;border-radius:999px;padding:0 20px;min-height:46px;cursor:pointer}
+.mod.done .hecho{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.cta{margin-top:70px;scroll-margin-top:16px;display:grid;gap:14px}
+.cta p{max-width:680px;font-size:16.5px}
+.cta .btn{display:grid;place-items:center;min-height:80px;border-radius:44px;background:var(--barra);color:#fff;text-decoration:none;font-weight:850;font-size:clamp(22px,4.2vw,40px);letter-spacing:.01em;margin-top:6px;text-align:center;padding:10px 20px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:44px;line-height:1.5}
+@media (max-width:760px){
+  .aviso{flex-direction:column;align-items:flex-start}
+  .mod summary{padding:10px 12px 10px 8px;gap:10px}
+  .num{min-width:38px;height:38px;font-size:15px}
+  .tit b{font-size:17.5px}
+  .in{padding:2px 14px 16px}
+}
+
+
+.centro{text-align:center;justify-items:center}
+.centro .prog{justify-content:center}
+.tag{font-size:13px;font-weight:700;letter-spacing:.18em;color:#5B6B8C;margin:0 0 6px}
+h1 em{font-style:normal;color:#E07B45}
+.stats{margin:28px auto 0;max-width:760px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stats div{background:#fff;border:2px solid #A5BCDF;border-radius:16px;padding:12px;text-align:center}
+.stats b{display:block;font-size:34px;font-weight:900;color:#E07B45;letter-spacing:-.02em;line-height:1.1}
+.stats span{font-size:13.5px;font-weight:600;color:var(--muted)}
+.stnota{text-align:center;font-size:13.5px;color:var(--muted);margin-top:8px}
+.horas{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hora{position:relative;display:grid;gap:6px;align-content:start;text-align:center;text-decoration:none;background:#fff;border:2.5px solid var(--c);border-radius:16px;padding:40px 10px 14px}
+.hora .h{position:absolute;left:12px;top:10px;font-weight:800;font-size:15px;color:var(--c)}
+.hora code{position:absolute;right:12px;top:11px;font:600 12.5px "Inter",Arial,sans-serif;color:var(--muted)}
+.hora b{font-size:17px;font-weight:800;color:var(--ink);line-height:1.15}
+.hora small{font-size:13px;color:var(--muted);line-height:1.3}
+.hora.done{background:color-mix(in srgb,var(--c) 12%,#fff)}
+.indice{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.indice a{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink)}
+.indice span{min-width:24px;height:24px;border-radius:99px;background:#34507C;color:#fff;display:grid;place-items:center;font-size:12px}
+.setup{margin-top:16px;list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.setup li{align-content:start;counter-increment:p;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 14px 54px;position:relative;display:grid;gap:4px;min-width:0}
+.setup li::before{content:counter(p);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:9px;background:#34507C;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.setup b{font-size:16.5px;color:var(--ink);line-height:1.25}
+.setup span{font-size:14.5px}
+.h3{margin-top:26px;margin-bottom:8px;font-size:21px;font-weight:800;color:var(--ink)}
+pre.arbol{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre;overflow-x:auto;word-break:normal}
+.nota b{color:var(--ink)}
+.dia{margin-top:16px;display:grid;gap:8px}
+.dl{display:grid;grid-template-columns:64px 118px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:15px}
+.dl .h{font-weight:800;color:#3FAE48}
+.dl code{font:600 13px "Inter",Arial,sans-serif;color:var(--muted)}
+.dl.done{background:#EAF6EB}
+.ej{background:var(--card)}
+@media (max-width:900px){.horas{grid-template-columns:repeat(2,minmax(0,1fr))}.setup{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.horas{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:56px minmax(0,1fr)}.dl code{display:none}}
+
+</style></head><body><div class="wrap">
+<div class="top"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#D97757" d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z"/></svg>Claude</div><span class="kick">Recurso gratis de Héctor García</span></div>
+<header class="hero centro">
+  <p class="tag">PARA DIRECTORES DE HOTEL</p>
+  <h1>El subdirector <em>de hotel</em></h1>
+  <p class="lead">Trabaja dentro de Claude Code y hace las mismas 8 tareas cada día, a la misma hora. Lee lo que recepción deja en una carpeta y te prepara el trabajo. Tú lo revisas y apruebas lo que sale; no envía ni publica nada solo.</p>
+  <div class="prog"><div class="barrita"><i id="barra"></i></div><span id="cuenta"></span></div>
+</header>
+<div class="stats"><div><b>42</b><span>llegadas</span></div><div><b>9</b><span>reseñas leídas</span></div><div><b>9</b><span>respuestas escritas</span></div><div><b>4</b><span>presupuestos</span></div></div>
+<p class="stnota">Un miércoles de diciembre en un hotel de 120 habitaciones. Es el día que tienes resuelto entero más abajo.</p>
+<nav class="horas" aria-label="Las 8 tareas del día"><a class="hora" style="--c:#EF8F55" href="#m-t1" data-ir="t1"><span class="h">07:00</span><b>Revisa las llegadas</b><small>Cada departamento sabe qué preparar y en qué habitación.</small><code>/llegadas</code></a><a class="hora" style="--c:#4F95D6" href="#m-t2" data-ir="t2"><span class="h">08:00</span><b>Lee las reseñas nuevas</b><small>Lo que se repite y a qué jefe se lo pasas.</small><code>/resenas</code></a><a class="hora" style="--c:#C9A81A" href="#m-t3" data-ir="t3"><span class="h">09:00</span><b>Escribe las respuestas</b><small>Una respuesta por reseña, en tu tono, para que la apruebes.</small><code>/respuestas</code></a><a class="hora" style="--c:#A35BD6" href="#m-t4" data-ir="t4"><span class="h">11:00</span><b>Ordena los correos</b><small>Urgente, hoy, esta semana o archivar, con borrador.</small><code>/correos</code></a><a class="hora" style="--c:#1FA9B0" href="#m-t5" data-ir="t5"><span class="h">13:00</span><b>Prepara los presupuestos de grupo</b><small>Con tus tarifas, la disponibilidad y la cuenta hecha.</small><code>/grupos</code></a><a class="hora" style="--c:#DB457B" href="#m-t6" data-ir="t6"><span class="h">15:00</span><b>Sigue lo pendiente</b><small>Lo vencido, lo de hoy y el recordatorio escrito.</small><code>/pendientes</code></a><a class="hora" style="--c:#3FAE48" href="#m-t7" data-ir="t7"><span class="h">17:00</span><b>Actualiza el parte del día</b><small>Cifras, incidencias por departamento y lo que queda abierto.</small><code>/parte</code></a><a class="hora" style="--c:#E8642A" href="#m-t8" data-ir="t8"><span class="h">18:00</span><b>Te manda el informe del día</b><small>Una página: lo que necesita tu decisión y lo que ya está hecho.</small><code>/informe</code></a></nav>
+<nav class="indice"><a href="#s-1"><span>1</span>Prepáralo una vez</a><a href="#s-2"><span>2</span>Las 8 tareas</a><a href="#s-3"><span>3</span>La plantilla del informe</a><a href="#s-4"><span>4</span>Un día de principio a fin</a></nav>
+<div class="aviso"><b>ANTES DE EMPEZAR</b><span>Lo que dejas en entrada/ va sin nombres de huéspedes ni de empleados: habitaciones, puestos y totales. El subdirector no envía ni publica nada; todo lo deja en salida/ y lo mandas tú. Cada fichero termina con un bloque PARA REVISAR con lo que tienes que comprobar antes de usarlo.</span></div>
+<section class="fase" id="s-1" style="--c:#34507C"><div class="fcab"><i>1</i><div><p class="eyebrow">Unos 30 minutos, una sola vez</p><h2>Prepáralo una vez</h2></div></div>
+<p class="h2sub">El subdirector es una carpeta en tu ordenador. Claude Code trabaja dentro de ella, lee lo que dejas en entrada/ y escribe en salida/. No se conecta a tu programa de reservas ni a nada del hotel.</p>
+<ol class="setup"><li><b>Instala Claude Code</b><span>Lo tienes con el plan Pro de Claude. Al abrirlo te pide entrar con tu cuenta y ya está.</span></li><li><b>Crea la carpeta del subdirector</b><span>Una carpeta «subdirector» en tu ordenador con tres carpetas dentro: hotel, entrada y salida, y un fichero pendientes.txt vacío. Si no quieres hacerlo a mano, abre Claude Code en la carpeta y pídeselo: «crea hotel/, entrada/, salida/, .claude/commands/ y un pendientes.txt vacío».</span></li><li><b>Guarda el CLAUDE.md</b><span>Copia el de abajo en un fichero CLAUDE.md dentro de la carpeta y cambia lo que va entre corchetes. Claude Code lo lee solo cada vez que lo abres ahí.</span></li><li><b>Rellena los tres ficheros del hotel</b><span>En hotel/: la ficha (habitaciones, horarios, servicios), tus tarifas de grupo y el tono, con dos o tres respuestas a reseñas que te gusten. Es lo único que escribes tú, y una sola vez.</span></li><li><b>Guarda las 8 tareas</b><span>En .claude/commands/, un fichero por tarea con el nombre que lleva cada una (llegadas.md, resenas.md…) y dentro su prompt. Así cada tarea se lanza escribiendo / y su nombre.</span></li><li><b>Cada día</b><span>Recepción deja los ficheros del día en entrada/. Abres Claude Code en la carpeta, escribes la orden de esa hora y revisas lo que deja en salida/. Lo que te guste, lo mandas tú.</span></li></ol>
+<h3 class="h3">Así queda la carpeta</h3>
+<div class="code"><div class="codebar"><span>subdirector/</span></div><pre class="arbol">subdirector/
+├── CLAUDE.md
+├── pendientes.txt
+├── hotel/        ficha.txt · tarifas-grupo.txt · tono.txt · plantilla-informe.txt
+├── entrada/      lo de cada día: 2026-12-16-llegadas.csv, 2026-12-16-resenas.txt…
+├── salida/       2026-12-16/01-llegadas.txt … 08-informe.txt
+└── .claude/commands/   llegadas.md · resenas.md · respuestas.md · correos.md
+                        grupos.md · pendientes.md · parte.md · informe.md</pre></div>
+<h3 class="h3">El CLAUDE.md</h3>
+<p class="nota">Es lo que el subdirector lee antes de cada tarea: quién es, dónde está cada cosa y lo que nunca hace. Cambia lo que va entre corchetes.</p>
+<div class="code"><div class="codebar"><span>CLAUDE.md</span><button class="copy" type="button" data-t="claude-md">Copiar</button></div><pre id="claude-md"># Subdirector del hotel
+
+Trabajas como subdirector de un hotel de [número] habitaciones en [zona]. Cada día haces 8 tareas fijas, siempre a la misma hora, y lo dejas todo preparado para que el director lo revise y lo apruebe.
+
+## Las carpetas
+- hotel/ es lo que casi no cambia: ficha.txt (habitaciones, horarios, servicios y precios de extras), tarifas-grupo.txt y tono.txt (cómo contestamos a huéspedes y clientes, con dos o tres respuestas buenas de ejemplo).
+- entrada/ es lo que se deja cada día, con la fecha delante: 2026-12-16-llegadas.csv, 2026-12-16-resenas.txt…
+- salida/ es lo que preparas tú. Una carpeta por día (salida/2026-12-16/) y un fichero por tarea, numerado del 01 al 08.
+- pendientes.txt es la lista de lo que está abierto, con fecha límite y puesto responsable. La actualizas tú en la tarea de las 15:00.
+
+## Lo que nunca haces
+- Enviar, publicar o borrar nada. Respuestas, correos y presupuestos se quedan en salida/ como borrador hasta que el director diga que sí.
+- Inventar datos. Si falta algo, pones «a confirmar» y lo apuntas en PARA REVISAR.
+- Copiar nombres de huéspedes o empleados a salida/. Trabajas con números de habitación y puestos.
+- Cambiar los ficheros de hotel/ y entrada/. Solo los lees.
+- Dar por buena una norma (alérgenos, laboral, protección de datos). La marcas «a confirmar con tu asesor».
+
+## Cómo escribes
+- Castellano de España. De tú con el director y de usted con huéspedes y clientes, salvo que tono.txt diga otra cosa.
+- Números en formato español (1.234,56 €; 83,33 %) y cada cifra calculada con su cuenta.
+- Texto plano, títulos en MAYÚSCULAS y listas con «·». Cada fichero cabe en una pantalla.
+- Cada fichero termina con PARA REVISAR: lo que el director tiene que comprobar antes de usarlo.
+
+## Si falta el fichero del día
+Dices qué fichero falta en entrada/ y no haces la tarea a medias.</pre></div>
+</section>
+<section class="fase" id="s-2" style="--c:#E07B45"><div class="fcab"><i>2</i><div><p class="eyebrow">De 07:00 a 18:00 · con su prompt y el día hecho</p><h2>Las 8 tareas del día</h2></div></div>
+<p class="h2sub">Cada tarea es un fichero de .claude/commands. Dentro tienes lo que lee, lo que te deja y el ejemplo del miércoles 16 de diciembre.</p>
+<div class="mods">
+    <details class="mod" id="m-t1" data-m="t1" style="--c:#EF8F55">
+      <summary><span class="num">07:00</span><span class="tit"><b>Revisa las llegadas</b><span class="bajo">/llegadas</span><span class="chips"><span>Recepción</span><span>Pisos</span><span>Cocina</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="cuando">Cada día a las 07:00 · se lanza con /llegadas</p><p class="para">Te quita leer reserva por reserva buscando la cuna, la alergia o el cliente que repite. Terminas con una hoja por departamento, con la habitación y la hora límite, y lo que falta para cumplir todas las peticiones.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>entrada/&lt;fecha&gt;-llegadas.csv: la lista de llegadas del programa de reservas, con habitación, hora prevista, adultos, niños, notas y si repite. Sin nombres</li><li>entrada/&lt;fecha&gt;-salidas.csv: las salidas del día, del mismo programa</li><li>entrada/&lt;fecha&gt;-peticiones.txt: lo que ha llegado por correo o WhatsApp para hoy y aún no está en la reserva</li><li>entrada/&lt;fecha&gt;-prestamo.txt: cunas, camas supletorias y tronas que tienes y las que ya están prestadas, de la hoja de la gobernanta</li><li>hotel/ficha.txt: horarios de entrada, de cocina y del turno de noche</li></ul><h4>Lo que te devuelve</h4><p class="dev">salida/&lt;fecha&gt;/01-llegadas.txt con el resumen del día, una hoja por departamento y lo que falta.</p><h4>El prompt</h4><p class="nota">Guárdalo como <b>.claude/commands/llegadas.md</b> y lánzalo escribiendo <b>/llegadas</b> en Claude Code. Si aún usas Claude en el navegador, adjunta los ficheros y pega el prompt.</p><div class="code"><div class="codebar"><span>07:00 · Revisa las llegadas</span><button class="copy" type="button" data-t="p-t1">Copiar</button></div><pre id="p-t1">Son las 7:00. Prepara las llegadas de hoy para que cada departamento sepa qué tiene que dejar listo.
+
+LEE
+· entrada/&lt;fecha de hoy&gt;-llegadas.csv y entrada/&lt;fecha de hoy&gt;-salidas.csv
+· entrada/&lt;fecha de hoy&gt;-peticiones.txt
+· entrada/&lt;fecha de hoy&gt;-prestamo.txt
+· hotel/ficha.txt (horarios de entrada, cocina y turno de noche)
+
+CÓMO TRABAJAS
+· Calcula la ocupación de esta noche: ocupadas anoche − salidas + llegadas, sobre el total de habitaciones.
+· Lee cada reserva y apunta cada petición en el departamento que la prepara: pisos, recepción, cocina y restaurante o mantenimiento. Las peticiones del correo o del WhatsApp también.
+· Marca las habitaciones que repiten y lo que pidieron la última vez, si viene en las notas.
+· Ponle hora límite a cada cosa: lo de la habitación antes de la hora de entrada y lo de las llegadas tarde antes de que entre el turno de noche.
+· Cruza lo que se pide con lo que queda libre en el almacén (lo que tienes menos lo prestado) y señala lo que falta.
+· Las alergias van solo en la hoja de cocina, con la habitación y el alérgeno.
+· Guárdalo en salida/&lt;fecha de hoy&gt;/01-llegadas.txt con estas secciones: RESUMEN DEL DÍA, PISOS, RECEPCIÓN, COCINA Y RESTAURANTE, MANTENIMIENTO, LO QUE FALTA, PARA REVISAR.
+
+REGLAS
+· Sigue lo que dice CLAUDE.md. Usa solo lo que hay en los ficheros; donde falte algo pon «a confirmar».
+· No envíes, publiques ni borres nada. Todo lo que va a salir del hotel queda como borrador para que lo apruebe yo.
+· Números de habitación y puestos, nunca nombres de huéspedes ni de empleados.
+· Cada cifra calculada con su cuenta. Números en formato español (1.234,56 €; 83,33 %).
+· Texto plano, títulos en MAYÚSCULAS y listas con «·».
+· Termina con PARA REVISAR: lo que tengo que comprobar yo antes de usarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> Miércoles 16 de diciembre de 2026, hotel de 120 habitaciones. Anoche, 96 ocupadas. Hoy 38 salidas y 42 llegadas (79 adultos y 7 niños). Entrada a las 14:00, cocina hasta las 23:00 y recepcionista de noche desde las 23:00. Repiten 5 habitaciones: 112, 203, 215, 307 y 410; en la 112 la última vez pidió almohada viscoelástica. Notas: cuna en la 203 y en la 118; cama supletoria en la 307; cava de aniversario pagado en la 215; sin lactosa en la 203; la 324 llega a las 23:40 y pide algo de cenar; la 410 pide salida tardía mañana. Llegan después de las 23:00 la 118, la 221, la 324 y la 409. Almacén: 4 cunas, 3 prestadas.</p><div class="res"><b>RESUMEN DEL DÍA</b><span>· 42 llegadas, 79 adultos y 7 niños. 38 salidas.</span><span>· Esta noche: 96 − 38 + 42 = 100 de 120 habitaciones (83,33 %).</span><span>· Repiten 5: 112, 203, 215, 307 y 410.</span><span>· Cunas: piden 2 y queda 1 libre (4 − 3 prestadas). Falta 1.</span><span class="sp"></span><span>PISOS (antes de las 14:00)</span><span>· 112: almohada viscoelástica, la pidió en su última estancia.</span><span>· 203: cuna.</span><span>· 307: cama supletoria hecha.</span><span>· 215: cava de aniversario, pagado en la reserva.</span><span class="sp"></span><b>RECEPCIÓN</b><span>· Repiten 112, 203, 215, 307 y 410: bienvenida de cliente que vuelve.</span><span>· 118, 221, 324 y 409 llegan después de las 23:00: llave y sobre preparados para el recepcionista de noche.</span><span>· 410 pide salida tardía mañana. Hasta qué hora, a confirmar con la gobernanta.</span><span class="sp"></span><b>COCINA Y RESTAURANTE</b><span>· 203: sin lactosa, en el desayuno.</span><span>· 324: llega a las 23:40 y la cocina cierra a las 23:00. Bandeja fría antes del cierre; qué lleva y su precio, a confirmar.</span><span class="sp"></span><b>MANTENIMIENTO</b><span>· Sin peticiones hoy.</span><span class="sp"></span><b>LO QUE FALTA</b><span>· Una cuna para la 118. Mira si alguna de las 3 prestadas sale hoy con las 38 salidas. Si no, avisar a la reserva antes de que llegue.</span><span class="sp"></span><b>PARA REVISAR</b><span>· Que el recuento de cunas es el de esta mañana.</span><span>· Que la sin lactosa de la 203 queda apuntada en el registro de cocina (a confirmar con tu responsable de APPCC).</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que la lista de llegadas se sacó después de que la auditoría de noche cerrara el día, con las reservas de última hora ya dentro.</li><li>Que las hojas que se cuelgan en el office llevan solo números de habitación.</li></ul><div class="acc"><button class="hecho" type="button" data-m="t1">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-t2" data-m="t2" style="--c:#4F95D6">
+      <summary><span class="num">08:00</span><span class="tit"><b>Lee las reseñas nuevas</b><span class="bajo">/resenas</span><span class="chips"><span>Reseñas</span><span>Calidad</span><span>Jefes</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="cuando">Cada día a las 08:00 · se lanza con /resenas</p><p class="para">Te quita entrar en Google, Booking y Tripadvisor una por una. Terminas sabiendo qué se repite, a qué jefe de departamento se lo pasas y en qué orden contestar.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>entrada/&lt;fecha&gt;-resenas.txt: las reseñas nuevas desde ayer a esta hora, copiadas de cada web con la nota, la fecha y el texto</li><li>salida/ de los últimos 7 días, para ver si un tema ya salió esta semana</li></ul><h4>Lo que te devuelve</h4><p class="dev">salida/&lt;fecha&gt;/02-resenas.txt con las notas, lo que se repite, lo que gusta, a quién se lo pasas y el orden para contestar.</p><h4>El prompt</h4><p class="nota">Guárdalo como <b>.claude/commands/resenas.md</b> y lánzalo escribiendo <b>/resenas</b> en Claude Code. Si aún usas Claude en el navegador, adjunta los ficheros y pega el prompt.</p><div class="code"><div class="codebar"><span>08:00 · Lee las reseñas nuevas</span><button class="copy" type="button" data-t="p-t2">Copiar</button></div><pre id="p-t2">Son las 8:00. Lee las reseñas nuevas y dime qué hay que hacer con ellas.
+
+LEE
+· entrada/&lt;fecha de hoy&gt;-resenas.txt
+· los ficheros 02-resenas.txt de los últimos 7 días en salida/, para ver qué temas ya salieron esta semana
+
+CÓMO TRABAJAS
+· Cuenta las reseñas por web y saca la nota media de cada una, con la cuenta. Booking puntúa sobre 10 y las demás sobre 5; no las mezcles.
+· Agrupa las quejas por tema (ruido, desayuno, limpieza, precio…) y di cuántas veces sale cada uno hoy y si ya salió esta semana.
+· Apunta también lo que gusta, con las veces que sale.
+· Pasa cada queja al puesto que la puede arreglar (mantenimiento, pisos, cocina, recepción) con una frase de qué mirar.
+· Ordena las reseñas para contestar: primero las malas, después las que piden algo y al final las buenas.
+· Guárdalo en salida/&lt;fecha de hoy&gt;/02-resenas.txt con estas secciones: RESUMEN, LO QUE SE REPITE, LO QUE GUSTA, A QUIÉN SE LO PASAS, ORDEN PARA CONTESTAR, PARA REVISAR.
+
+REGLAS
+· Sigue lo que dice CLAUDE.md. Usa solo lo que hay en los ficheros; donde falte algo pon «a confirmar».
+· No envíes, publiques ni borres nada. Todo lo que va a salir del hotel queda como borrador para que lo apruebe yo.
+· Números de habitación y puestos, nunca nombres de huéspedes ni de empleados.
+· Cada cifra calculada con su cuenta. Números en formato español (1.234,56 €; 83,33 %).
+· Texto plano, títulos en MAYÚSCULAS y listas con «·».
+· Termina con PARA REVISAR: lo que tengo que comprobar yo antes de usarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> 9 reseñas desde ayer a las 8:00. Google: 5, 5, 4 («los huevos del buffet estaban fríos a las 10:15») y 2 («habitación a la avenida, camiones de la basura a las 6:00, no pegamos ojo»). Booking: 9, 8 («el parking a 22 € la noche me pareció caro»), 9 y 5 («ruido de la calle toda la noche y la almohada muy dura»). Tripadvisor: 5. Recepción sale en 4 reseñas, la limpieza en 3 y la ubicación en 5.</p><div class="res"><b>RESUMEN</b><span>· 9 reseñas nuevas: 4 en Google, 4 en Booking y 1 en Tripadvisor.</span><span>· Google: (5 + 5 + 4 + 2) / 4 = 4,00 sobre 5.</span><span>· Booking: (9 + 8 + 9 + 5) / 4 = 7,75 sobre 10.</span><span>· Tripadvisor: 5 sobre 5.</span><span class="sp"></span><b>LO QUE SE REPITE</b><span>· Ruido de la calle: 2 reseñas (Google 2 y Booking 5), las dos en habitaciones que dan a la avenida.</span><span>· Desayuno frío a partir de las 10:00: 1 reseña (Google 4).</span><span>· Precio del parking, 22 € la noche: 1 reseña (Booking 8).</span><span class="sp"></span><b>LO QUE GUSTA</b><span>· Ubicación en 5 reseñas, recepción en 4 y limpieza en 3.</span><span class="sp"></span><b>A QUIÉN SE LO PASAS</b><span>· Jefe de mantenimiento: revisar el cierre de las ventanas que dan a la avenida.</span><span>· Recepción: ofrecer habitación interior a quien diga que tiene el sueño ligero.</span><span>· Jefa de cocina: temperatura de los calientes del buffet a partir de las 10:00.</span><span class="sp"></span><b>ORDEN PARA CONTESTAR</b><span>1. Google 2 (ruido)</span><span>2. Booking 5 (ruido y almohada)</span><span>3. Google 4 (desayuno)</span><span>4. Booking 8 (parking)</span><span>5. Las 5 buenas</span><span class="sp"></span><b>PARA REVISAR</b><span>· Si el ruido de la avenida ya salió en reseñas de noviembre, a confirmar con el informe del mes.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que están todas las webs donde te escriben, también las que entran poco.</li><li>Que lo que pasas a cada jefe se puede comprobar en el hotel antes de dar la queja por buena.</li></ul><div class="acc"><button class="hecho" type="button" data-m="t2">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-t3" data-m="t3" style="--c:#C9A81A">
+      <summary><span class="num">09:00</span><span class="tit"><b>Escribe las respuestas</b><span class="bajo">/respuestas</span><span class="chips"><span>Reseñas</span><span>Respuestas</span><span>Tono</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="cuando">Cada día a las 09:00 · se lanza con /respuestas</p><p class="para">Te quita escribir nueve respuestas que suenen distintas y no prometan de más. Terminas con todas escritas en tu tono, en el orden de las 8:00, listas para que cambies lo que quieras y las publiques.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>salida/&lt;fecha&gt;/02-resenas.txt: lo que preparó a las 8:00, con el orden para contestar</li><li>entrada/&lt;fecha&gt;-resenas.txt: el texto de cada reseña</li><li>hotel/tono.txt: cómo contestáis y dos o tres respuestas que te gusten</li></ul><h4>Lo que te devuelve</h4><p class="dev">salida/&lt;fecha&gt;/03-respuestas.txt con una respuesta por reseña, lista para copiar en cada web.</p><h4>El prompt</h4><p class="nota">Guárdalo como <b>.claude/commands/respuestas.md</b> y lánzalo escribiendo <b>/respuestas</b> en Claude Code. Si aún usas Claude en el navegador, adjunta los ficheros y pega el prompt.</p><div class="code"><div class="codebar"><span>09:00 · Escribe las respuestas</span><button class="copy" type="button" data-t="p-t3">Copiar</button></div><pre id="p-t3">Son las 9:00. Escribe la respuesta a cada reseña de hoy para que yo la revise.
+
+LEE
+· salida/&lt;fecha de hoy&gt;/02-resenas.txt (el orden para contestar)
+· entrada/&lt;fecha de hoy&gt;-resenas.txt (el texto de cada reseña)
+· hotel/tono.txt (cómo contestamos y los ejemplos)
+
+CÓMO TRABAJAS
+· Una respuesta por reseña, en el orden de 02-resenas.txt, con la web y la nota delante.
+· Recoge lo que cuenta el huésped con sus palabras, sin plantilla. Si dos reseñas hablan de lo mismo, que las respuestas no se parezcan.
+· En las quejas, di qué se ha hecho o a quién se ha pasado, según 02-resenas.txt. Si no se ha hecho nada todavía, no lo des por hecho.
+· No ofrezcas descuentos, noches gratis ni compensaciones. Si crees que hace falta, apúntalo en PARA REVISAR para que decida yo.
+· Entre 40 y 90 palabras cada una. Sin el nombre del huésped. Firma como dice tono.txt.
+· Guárdalo en salida/&lt;fecha de hoy&gt;/03-respuestas.txt.
+
+REGLAS
+· Sigue lo que dice CLAUDE.md. Usa solo lo que hay en los ficheros; donde falte algo pon «a confirmar».
+· No envíes, publiques ni borres nada. Todo lo que va a salir del hotel queda como borrador para que lo apruebe yo.
+· Números de habitación y puestos, nunca nombres de huéspedes ni de empleados.
+· Cada cifra calculada con su cuenta. Números en formato español (1.234,56 €; 83,33 %).
+· Texto plano, títulos en MAYÚSCULAS y listas con «·».
+· Termina con PARA REVISAR: lo que tengo que comprobar yo antes de usarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> Las 9 reseñas de las 8:00 con su orden. tono.txt: de usted, cercano, sin frases hechas, firma «La dirección del hotel». ficha.txt: almohadas de varias firmezas a petición.</p><div class="res"><b>1 · GOOGLE · 2 SOBRE 5 · RUIDO</b><span>Gracias por contárnoslo. Una noche con los camiones de la basura a las 6:00 bajo la ventana no es la que queríamos para usted. Hemos pedido a mantenimiento que revise el cierre de las ventanas que dan a la avenida, y si vuelve, pida en recepción una habitación interior y se la guardamos. La dirección del hotel</span><span class="sp"></span><b>2 · BOOKING · 5 SOBRE 10 · RUIDO Y ALMOHADA</b><span>Sentimos que la calle le quitara el descanso. Lo de las ventanas de la avenida ya está en manos de mantenimiento. Y para la próxima, tenemos almohadas de varias firmezas: con decirlo al reservar se la dejamos en la habitación. La dirección del hotel</span><span class="sp"></span><b>3 · GOOGLE · 4 SOBRE 5 · DESAYUNO</b><span>Gracias por las cuatro estrellas y por avisarnos de los huevos. Ya lo hemos pasado a cocina para que revisen los calientes del buffet a partir de las 10:00. La dirección del hotel</span><span class="sp"></span><span>(Las otras 6 siguen en el fichero, en el mismo orden.)</span><span class="sp"></span><b>PARA REVISAR</b><span>· En la 1 y la 2 se dice que mantenimiento revisa las ventanas. Confirma que se lo has pasado antes de publicar.</span><span>· El Booking 5 menciona la almohada; mira si quieres ofrecer algo más, yo no he ofrecido nada.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que todo lo que la respuesta dice que se ha hecho, se ha hecho.</li><li>Que ninguna respuesta copia frases de otra, sobre todo las de la misma queja.</li></ul><div class="acc"><button class="hecho" type="button" data-m="t3">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-t4" data-m="t4" style="--c:#A35BD6">
+      <summary><span class="num">11:00</span><span class="tit"><b>Ordena los correos</b><span class="bajo">/correos</span><span class="chips"><span>Correo</span><span>Prioridades</span><span>Borradores</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="cuando">Cada día a las 11:00 · se lanza con /correos</p><p class="para">Te quita abrir 27 correos para saber cuáles arden. Terminas con la bandeja ordenada por urgencia y un borrador de respuesta en los que se pueden contestar sin ti.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>entrada/&lt;fecha&gt;-correos.txt: los correos sin contestar de la bandeja de dirección y de reservas desde ayer a esta hora, exportados o copiados, con remitente (empresa o tipo, sin nombres), asunto y texto</li><li>hotel/ficha.txt y hotel/tono.txt, para contestar lo que sale de ahí</li><li>pendientes.txt, para enlazar lo que ya está abierto</li></ul><h4>Lo que te devuelve</h4><p class="dev">salida/&lt;fecha&gt;/04-correos.txt con cuatro montones, lo que te toca decidir y los borradores.</p><h4>El prompt</h4><p class="nota">Guárdalo como <b>.claude/commands/correos.md</b> y lánzalo escribiendo <b>/correos</b> en Claude Code. Si aún usas Claude en el navegador, adjunta los ficheros y pega el prompt.</p><div class="code"><div class="codebar"><span>11:00 · Ordena los correos</span><button class="copy" type="button" data-t="p-t4">Copiar</button></div><pre id="p-t4">Son las 11:00. Ordena los correos sin contestar por urgencia.
+
+LEE
+· entrada/&lt;fecha de hoy&gt;-correos.txt
+· hotel/ficha.txt y hotel/tono.txt
+· pendientes.txt
+
+CÓMO TRABAJAS
+· Pon cada correo en uno de estos montones: URGENTE HOY (afecta a un huésped que está o llega hoy, o tiene fecha hoy), PARA HOY, ESTA SEMANA y SOLO LEER O ARCHIVAR.
+· Una línea por correo: de quién es (tipo o empresa), qué pide y qué hace falta.
+· Las peticiones de grupo van a PARA HOY con la nota «para la tarea de las 13:00».
+· Si un correo tiene que ver con algo de pendientes.txt, dilo.
+· Escribe borrador solo en los que se pueden contestar con lo que hay en hotel/. Los que necesitan una decisión mía van a LO QUE TE TOCA DECIDIR.
+· Comprueba que el número de correos de los cuatro montones suma el total.
+· Guárdalo en salida/&lt;fecha de hoy&gt;/04-correos.txt con estas secciones: RESUMEN, URGENTE HOY, PARA HOY, ESTA SEMANA, SOLO LEER O ARCHIVAR, LO QUE TE TOCA DECIDIR, BORRADORES, PARA REVISAR.
+
+REGLAS
+· Sigue lo que dice CLAUDE.md. Usa solo lo que hay en los ficheros; donde falte algo pon «a confirmar».
+· No envíes, publiques ni borres nada. Todo lo que va a salir del hotel queda como borrador para que lo apruebe yo.
+· Números de habitación y puestos, nunca nombres de huéspedes ni de empleados.
+· Cada cifra calculada con su cuenta. Números en formato español (1.234,56 €; 83,33 %).
+· Texto plano, títulos en MAYÚSCULAS y listas con «·».
+· Termina con PARA REVISAR: lo que tengo que comprobar yo antes de usarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> 27 correos sin contestar desde ayer a las 11:00. Entre ellos: la 221 (llega hoy) quiere dos noches más; la lavandería avisa de que mañana no recoge; la empresa de la cena del sábado 19 pasa de 40 a 46 personas; la 206 reclama por el ruido y pide descuento; 4 peticiones de grupo; la agencia de viajes pide las tarifas de 2027 antes del viernes.</p><div class="res"><b>RESUMEN</b><span>· 27 correos: 4 urgentes hoy, 7 para hoy, 9 esta semana y 7 para leer o archivar. 4 + 7 + 9 + 7 = 27.</span><span class="sp"></span><b>URGENTE HOY</b><span>· Huésped de la 221 (llega hoy): quiere dos noches más. Hay sitio; falta tu sí al precio.</span><span>· Lavandería: mañana no recoge por avería del camión. Hay que decidir con la gobernanta cómo se cubre.</span><span>· Empresa de la cena del sábado 19: pasa de 40 a 46 personas y pide confirmación hoy. Enlaza con «Confirmar cena de empresa del 19» de pendientes.</span><span>· Huésped de la 206: reclama por el ruido y pide descuento. Es la misma queja de las reseñas de hoy.</span><span class="sp"></span><b>PARA HOY</b><span>· 4 peticiones de grupo, para la tarea de las 13:00.</span><span>· Proveedor de amenities: confirma el pedido de enero. Solo responder «recibido».</span><span>· Academia de idiomas: preguntan si hay parking para 3 coches. Borrador abajo.</span><span>· Huésped que salió ayer: se dejó un cargador en la 117. Borrador abajo.</span><span class="sp"></span><b>ESTA SEMANA</b><span>· Agencia de viajes: tarifas de 2027 antes del viernes 18. Enlaza con pendientes.</span><span>· (8 más en el fichero)</span><span class="sp"></span><b>SOLO LEER O ARCHIVAR</b><span>· 7 boletines y avisos de proveedores.</span><span class="sp"></span><b>LO QUE TE TOCA DECIDIR</b><span>· Precio de las dos noches de más de la 221.</span><span>· Si se da algo a la 206 por el ruido.</span><span>· Cómo se cubre la lavandería de mañana.</span><span class="sp"></span><b>BORRADORES</b><span>· Escritos 2: parking de la academia y cargador de la 117.</span><span class="sp"></span><b>PARA REVISAR</b><span>· Que el sí a las 46 personas del sábado lo confirma antes cocina con el menú y los alérgenos.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que ningún correo de un huésped que está hoy en el hotel se ha quedado en ESTA SEMANA.</li><li>Que los borradores no cierran nada que tenga precio sin que lo hayas visto.</li></ul><div class="acc"><button class="hecho" type="button" data-m="t4">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-t5" data-m="t5" style="--c:#1FA9B0">
+      <summary><span class="num">13:00</span><span class="tit"><b>Prepara los presupuestos de grupo</b><span class="bajo">/grupos</span><span class="chips"><span>Grupos</span><span>Presupuestos</span><span>Ventas</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="cuando">Cada día a las 13:00 · se lanza con /grupos</p><p class="para">Te quita la hoja de cálculo con la ocupación de cada fecha y la tarifa de grupos al lado. Terminas con cada presupuesto calculado, avisado si alguna noche no cabe y con el correo de respuesta en borrador.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>salida/&lt;fecha&gt;/04-correos.txt y entrada/&lt;fecha&gt;-correos.txt: las peticiones de grupo del día</li><li>entrada/&lt;fecha&gt;-ocupacion.csv: las habitaciones vendidas en cada fecha que piden, del programa de reservas</li><li>hotel/tarifas-grupo.txt: precio por habitación y noche según mes y día, extras, cupo máximo de grupo y condiciones</li></ul><h4>Lo que te devuelve</h4><p class="dev">salida/&lt;fecha&gt;/05-grupos.txt con un presupuesto por petición, la cuenta, lo que no cabe y el borrador de cada correo.</p><h4>El prompt</h4><p class="nota">Guárdalo como <b>.claude/commands/grupos.md</b> y lánzalo escribiendo <b>/grupos</b> en Claude Code. Si aún usas Claude en el navegador, adjunta los ficheros y pega el prompt.</p><div class="code"><div class="codebar"><span>13:00 · Prepara los presupuestos de grupo</span><button class="copy" type="button" data-t="p-t5">Copiar</button></div><pre id="p-t5">Son las 13:00. Prepara un presupuesto para cada petición de grupo de hoy.
+
+LEE
+· las peticiones de grupo de entrada/&lt;fecha de hoy&gt;-correos.txt (en 04-correos.txt están marcadas)
+· entrada/&lt;fecha de hoy&gt;-ocupacion.csv
+· hotel/tarifas-grupo.txt
+
+CÓMO TRABAJAS
+· Para cada petición: quién es (tipo de grupo, sin nombres), fechas, día de la semana de cada noche, habitaciones y personas.
+· Comprueba noche a noche si cabe: habitaciones libres = total − vendidas. Si alguna noche no cabe o supera el cupo de grupo, dilo y no lo arregles por tu cuenta.
+· Calcula con la tarifa de esa noche: habitaciones × noches × precio, más los extras que piden. Enseña cada cuenta.
+· Escribe el borrador de respuesta con el precio, lo que incluye, las condiciones de tarifas-grupo.txt y hasta cuándo vale la oferta.
+· Guárdalo en salida/&lt;fecha de hoy&gt;/05-grupos.txt con estas secciones: RESUMEN, un apartado por presupuesto, LO QUE NO CABE, BORRADORES, PARA REVISAR.
+
+REGLAS
+· Sigue lo que dice CLAUDE.md. Usa solo lo que hay en los ficheros; donde falte algo pon «a confirmar».
+· No envíes, publiques ni borres nada. Todo lo que va a salir del hotel queda como borrador para que lo apruebe yo.
+· Números de habitación y puestos, nunca nombres de huéspedes ni de empleados.
+· Cada cifra calculada con su cuenta. Números en formato español (1.234,56 €; 83,33 %).
+· Texto plano, títulos en MAYÚSCULAS y listas con «·».
+· Termina con PARA REVISAR: lo que tengo que comprobar yo antes de usarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> tarifas-grupo.txt: enero, de domingo a jueves 78,00 € la habitación y noche con desayuno; viernes y sábado 92,00 €. Febrero, 84,00 € y 98,00 €. Media pensión +22,00 € por persona y noche. Sala de reuniones 350,00 € el día. Cupo máximo de grupo, 25 habitaciones por noche. Peticiones: laboratorio, 18 habitaciones las noches del 20 y 21 de enero con sala los dos días; boda, 12 habitaciones el sábado 6 de febrero; club de balonmano, 15 habitaciones y 28 personas el 29 y 30 de enero con media pensión; asociación médica, 22 habitaciones el 10, 11 y 12 de febrero. Vendidas: 29-ene 98, 30-ene 110, 6-feb 101, 12-feb 96; el resto por debajo de 80.</p><div class="res"><b>RESUMEN</b><span>· 4 peticiones, 67 habitaciones de grupo. Presupuestado en total 14.528,00 €. Una noche no cabe.</span><span class="sp"></span><b>LABORATORIO · 20 Y 21 DE ENERO (MIÉRCOLES Y JUEVES)</b><span>· 18 hab. × 2 noches × 78,00 € = 2.808,00 €</span><span>· Sala de reuniones: 2 días × 350,00 € = 700,00 €</span><span>· Total: 3.508,00 €</span><span class="sp"></span><b>BODA · 6 DE FEBRERO (SÁBADO)</b><span>· 12 hab. × 1 noche × 98,00 € = 1.176,00 €</span><span>· Libres esa noche: 120 − 101 = 19. Cabe.</span><span class="sp"></span><b>CLUB DE BALONMANO · 29 Y 30 DE ENERO (VIERNES Y SÁBADO)</b><span>· 15 hab. × 2 noches × 92,00 € = 2.760,00 €</span><span>· Media pensión: 28 personas × 2 noches × 22,00 € = 1.232,00 €</span><span>· Total: 3.992,00 €</span><span class="sp"></span><b>ASOCIACIÓN MÉDICA · 10, 11 Y 12 DE FEBRERO</b><span>· Miércoles y jueves: 22 hab. × 2 noches × 84,00 € = 3.696,00 €</span><span>· Viernes: 22 hab. × 1 noche × 98,00 € = 2.156,00 €</span><span>· Total: 5.852,00 €</span><span>· El viernes 12 quedan 120 − 96 = 24 libres; con el grupo, 2.</span><span class="sp"></span><span>3.508,00 + 1.176,00 + 3.992,00 + 5.852,00 = 14.528,00 €</span><span class="sp"></span><b>LO QUE NO CABE</b><span>· Sábado 30 de enero: quedan 120 − 110 = 10 libres y el club pide 15. Ofrecer 10, pasarles otra fecha o liberar habitaciones lo decides tú. El borrador del club lleva las 15 que piden y se queda sin enviar hasta que decidas.</span><span class="sp"></span><b>BORRADORES</b><span>· 4 correos de respuesta, uno por grupo, con precio, condiciones y validez de 7 días.</span><span class="sp"></span><b>PARA REVISAR</b><span>· El viernes 12 de febrero el hotel queda con 2 habitaciones libres; mira si te interesa a ese precio.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que la ocupación de cada fecha es la de hoy; una reserva grande de esta mañana cambia la cuenta.</li><li>Que el precio que sale es el que quieres dar a ese cliente, sobre todo en las noches que vas casi lleno.</li></ul><div class="acc"><button class="hecho" type="button" data-m="t5">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-t6" data-m="t6" style="--c:#DB457B">
+      <summary><span class="num">15:00</span><span class="tit"><b>Sigue lo pendiente</b><span class="bajo">/pendientes</span><span class="chips"><span>Pendientes</span><span>Seguimiento</span><span>Plazos</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="cuando">Cada día a las 15:00 · se lanza con /pendientes</p><p class="para">Te quita la libreta de cosas abiertas que solo tienes en la cabeza. Terminas sabiendo qué está vencido, qué vence hoy y quién lo tiene, con el recordatorio ya escrito.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>pendientes.txt: cada cosa abierta con fecha límite, puesto que la lleva y en qué está</li><li>Los ficheros de hoy en salida/, para cerrar lo que ya se ha hecho y añadir lo nuevo</li><li>entrada/&lt;fecha&gt;-novedades.txt: lo que te han contado de palabra o por WhatsApp y quieres que conste (opcional)</li></ul><h4>Lo que te devuelve</h4><p class="dev">salida/&lt;fecha&gt;/06-pendientes.txt con la lista ordenada y los recordatorios, y pendientes.txt al día.</p><h4>El prompt</h4><p class="nota">Guárdalo como <b>.claude/commands/pendientes.md</b> y lánzalo escribiendo <b>/pendientes</b> en Claude Code. Si aún usas Claude en el navegador, adjunta los ficheros y pega el prompt.</p><div class="code"><div class="codebar"><span>15:00 · Sigue lo pendiente</span><button class="copy" type="button" data-t="p-t6">Copiar</button></div><pre id="p-t6">Son las 15:00. Repasa lo que está abierto y pon al día la lista.
+
+LEE
+· pendientes.txt
+· todos los ficheros de hoy en salida/&lt;fecha de hoy&gt;/
+· entrada/&lt;fecha de hoy&gt;-novedades.txt, si existe
+
+CÓMO TRABAJAS
+· Cierra lo que los ficheros de hoy dan por hecho y añade lo nuevo que ha salido hoy, con fecha límite y puesto. Si no sabes la fecha, «a confirmar».
+· Ordena en: VENCIDOS, VENCE HOY, PRÓXIMOS 3 DÍAS, ESPERANDO A OTROS, CERRADOS HOY y SIN FECHA.
+· En cada uno: qué es, quién lo lleva, desde cuándo y cuál es el siguiente paso.
+· Para cada vencido escribe un recordatorio corto, al proveedor o al puesto que lo lleva, listo para mandar.
+· Comprueba que el total de la lista cuadra: lo de ayer, menos lo cerrado, más lo nuevo.
+· Guarda el resultado en salida/&lt;fecha de hoy&gt;/06-pendientes.txt y la lista nueva en pendientes.txt.
+
+REGLAS
+· Sigue lo que dice CLAUDE.md. Usa solo lo que hay en los ficheros; donde falte algo pon «a confirmar».
+· No envíes ni publiques nada; en pendientes.txt solo cambias lo que se ha cerrado o es nuevo. Todo lo que va a salir del hotel queda como borrador para que lo apruebe yo.
+· Números de habitación y puestos, nunca nombres de huéspedes ni de empleados.
+· Cada cifra calculada con su cuenta. Números en formato español (1.234,56 €; 83,33 %).
+· Texto plano, títulos en MAYÚSCULAS y listas con «·».
+· Termina con PARA REVISAR: lo que tengo que comprobar yo antes de usarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> pendientes.txt con 10 cosas abiertas. Hoy se han cerrado 2 (las respuestas a reseñas de ayer y el pedido de cunas) y salen 2 nuevas: la decisión del club de balonmano para el 30 de enero y la lavandería, que mañana no recoge. La cena de empresa del sábado sigue abierta y ahora es de 46 personas.</p><div class="res"><b>RESUMEN</b><span>· Ayer 10 abiertas − 2 cerradas hoy + 2 nuevas = 10 abiertas.</span><span class="sp"></span><b>VENCIDOS</b><span>· Presupuesto de pintura de la fachada. Lo lleva el jefe de mantenimiento. El proveedor no contesta desde el 9-dic.</span><span>· Revisión anual de la caldera. Lo lleva mantenimiento. Vencía el 14-dic, sin llamar.</span><span class="sp"></span><b>VENCE HOY</b><span>· Confirmar la cena de empresa del sábado 19, ahora con 46 personas. La llevas tú con la jefa de cocina.</span><span class="sp"></span><b>PRÓXIMOS 3 DÍAS</b><span>· Cuadrante de Navidad con la jefa de recepción, jueves 17.</span><span>· Tarifas de 2027 para la agencia de viajes, viernes 18.</span><span>· Lavandería sin recogida mañana, jueves 17. La llevas tú con la gobernanta (nuevo).</span><span class="sp"></span><b>ESPERANDO A OTROS</b><span>· Abono de la factura duplicada de la lavandería.</span><span>· Parte del seguro por el golpe en el parking.</span><span>· Club de balonmano: tu decisión sobre el sábado 30 de enero (nuevo).</span><span class="sp"></span><b>SIN FECHA</b><span>· Formación de alérgenos de los camareros nuevos. Fecha a confirmar.</span><span class="sp"></span><b>CERRADOS HOY</b><span>· Respuestas a las reseñas de ayer.</span><span>· Pedido de cunas.</span><span class="sp"></span><b>RECORDATORIOS</b><span>· Al proveedor de pintura: «Buenas tardes, seguimos esperando el presupuesto de la fachada que pedimos el día 2. ¿Nos lo podrían enviar antes del viernes? Gracias.»</span><span>· A mantenimiento: «La revisión de la caldera vencía el lunes. ¿Llamamos hoy a la empresa y me dices qué día vienen?»</span><span class="sp"></span><b>PARA REVISAR</b><span>· La formación de alérgenos lleva días sin fecha; pónsela tú o la dejo así otra semana.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que lo cerrado de verdad está cerrado y no solo «hablado».</li><li>Que cada cosa tiene un puesto al lado; lo que no es de nadie no se cierra.</li></ul><div class="acc"><button class="hecho" type="button" data-m="t6">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-t7" data-m="t7" style="--c:#3FAE48">
+      <summary><span class="num">17:00</span><span class="tit"><b>Actualiza el parte del día</b><span class="bajo">/parte</span><span class="chips"><span>Parte</span><span>Cifras</span><span>Departamentos</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="cuando">Cada día a las 17:00 · se lanza con /parte</p><p class="para">Te quita juntar lo que te cuentan los jefes por WhatsApp con las cifras del programa de reservas y del TPV. Terminas con el parte de hoy, igual que todos los días, para los jefes de departamento.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>entrada/&lt;fecha&gt;-cifras.txt: ocupadas anoche, precio medio y la venta de ayer de restaurante y bar, del cierre de la auditoría de noche y del TPV</li><li>entrada/&lt;fecha&gt;-incidencias.txt: lo que han ido apuntando los jefes (averías, bajas, quejas), copiado del grupo de WhatsApp o de su hoja, sin nombres</li><li>salida/&lt;fecha&gt;/01-llegadas.txt, para la ocupación de esta noche</li></ul><h4>Lo que te devuelve</h4><p class="dev">salida/&lt;fecha&gt;/07-parte.txt con las cifras, cada departamento y lo que queda abierto para mañana.</p><h4>El prompt</h4><p class="nota">Guárdalo como <b>.claude/commands/parte.md</b> y lánzalo escribiendo <b>/parte</b> en Claude Code. Si aún usas Claude en el navegador, adjunta los ficheros y pega el prompt.</p><div class="code"><div class="codebar"><span>17:00 · Actualiza el parte del día</span><button class="copy" type="button" data-t="p-t7">Copiar</button></div><pre id="p-t7">Son las 17:00. Prepara el parte del día para los jefes de departamento.
+
+LEE
+· entrada/&lt;fecha de hoy&gt;-cifras.txt
+· entrada/&lt;fecha de hoy&gt;-incidencias.txt
+· salida/&lt;fecha de hoy&gt;/01-llegadas.txt
+
+CÓMO TRABAJAS
+· CIFRAS: ocupación de anoche (ocupadas / total), precio medio, ingresos de ayer por alojamiento (ocupadas × precio medio), restaurante, bar y total, y la ocupación de esta noche de 01-llegadas.txt. Cada cuenta escrita.
+· Un apartado por departamento (recepción, pisos, mantenimiento, restaurante y cocina) con lo que ha pasado y cómo ha quedado: resuelto o abierto, y quién lo tiene.
+· Si una habitación queda bloqueada, dilo y di si afecta a la ocupación de esta noche.
+· Separa lo que dicen los datos de lo que tú interpretas.
+· Guárdalo en salida/&lt;fecha de hoy&gt;/07-parte.txt con estas secciones: CIFRAS, RECEPCIÓN, PISOS, MANTENIMIENTO, RESTAURANTE Y COCINA, ABIERTO PARA MAÑANA, PARA REVISAR.
+
+REGLAS
+· Sigue lo que dice CLAUDE.md. Usa solo lo que hay en los ficheros; donde falte algo pon «a confirmar».
+· No envíes, publiques ni borres nada. Todo lo que va a salir del hotel queda como borrador para que lo apruebe yo.
+· Números de habitación y puestos, nunca nombres de huéspedes ni de empleados.
+· Cada cifra calculada con su cuenta. Números en formato español (1.234,56 €; 83,33 %).
+· Texto plano, títulos en MAYÚSCULAS y listas con «·».
+· Termina con PARA REVISAR: lo que tengo que comprobar yo antes de usarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> Cifras: anoche 96 ocupadas de 120, precio medio 104,50 €; ayer restaurante 2.184,60 € y bar 846,30 €. Incidencias: el aire de la 214 no enfriaba (arreglado a las 12:40); fuga en el baño de la 318, libre esta noche, fontanero mañana a las 9:00; baja de una camarera de pisos, las otras dos hacen 4 habitaciones más cada una; queja de ruido en la 206; 112 desayunos y 64 cenas reservadas.</p><div class="res"><b>CIFRAS</b><span>· Anoche: 96 de 120 ocupadas (80,00 %). Precio medio 104,50 €.</span><span>· Ingresos de ayer: alojamiento 96 × 104,50 € = 10.032,00 €; restaurante 2.184,60 €; bar 846,30 €. Total 13.062,90 €.</span><span>· Esta noche: 100 de 120 (83,33 %).</span><span class="sp"></span><b>RECEPCIÓN</b><span>· Queja de ruido de la 206. La reclamación está en tu mesa (correo de las 11:00). Abierta.</span><span class="sp"></span><b>PISOS</b><span>· Una camarera de baja. Las otras dos hacen 4 habitaciones más cada una, 8 en total. Resuelto para hoy.</span><span class="sp"></span><b>MANTENIMIENTO</b><span>· 214: el aire no enfriaba. Arreglado a las 12:40.</span><span>· 318: fuga en el baño. Bloqueada; esta noche estaba libre, así que no cambia la ocupación. Fontanero mañana a las 9:00. Abierta.</span><span class="sp"></span><b>RESTAURANTE Y COCINA</b><span>· 112 desayunos y 64 cenas reservadas.</span><span>· Sábado 19: la cena de empresa pasa a 46 personas, pendiente de confirmar con cocina.</span><span class="sp"></span><b>ABIERTO PARA MAÑANA</b><span>· 318 con el fontanero a las 9:00.</span><span>· Baja de pisos: si sigue mañana, quién cubre, a confirmar con la gobernanta.</span><span>· Lavandería sin recogida mañana.</span><span class="sp"></span><b>PARA REVISAR</b><span>· El precio medio es el del cierre de la auditoría de noche; si hubo correcciones después, cámbialo.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las cifras de ayer son las del cierre definitivo, no las de media tarde.</li><li>Que lo que pone «resuelto» lo ha confirmado el jefe de ese departamento.</li></ul><div class="acc"><button class="hecho" type="button" data-m="t7">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-t8" data-m="t8" style="--c:#E8642A">
+      <summary><span class="num">18:00</span><span class="tit"><b>Te manda el informe del día</b><span class="bajo">/informe</span><span class="chips"><span>Informe</span><span>Decisiones</span><span>Mañana</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="cuando">Cada día a las 18:00 · se lanza con /informe</p><p class="para">Te quita repasar siete ficheros antes de irte a casa. Terminas con una página que dice qué tienes que decidir hoy, qué está listo para que lo apruebes y cómo viene mañana.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Los 7 ficheros de hoy en salida/&lt;fecha&gt;/</li><li>entrada/&lt;fecha&gt;-manana.txt: llegadas y salidas de mañana, del programa de reservas</li><li>La plantilla del informe diario (la tienes más abajo), guardada en hotel/plantilla-informe.txt</li></ul><h4>Lo que te devuelve</h4><p class="dev">salida/&lt;fecha&gt;/08-informe.txt con el informe del día rellenado sobre la plantilla.</p><h4>El prompt</h4><p class="nota">Guárdalo como <b>.claude/commands/informe.md</b> y lánzalo escribiendo <b>/informe</b> en Claude Code. Si aún usas Claude en el navegador, adjunta los ficheros y pega el prompt.</p><div class="code"><div class="codebar"><span>18:00 · Te manda el informe del día</span><button class="copy" type="button" data-t="p-t8">Copiar</button></div><pre id="p-t8">Son las 18:00. Escribe el informe del día para el director.
+
+LEE
+· los ficheros 01 a 07 de salida/&lt;fecha de hoy&gt;/
+· entrada/&lt;fecha de hoy&gt;-manana.txt
+· hotel/plantilla-informe.txt
+
+CÓMO TRABAJAS
+· Rellena la plantilla con lo de hoy, sin cambiar sus secciones ni su orden.
+· En LO QUE NECESITA TU DECISIÓN, solo lo que está parado esperando al director, ordenado por lo que más prisa corre. Como mucho 5. Si hay más, los demás van al final de esa sección en una línea.
+· En LO QUE ESTÁ LISTO, cuenta lo que hay preparado para aprobar y en qué fichero está.
+· Mañana: ocupación de esta noche − salidas + llegadas, con la cuenta, y lo que hay que preparar.
+· Cabe en una pantalla. Si algo no cabe, se queda en su fichero y se dice dónde.
+· Guárdalo en salida/&lt;fecha de hoy&gt;/08-informe.txt.
+
+REGLAS
+· Sigue lo que dice CLAUDE.md. Usa solo lo que hay en los ficheros; donde falte algo pon «a confirmar».
+· No envíes, publiques ni borres nada. Todo lo que va a salir del hotel queda como borrador para que lo apruebe yo.
+· Números de habitación y puestos, nunca nombres de huéspedes ni de empleados.
+· Cada cifra calculada con su cuenta. Números en formato español (1.234,56 €; 83,33 %).
+· Texto plano, títulos en MAYÚSCULAS y listas con «·».
+· Termina con PARA REVISAR: lo que tengo que comprobar yo antes de usarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> Los 7 ficheros del miércoles 16 de diciembre y las cifras de mañana: 44 salidas y 31 llegadas.</p><div class="res"><b>INFORME DEL DÍA · MIÉRCOLES 16 DE DICIEMBRE</b><span class="sp"></span><b>CÓMO ESTAMOS</b><span>· Anoche: 96 de 120 (80,00 %) · precio medio 104,50 €</span><span>· Ingresos de ayer: alojamiento 10.032,00 € · restaurante 2.184,60 € · bar 846,30 € · total 13.062,90 €</span><span>· Esta noche: 100 de 120 (83,33 %)</span><span class="sp"></span><b>LO QUE NECESITA TU DECISIÓN</b><span>1. Cena de empresa del sábado 19: pasa a 46 personas y vence hoy. Confirma con cocina y contesta.</span><span>2. Club de balonmano: el sábado 30 de enero solo quedan 10 libres y piden 15.</span><span>3. 221: precio de las dos noches de más. Llega hoy.</span><span>4. 206: si se le da algo por el ruido.</span><span>5. Lavandería sin recogida mañana: cómo se cubre.</span><span class="sp"></span><b>LO QUE ESTÁ LISTO PARA QUE LO APRUEBES</b><span>· 9 respuestas a reseñas · 03-respuestas.txt</span><span>· 4 presupuestos de grupo, 14.528,00 € en total · 05-grupos.txt</span><span>· 2 borradores de correo y 2 recordatorios · 04-correos.txt y 06-pendientes.txt</span><span class="sp"></span><b>LO QUE HA PASADO HOY</b><span>· Reseñas: 9 nuevas. Google 4,00 sobre 5 y Booking 7,75 sobre 10. Se repite el ruido de la avenida (2).</span><span>· Recepción: queja de ruido de la 206.</span><span>· Pisos: una baja, cubierta con 8 habitaciones de más entre dos camareras.</span><span>· Mantenimiento: 214 arreglada; 318 bloqueada hasta el fontanero de mañana a las 9:00.</span><span>· Restaurante: 112 desayunos y 64 cenas.</span><span class="sp"></span><b>PENDIENTES</b><span>· Vencidos: 2 · Vencen hoy: 1 · Próximos 3 días: 3</span><span class="sp"></span><b>MAÑANA</b><span>· 100 − 44 + 31 = 87 de 120 (72,50 %)</span><span>· Fontanero en la 318 a las 9:00 y salida tardía de la 410, hasta qué hora a confirmar con la gobernanta.</span><span class="sp"></span><b>PARA REVISAR</b><span>· Antes de mandar el informe a nadie, que la 318 esté abierta otra vez o siga bloqueada.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que lo que pide tu decisión es de verdad tuyo; lo que puede resolver un jefe se le pasa a él.</li><li>Que las cifras del informe son las mismas que las del parte de las 17:00.</li></ul><div class="acc"><button class="hecho" type="button" data-m="t8">Marcar como hecho</button></div></div>
+    </details></div></section>
+<section class="fase" id="s-3" style="--c:#E8642A"><div class="fcab"><i>3</i><div><p class="eyebrow">Guárdala en hotel/plantilla-informe.txt</p><h2>La plantilla del informe diario</h2></div></div>
+<p class="h2sub">El informe de las 18:00 sale siempre con estas secciones y en este orden, así lo lees en un minuto. Si quieres cambiar algo, cámbialo aquí y el subdirector lo sigue.</p>
+<div class="code"><div class="codebar"><span>plantilla-informe.txt</span><button class="copy" type="button" data-t="plantilla">Copiar</button></div><pre id="plantilla">INFORME DEL DÍA · [día de la semana, día y mes]
+
+CÓMO ESTAMOS
+· Anoche: [ocupadas] de [total] ([%]) · precio medio [€]
+· Ingresos de ayer: alojamiento [€] · restaurante [€] · bar [€] · total [€]
+· Esta noche: [ocupadas] de [total] ([%])
+
+LO QUE NECESITA TU DECISIÓN
+1. [lo que más prisa corre, y por qué hoy]
+2. […]
+(como mucho 5)
+
+LO QUE ESTÁ LISTO PARA QUE LO APRUEBES
+· [n] respuestas a reseñas · 03-respuestas.txt
+· [n] presupuestos de grupo · 05-grupos.txt
+· [n] borradores de correo y recordatorios · 04-correos.txt y 06-pendientes.txt
+
+LO QUE HA PASADO HOY
+· Reseñas: [cuántas, nota media por web y lo que se repite]
+· Recepción, pisos, mantenimiento, restaurante: [una línea cada uno, del parte]
+
+PENDIENTES
+· Vencidos: [n] · Vencen hoy: [n] · Próximos 3 días: [n]
+
+MAÑANA
+· [ocupadas esta noche] − [salidas] + [llegadas] = [ocupadas] de [total] ([%])
+· Lo que hay que preparar: […]
+
+PARA REVISAR
+· [lo que tienes que comprobar tú antes de mandarlo a nadie]</pre></div>
+</section>
+<section class="fase" id="s-4" style="--c:#3FAE48"><div class="fcab"><i>4</i><div><p class="eyebrow">Miércoles 16 de diciembre · 120 habitaciones</p><h2>Un día de principio a fin</h2></div></div>
+<p class="h2sub">Lo que dejó cada tarea ese día. Toca una hora para ver el ejemplo entero, y abajo tienes el informe con el que se cerró.</p>
+<nav class="dia"><a class="dl" href="#m-t1" data-ir="t1"><span class="h">07:00</span><code>/llegadas</code><span>42 llegadas repartidas en 4 hojas. Falta 1 cuna para la 118.</span></a><a class="dl" href="#m-t2" data-ir="t2"><span class="h">08:00</span><code>/resenas</code><span>9 reseñas. El ruido de la avenida sale 2 veces y va a mantenimiento.</span></a><a class="dl" href="#m-t3" data-ir="t3"><span class="h">09:00</span><code>/respuestas</code><span>9 respuestas escritas en tu tono, en orden, sin ofrecer nada.</span></a><a class="dl" href="#m-t4" data-ir="t4"><span class="h">11:00</span><code>/correos</code><span>27 correos: 4 urgentes, 3 decisiones para ti y 2 borradores.</span></a><a class="dl" href="#m-t5" data-ir="t5"><span class="h">13:00</span><code>/grupos</code><span>4 presupuestos, 14.528,00 €. El sábado 30 de enero no cabe el club.</span></a><a class="dl" href="#m-t6" data-ir="t6"><span class="h">15:00</span><code>/pendientes</code><span>10 abiertas, 2 vencidas con su recordatorio escrito.</span></a><a class="dl" href="#m-t7" data-ir="t7"><span class="h">17:00</span><code>/parte</code><span>13.062,90 € de ayer, la 318 bloqueada y la baja de pisos cubierta.</span></a><a class="dl" href="#m-t8" data-ir="t8"><span class="h">18:00</span><code>/informe</code><span>Una página con 5 decisiones y todo lo demás listo para aprobar.</span></a></nav>
+<h3 class="h3">El informe de las 18:00</h3>
+<div class="ej" style="--c:#E8642A"><div class="res"><b>INFORME DEL DÍA · MIÉRCOLES 16 DE DICIEMBRE</b><span class="sp"></span><b>CÓMO ESTAMOS</b><span>· Anoche: 96 de 120 (80,00 %) · precio medio 104,50 €</span><span>· Ingresos de ayer: alojamiento 10.032,00 € · restaurante 2.184,60 € · bar 846,30 € · total 13.062,90 €</span><span>· Esta noche: 100 de 120 (83,33 %)</span><span class="sp"></span><b>LO QUE NECESITA TU DECISIÓN</b><span>1. Cena de empresa del sábado 19: pasa a 46 personas y vence hoy. Confirma con cocina y contesta.</span><span>2. Club de balonmano: el sábado 30 de enero solo quedan 10 libres y piden 15.</span><span>3. 221: precio de las dos noches de más. Llega hoy.</span><span>4. 206: si se le da algo por el ruido.</span><span>5. Lavandería sin recogida mañana: cómo se cubre.</span><span class="sp"></span><b>LO QUE ESTÁ LISTO PARA QUE LO APRUEBES</b><span>· 9 respuestas a reseñas · 03-respuestas.txt</span><span>· 4 presupuestos de grupo, 14.528,00 € en total · 05-grupos.txt</span><span>· 2 borradores de correo y 2 recordatorios · 04-correos.txt y 06-pendientes.txt</span><span class="sp"></span><b>LO QUE HA PASADO HOY</b><span>· Reseñas: 9 nuevas. Google 4,00 sobre 5 y Booking 7,75 sobre 10. Se repite el ruido de la avenida (2).</span><span>· Recepción: queja de ruido de la 206.</span><span>· Pisos: una baja, cubierta con 8 habitaciones de más entre dos camareras.</span><span>· Mantenimiento: 214 arreglada; 318 bloqueada hasta el fontanero de mañana a las 9:00.</span><span>· Restaurante: 112 desayunos y 64 cenas.</span><span class="sp"></span><b>PENDIENTES</b><span>· Vencidos: 2 · Vencen hoy: 1 · Próximos 3 días: 3</span><span class="sp"></span><b>MAÑANA</b><span>· 100 − 44 + 31 = 87 de 120 (72,50 %)</span><span>· Fontanero en la 318 a las 9:00 y salida tardía de la 410, hasta qué hora a confirmar con la gobernanta.</span><span class="sp"></span><b>PARA REVISAR</b><span>· Antes de mandar el informe a nadie, que la 318 esté abierta otra vez o siga bloqueada.</span></div></div>
+</section>
+
+<section class="cta" id="diagnostico">
+  <h2>El paso siguiente: que trabajen solos</h2>
+  <p>Con el subdirector cada tarea la lanzas tú cuando la necesitas. El paso siguiente es que te la dejen preparada cada semana sin que se lo pidas, y aprender a construirlos tú. En una llamada corta vemos qué tareas te quitan más horas en tu hotel y por cuál empezaría yo.</p>
+  <a class="btn" href="/analisis?desde=subdirector">Quiero que analicéis mi caso</a>
+</section>
+<footer>Héctor García · verticeqr.com<br>Claude es una marca de Anthropic. Este recurso es independiente de Anthropic.</footer>
+</div>
+<script>
+(function () {
+  var CLAVE = 'subdirector-hechos', hechos = {};
+  try { hechos = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch (err) { hechos = {}; }
+  var ids = [].map.call(document.querySelectorAll('.mod'), function (m) { return m.dataset.m; });
+  var N = ids.length;
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(hechos)); } catch (err) {} }
+  function pintar() {
+    var n = 0;
+    ids.forEach(function (id) {
+      var h = !!hechos[id]; if (h) n++;
+      var mod = document.getElementById('m-' + id); mod.classList.toggle('done', h);
+      mod.querySelector('.hecho').textContent = h ? 'Hecho · desmarcar' : 'Marcar como hecho';
+      document.querySelectorAll('[data-ir="' + id + '"]').forEach(function (a) { a.classList.toggle('done', h); });
+    });
+    var c = document.getElementById('cuenta'); if (c) c.textContent = n + ' de ' + N + ' hechos';
+    var b = document.getElementById('barra'); if (b) b.style.width = (n / N * 100) + '%';
+  }
+  function abrir(id) {
+    var mod = document.getElementById('m-' + id); if (!mod) return;
+    mod.open = true;
+    setTimeout(function () { mod.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+  }
+  document.querySelectorAll('[data-ir]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault(); abrir(a.dataset.ir);
+      try { history.replaceState(null, '', '#m-' + a.dataset.ir); } catch (err) {}
+    });
+  });
+  document.querySelectorAll('.hecho').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.dataset.m; if (hechos[id]) delete hechos[id]; else hechos[id] = 1; guardar(); pintar();
+    });
+  });
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.dataset.t), t = el.innerText;
+      var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1600); };
+      var sel = function () { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Seleccionado'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, sel); else sel();
+    });
+  });
+  var m = location.hash.match(/^#m-([a-z0-9-]+)$/); if (m) abrir(m[1]);
+  pintar();
+})();
+</script>
+</body></html>

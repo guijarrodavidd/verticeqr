@@ -510,6 +510,23 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir las 9 rutinas",
   },
   {
+    // Recurso del post SUBDIRECTOR (16-dic-2026, clon del reloj de Jessie): el subdirector en Claude Code, 8 tareas al día.
+    slug: "subdirector",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "El subdirector de hotel",
+    subtitulo:
+      "Un subdirector que trabaja dentro de Claude Code y hace las mismas 8 tareas cada día, de las llegadas de las 7:00 al informe de las 18:00. Tú revisas y apruebas lo que sale.",
+    incluye: [
+      "El sistema completo en Claude Code, con su CLAUDE.md y las carpetas",
+      "Las 8 tareas del día con sus prompts",
+      "La plantilla del informe diario",
+      "Un día resuelto de principio a fin con un hotel de 120 habitaciones",
+    ],
+    destino: "/subdirector",
+    cta: "Abrir el subdirector",
+  },
+  {
     slug: "organigrama",
     marca: "hector",
     etiqueta: "Recurso gratuito",
