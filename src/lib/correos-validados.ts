@@ -18,7 +18,7 @@ export const DIAS_DE_MEDICION = 3;
 /** Con menos envíos que esto, un solo clic mueve demasiado el porcentaje. */
 export const ENVIOS_MINIMOS = 30;
 
-export type Estado = "midiendo" | "validado" | "casi" | "descartado";
+export type Estado = "sin-envios" | "midiendo" | "validado" | "casi" | "descartado";
 
 export type Correo = {
   id: string;
@@ -51,7 +51,8 @@ function pct(n: number, total: number, rate?: { float?: number }) {
   return Math.round((f <= 1 ? f * 100 : f) * 10) / 10;
 }
 
-export function estadoDe(c: { enviadoEl: string | null; pctAperturas: number; pctClics: number }, origen: Correo["origen"]): Estado {
+export function estadoDe(c: { enviadoEl: string | null; enviados: number; pctAperturas: number; pctClics: number }, origen: Correo["origen"]): Estado {
+  if (c.enviados === 0) return "sin-envios";
   if (origen === "campaña" && c.enviadoEl) {
     const dias = (Date.now() - new Date(c.enviadoEl).getTime()) / 86400000;
     if (dias < DIAS_DE_MEDICION) return "midiendo";
@@ -69,10 +70,11 @@ function aCorreo(id: string, origen: Correo["origen"], nombre: string, asunto: s
   const clics = Number(s.unique_clicks_count ?? s.clicks_count ?? 0);
   const base = {
     enviadoEl,
+    enviados,
     pctAperturas: pct(aperturas, enviados, s.open_rate),
     pctClics: pct(clics, enviados, s.click_rate),
   };
-  return { id, origen, nombre, asunto, enviados, aperturas, clics, ...base, estado: estadoDe(base, origen), enNurturing: enNurturing.has(id) };
+  return { id, origen, nombre, asunto, aperturas, clics, ...base, estado: estadoDe(base, origen), enNurturing: enNurturing.has(id) };
 }
 
 async function pedir(clave: string, ruta: string) {
@@ -144,6 +146,8 @@ async function flujos(clave: string, enNurturing: Set<string>): Promise<{ flujo:
       if (!stats) continue;
       correos.push(aCorreo(`a:${a.id}:${p.id ?? n}`, "flujo", p.name || `Correo ${n}`, p.subject ?? p.email?.subject ?? "", null, stats, enNurturing));
     }
+    const num = (t: string) => Number(t.match(/\d+/)?.[0] ?? 999);
+    correos.sort((x, y) => num(x.nombre) - num(y.nombre));
     out.push({ flujo: a.name, activo: Boolean(a.enabled), correos });
   }
   return out;

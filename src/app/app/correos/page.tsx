@@ -23,9 +23,10 @@ const caja: React.CSSProperties = {
 
 const ESTADOS: Record<Estado, { texto: string; color: string; que: string }> = {
   validado: { texto: "Validado", color: "#4ade80", que: "Pásalo al nurturing" },
-  casi: { texto: "Casi", color: "#fbbf24", que: "Cámbiale el asunto y pruébalo otra vez" },
+  casi: { texto: "Casi", color: "#fbbf24", que: "Pasa una de las dos" },
   descartado: { texto: "Descartado", color: "#f87171", que: "Otro ángulo del mismo problema" },
   midiendo: { texto: "Midiendo", color: "#94a3b8", que: `Espera a que pasen ${DIAS_DE_MEDICION} días` },
+  "sin-envios": { texto: "Sin envíos", color: "#6b7280", que: "Todavía no le ha llegado a nadie" },
 };
 
 function fecha(iso: string | null) {
@@ -84,7 +85,13 @@ export default async function CorreosPage() {
       <td style={td}>
         <Pastilla estado={c.estado} />
         <div style={{ color: "#9ca3af", fontSize: "0.78rem", marginTop: 4 }}>
-          {c.enNurturing ? "Ya está en el nurturing" : ESTADOS[c.estado].que}
+          {c.enNurturing
+            ? "Ya está en el nurturing"
+            : c.estado === "casi"
+              ? c.pctAperturas >= LISTON.aperturas
+                ? "Abre bien: cambia el cuerpo o el enlace para que hagan clic"
+                : "Hacen clic: cambia el asunto para que lo abran más"
+              : ESTADOS[c.estado].que}
         </div>
       </td>
       {conBoton && (
