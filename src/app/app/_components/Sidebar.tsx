@@ -22,6 +22,7 @@ const SECTIONS: SectionItem[] = [
 // El programa Director con Claude es de Héctor, aparte de Vértice: solo lo ve él.
 const PROGRAMA: SectionItem = { href: "/app/programa", label: "Programa", icono: "◆", acento: "#5ee6d8" };
 const AJUSTES: SectionItem = { href: "/app/ajustes", label: "Ajustes del correo", icono: "⚙", acento: "#94a3b8" };
+const CORREOS: SectionItem = { href: "/app/correos", label: "Correos", icono: "✦", acento: "#4ade80" };
 const EMAIL_PROGRAMA = "cavani@vertice.com";
 
 export default function Sidebar({
@@ -81,7 +82,7 @@ export default function Sidebar({
 
         <nav className="vqr-app-nav">
           <div className="vqr-app-section-title">Workspace</div>
-          {(userEmail === EMAIL_PROGRAMA ? [...SECTIONS, PROGRAMA, AJUSTES] : SECTIONS).map((s) => {
+          {(userEmail === EMAIL_PROGRAMA ? [...SECTIONS, PROGRAMA, CORREOS, AJUSTES] : SECTIONS).map((s) => {
             const active = isActive(s.href);
             return (
               <Link
