@@ -115,6 +115,9 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:44px;lin
 .resultado .cifra{font-size:22px;font-weight:700;color:var(--ink);margin-top:4px}
 .resultado .cifra b{font-size:52px;font-weight:900;letter-spacing:-.04em}
 .resultado .detalle{margin-top:8px;color:var(--text);max-width:62ch}
+.resultado .ahorro{font-size:20px;font-weight:700;color:var(--acc);margin-top:6px}
+.resultado .ahorro b{font-size:34px;font-weight:900;letter-spacing:-.03em}
+.resultado .nota{margin-top:10px;font-size:13.5px;color:var(--muted);max-width:70ch}
 .cinco{margin-top:40px}
 .cinco h2{font-size:26px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
 .cinco .mods{margin-top:16px}
@@ -137,7 +140,9 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:44px;lin
 <section class="resultado" id="resultado" hidden>
   <p class="eyebrow">Tu número</p>
   <p class="cifra"><b id="horas-semana">0 h</b> a la semana</p>
+  <p class="ahorro">Con Claude te ahorras unas <b id="ahorro-semana">0 h</b> a la semana</p>
   <p class="detalle" id="detalle"></p>
+  <p class="nota" id="nota-ahorro">Claude te deja cada tarea preparada y tú le pasas los datos y la revisas. Contamos que eso te sigue llevando el 40 % del tiempo de ahora. Anthropic calcula que Claude acorta las tareas un 80 %, pero sin contar el rato de revisar, así que aquí nos quedamos en el 60 %.</p>
 </section>
 
 <section class="cinco">
@@ -274,13 +279,15 @@ Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarl
     document.querySelectorAll('.sum').forEach(function (s) { var m = porArea[s.dataset.area]; s.textContent = m ? hm(m) + ' / semana' : ''; });
     var txt = document.getElementById('total-texto'), res = document.getElementById('resultado');
     if (!marcadas) { txt.textContent = 'Marca las tareas que haces tú'; res.hidden = true; return; }
-    txt.textContent = marcadas + (marcadas === 1 ? ' tarea' : ' tareas') + ' · ' + hm(total) + ' a la semana' + (sinTiempo ? ' · te falta el tiempo de ' + sinTiempo : '');
+    var ahorro = Math.round(total * 0.6 / 5) * 5;
+    txt.textContent = marcadas + (marcadas === 1 ? ' tarea' : ' tareas') + ' · ' + hm(total) + ' a la semana' + (ahorro ? ' · con Claude, unas ' + hm(ahorro) + ' menos' : '') + (sinTiempo ? ' · te falta el tiempo de ' + sinTiempo : '');
     res.hidden = !total;
     document.getElementById('horas-semana').textContent = hm(total);
-    var mes = Math.round(total * 52 / 12 / 60);
+    document.getElementById('ahorro-semana').textContent = hm(ahorro);
+    var mes = Math.round(total * 52 / 12 / 60), mesAhorro = Math.round(ahorro * 52 / 12 / 60);
     document.getElementById('detalle').textContent =
       'Se te van ' + hm(total) + ' a la semana en ' + marcadas + (marcadas === 1 ? ' tarea' : ' tareas') +
-      ' que Claude te puede dejar preparadas. Son unas ' + mes + ' horas al mes de tu tiempo, contadas con tus propios tiempos.';
+      ', unas ' + mes + ' horas al mes contadas con tus propios tiempos. Con Claude recuperas unas ' + mesAhorro + ' horas al mes.';
   }
   tareas.forEach(function (li) {
     var id = li.dataset.id, caja = li.querySelector('.marca'), sel = li.querySelector('.tiempo');

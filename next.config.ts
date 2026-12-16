@@ -40,6 +40,13 @@ const nextConfig: NextConfig = {
       { source: "/100-recursos", destination: "/100-recursos/index.html" },
       // Recurso del post HORAS (dic-2026): la calculadora de las horas de despacho.
       { source: "/horas", destination: "/horas/index.html" },
+      // Páginas de los correos de Abreu (16-dic-2026): lo que devolvió Claude entero en cada caso, y el test de por dónde empezar.
+      { source: "/caso-cierre", destination: "/caso-cierre/index.html" },
+      { source: "/caso-facturas", destination: "/caso-facturas/index.html" },
+      { source: "/caso-resenas", destination: "/caso-resenas/index.html" },
+      { source: "/caso-descuentos", destination: "/caso-descuentos/index.html" },
+      { source: "/caso-turnos", destination: "/caso-turnos/index.html" },
+      { source: "/por-donde-empiezo", destination: "/por-donde-empiezo/index.html" },
       // Recurso del post del revisor (dic-2026): la skill que corrige los informes del hotel.
       { source: "/revisor", destination: "/revisor/index.html" },
       { source: "/equipo-ia", destination: "/equipo-ia/index.html" },
