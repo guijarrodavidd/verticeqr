@@ -25,12 +25,15 @@ export async function pedirRecurso(formData: FormData) {
 
   const nombre = String(formData.get("nombre") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
-  const telefono = String(formData.get("telefono") ?? "").trim();
+  // El prefijo va en su desplegable; si la persona ya escribe el número con «+», se respeta el suyo.
+  const prefijo = String(formData.get("prefijo") ?? "").trim();
+  const numeroTel = String(formData.get("telefono") ?? "").trim();
+  const telefono = !numeroTel || numeroTel.startsWith("+") || !prefijo ? numeroTel : `${prefijo} ${numeroTel}`;
   const acepta = formData.get("acepta") === "on";
 
-  if (!email || !telefono || !acepta) volver("campos");
+  if (!nombre || !email || !telefono || !acepta) volver("campos");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) volver("email");
-  if (telefono.replace(/\D/g, "").length < 9) volver("telefono");
+  if (numeroTel.replace(/\D/g, "").length < 6) volver("telefono");
 
   try {
     await crearLead({

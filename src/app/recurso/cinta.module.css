@@ -1,0 +1,38 @@
+.cinta { margin: 2.4rem 0 0.4rem; contain: inline-size; width: 100%; }
+.titulo { font-size: 0.95rem; font-weight: 500; color: #d9dfc6; margin-bottom: 0.9rem; }
+.ventana {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.pista { display: flex; width: max-content; animation: pasar 70s linear infinite; }
+.ventana:hover .pista { animation-play-state: paused; }
+.cinta ul.fila { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 0.7rem; margin: 0; padding: 0 0.7rem 0 0; list-style: none; }
+.cinta ul.fila li {
+  display: block;
+  flex: none;
+  white-space: nowrap;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  color: #e8eef2;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.cinta ul.fila li::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  background: linear-gradient(100deg, #afc387, #93c0dc, #e6cf86);
+  vertical-align: 0.1em;
+}
+.claro .titulo { color: #5b5f57; }
+.cinta.claro ul.fila li { color: #20231f; background: #f6f7f4; border-color: rgba(32, 35, 31, 0.12); }
+@keyframes pasar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .pista { animation: none; }
+  .ventana { overflow-x: auto; }
+}

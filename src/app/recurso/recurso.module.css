@@ -427,3 +427,378 @@
 /* Recursos de Héctor García: su nombre en lugar del logo de Vértice */
 .nombre { font-weight: 700; font-size: 20px; letter-spacing: -0.02em; color: #161616; }
 .nombreClaro { color: #f4f4f2; }
+
+/* ============================================================
+   Carcasa de entrega copiada de la landing de IPAP (17-dic-2026):
+   sello, «Descarga el recurso estratégico», la caja «Vas a descargar
+   el recurso nº X» con lo disponible y lo que queda por desbloquear,
+   aviso de uso interno y el formulario dentro de un marco.
+   ============================================================ */
+.title { margin-bottom: 18px; }
+.titleIris {
+  display: block;
+  background: linear-gradient(100deg, #6f8f3f 0%, #3f87b0 55%, #b08a2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.06em;
+}
+
+.vas {
+  position: relative;
+  margin-top: 32px;
+  border-radius: 24px;
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 0 1px var(--line), 0 24px 50px -36px rgba(32, 35, 31, 0.45);
+  max-width: 600px;
+}
+.vasLabel { font-weight: 560; font-size: 0.95rem; letter-spacing: -0.015em; color: var(--sec); margin-bottom: 14px; }
+.vasGrid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .vasGrid { grid-template-columns: 1fr; } }
+.vasOn, .vasOff { display: flex; align-items: center; gap: 14px; border-radius: 18px; padding: 16px; }
+.vasOn { background: #fff; box-shadow: 0 0 0 1.5px #93c0dc, 0 14px 30px -20px rgba(63, 135, 176, 0.6); }
+.vasOff { border: 1px dashed var(--line-2); background: rgba(255, 255, 255, 0.35); }
+.vasTag { font-size: 0.8rem; font-weight: 500; color: var(--muted); letter-spacing: -0.01em; }
+.vasOn .vasTag { color: #3f87b0; }
+.vasTitulo { font-weight: 560; font-size: 1.02rem; line-height: 1.25; letter-spacing: -0.025em; margin-top: 3px; color: var(--ink); }
+.vasCifra { font-weight: 560; font-size: 1.35rem; line-height: 1.1; letter-spacing: -0.04em; margin-top: 2px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.vasTexto { margin: 14px 0 0; color: var(--sec); font-size: 0.95rem; line-height: 1.5; }
+.vasTexto strong { color: var(--ink); font-weight: 600; }
+
+.libro { position: relative; flex: none; color: #3f87b0; display: block; }
+.libro svg { display: block; }
+.libroNum {
+  position: absolute; right: -6px; bottom: 6px;
+  background: #e6cf86; color: var(--ink);
+  font-size: 0.66rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  border-radius: 6px; padding: 1px 5px;
+}
+.candado {
+  flex: none; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #e6cf86; color: var(--ink);
+  box-shadow: 0 0 0 5px rgba(230, 207, 134, 0.28);
+}
+
+.confidencial {
+  margin: 28px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  max-width: 34em;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* El formulario va en blanco dentro de un marco de cristal con el borde irisado */
+.cardMarco {
+  position: relative;
+  border-radius: 30px;
+  padding: clamp(20px, 3vw, 30px);
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0 0 1px var(--line), 0 40px 80px -50px rgba(32, 35, 31, 0.5);
+  scroll-margin-top: 24px;
+}
+.cardMarco::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+  background: var(--iris);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.cardMarco .cardSub { margin-bottom: 18px; }
+.cardMarco .card { border-radius: 20px; box-shadow: 0 0 0 1px var(--line); padding: clamp(20px, 3vw, 30px); }
+.cardMarco .card::before { display: none; }
+.cardMarco .noSpam { margin-top: 18px; }
+@media (min-width: 901px) { .cardCol { margin-top: 60px; } }
+
+.telefono {
+  display: flex;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+.telefono:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.12); }
+.telefono select {
+  font: inherit; font-size: 1rem; color: var(--ink);
+  border: 0; border-right: 1px solid var(--line);
+  background: #fafaf8; padding: 0 8px 0 12px; cursor: pointer;
+}
+.telefono select:focus { outline: none; }
+.field .telefono input { border: 0; border-radius: 0; box-shadow: none; }
+.field .telefono input:focus { box-shadow: none; }
+
+.submit { display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
+
+/* El titular lleva el nombre del recurso: más pequeño que «Descarga gratis» si es largo */
+.titleIris { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.06; margin-top: 6px; letter-spacing: -0.045em; text-wrap: balance; }
+.vasTrae { margin-top: 18px; font-weight: 560; font-size: 0.95rem; letter-spacing: -0.015em; color: var(--ink); }
+.vas .incluye { margin-top: 10px; padding-top: 0; border-top: 0; gap: 8px; }
+.vas .incluye li { font-size: 0.95rem; }
+
+/* ============================================================
+   MARCA EN LOS RECURSOS DE HÉCTOR (17-dic-2026), con la misma sensación
+   que verticeqr.com: blanco frío, carbón #20231F, halos de sol, cielo y
+   salvia, borde irisado suave y Geist en peso medio con las letras muy
+   juntas. Titular a dos tonos (carbón y gris), botones en píldora carbón.
+   Lo que pesa (la caja del recurso, quién está detrás, el pie) va en
+   carbón con un irisado muy suave.
+   ============================================================ */
+.hector {
+  --hn: #20231f;
+  --hn-2: #2b2f29;
+  --tinta: #20231f;
+  --gris: #5b5f57;
+  --gris-2: #979a92;
+  --piedra: #f6f7f4;
+  --niebla: #eef0ec;
+  --salvia: #a5a58d;
+  --salvia-clara: #d9dfc6;
+  --plata: linear-gradient(100deg, #afc387 0%, #93c0dc 42%, #e6cf86 78%, #afc387 100%);
+  --halo-salvia: rgba(190, 205, 160, 0.55);
+  --halo-cielo: rgba(184, 214, 232, 0.6);
+  --halo-sol: rgba(240, 222, 168, 0.6);
+  --linea: rgba(32, 35, 31, 0.09);
+  background: var(--piedra);
+  color: var(--tinta);
+  font-weight: 430;
+  letter-spacing: -0.011em;
+}
+.hector .hero {
+  color: var(--tinta);
+  background:
+    radial-gradient(30% 42% at 14% 30%, var(--halo-sol), transparent 72%),
+    radial-gradient(34% 48% at 86% 40%, var(--halo-cielo), transparent 72%),
+    radial-gradient(26% 36% at 50% 6%, var(--halo-salvia), transparent 72%),
+    var(--piedra);
+}
+.nombreClaro { color: #fff; }
+.hector .header .nombre { color: var(--tinta); font-weight: 540; letter-spacing: -0.03em; }
+
+/* Sello en píldora de cristal con borde irisado */
+.hector .badge {
+  position: relative;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem 0.55rem 0.9rem;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--tinta);
+  box-shadow: 0 14px 32px -22px rgba(32, 35, 31, 0.55);
+}
+.hector .badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--plata);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.hector .badge svg { color: var(--tinta); }
+.hector .badgeTitle { color: var(--tinta); font-weight: 540; }
+.hector .badgeSub { color: var(--gris); }
+
+/* Titular a dos tonos, como la portada */
+.hector .title { color: var(--tinta); font-weight: 520; letter-spacing: -0.055em; line-height: 1.02; }
+.hector .titleIris {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--gris-2);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+.hector .subtitle { color: var(--gris); }
+
+/* La caja del recurso, en carbón: es lo que se lleva */
+.hector .vas {
+  position: relative;
+  border-radius: 24px;
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgba(147, 192, 220, 0.16), transparent 70%),
+    radial-gradient(60% 80% at 0% 100%, rgba(230, 207, 134, 0.1), transparent 70%),
+    var(--hn);
+  color: #fff;
+  box-shadow: 0 40px 80px -48px rgba(32, 35, 31, 0.75);
+  overflow: hidden;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.hector .vas::before { content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: var(--plata); opacity: 0.8; }
+.hector .vasLabel { color: var(--salvia-clara); font-weight: 500; }
+.hector .vasOn { border-radius: 16px; background: rgba(255, 255, 255, 0.06); box-shadow: 0 0 0 1px rgba(217, 223, 198, 0.55); }
+.hector .vasOn .vasTag { color: var(--salvia-clara); }
+.hector .vasTitulo, .hector .vasCifra { color: #fff; font-weight: 540; letter-spacing: -0.03em; }
+.hector .vasOff { border-radius: 16px; border-color: rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.03); }
+.hector .vasTag { color: rgba(255, 255, 255, 0.55); }
+.hector .libro { color: var(--salvia-clara); }
+.hector .libroNum { background: #e6cf86; color: var(--hn); }
+.hector .candado { background: var(--plata); color: var(--hn); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.06); }
+.hector .vasTexto { color: rgba(255, 255, 255, 0.66); }
+.hector .vasTexto strong, .hector .vasTrae { color: #fff; font-weight: 540; }
+.hector .vas .incluye li { color: rgba(255, 255, 255, 0.88); }
+.hector .vas .incluye li::before { background: var(--plata); box-shadow: none; }
+.hector .confidencial { color: var(--gris-2); border-top-color: var(--linea); }
+
+/* El formulario, como un objeto de cristal con borde irisado */
+.hector .cardMarco {
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 40px 80px -48px rgba(32, 35, 31, 0.5);
+}
+.hector .cardMarco::before { background: var(--plata); padding: 1.5px; }
+.hector .cardTitle { color: var(--tinta); font-weight: 540; letter-spacing: -0.035em; }
+.hector .cardSub { color: var(--gris); }
+.hector .noSpam { color: var(--gris-2); }
+.hector .card { border-radius: 20px; color: var(--tinta); background: #fff; box-shadow: 0 0 0 1px var(--linea); }
+.hector .field input, .hector .telefono { border-radius: 14px; }
+.hector .submit {
+  border-radius: 999px;
+  background: var(--hn);
+  color: #fff;
+  font-weight: 520;
+  letter-spacing: -0.015em;
+  box-shadow: 0 16px 34px -18px rgba(32, 35, 31, 0.75);
+}
+.hector .submit:hover { background: #000; filter: none; }
+.hector .field input:focus, .hector .telefono:focus-within { border-color: var(--salvia); box-shadow: 0 0 0 3px rgba(165, 165, 141, 0.25); }
+
+/* Quién está detrás, en carbón */
+.hector .dark {
+  color: #fff;
+  background:
+    radial-gradient(40% 60% at 88% 0%, rgba(147, 192, 220, 0.14), transparent 70%),
+    radial-gradient(40% 60% at 0% 100%, rgba(175, 195, 135, 0.12), transparent 70%),
+    var(--hn);
+}
+.hector .dark .eyebrow { color: var(--salvia-clara); font-weight: 500; }
+.hector .lead { color: #fff; font-weight: 450; letter-spacing: -0.025em; }
+.hector .pilares > div { border-radius: 20px; background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); }
+.hector .pilarTitle { color: #fff; font-weight: 540; }
+.hector .final {
+  color: var(--tinta);
+  background:
+    radial-gradient(34% 60% at 20% 100%, var(--halo-sol), transparent 72%),
+    radial-gradient(34% 60% at 82% 70%, var(--halo-cielo), transparent 72%),
+    radial-gradient(26% 40% at 50% 10%, var(--halo-salvia), transparent 72%),
+    var(--piedra);
+}
+.hector .final .eyebrow { color: var(--gris); font-weight: 500; }
+.hector .finalTitle { color: var(--tinta); font-weight: 520; letter-spacing: -0.055em; }
+.hector .finalText { color: var(--gris); }
+.hector .finalNote { color: var(--gris-2); }
+.hector .finalCta {
+  border-radius: 999px;
+  background: var(--hn);
+  color: #fff;
+  font-weight: 520;
+  letter-spacing: -0.015em;
+  box-shadow: 0 16px 34px -18px rgba(32, 35, 31, 0.75);
+}
+.hector .footer { background: var(--hn); }
+
+/* Cifras de autoridad (cuentan desde 0 al entrar en pantalla) */
+.cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: clamp(32px, 5vw, 48px); }
+@media (max-width: 900px) { .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cifra { border-radius: 24px; padding: 24px; background: rgba(255, 255, 255, 0.04); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); position: relative; overflow: hidden; }
+.cifra::before { content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px; background: linear-gradient(100deg, #afc387 0%, #93c0dc 42%, #e6cf86 78%, #afc387 100%); opacity: 0.8; }
+.cifraNum { font-size: clamp(2.6rem, 4.8vw, 3.6rem); font-weight: 540; letter-spacing: -0.06em; line-height: 1; font-variant-numeric: tabular-nums; background: linear-gradient(100deg, #cfdcae 0%, #b7d6ea 45%, #f0dfa6 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cifraTitulo { margin-top: 12px; font-weight: 540; letter-spacing: -0.025em; color: #fff; }
+.cifra p { margin: 6px 0 0; color: rgba(255, 255, 255, 0.62); font-size: 0.92rem; line-height: 1.5; }
+
+/* ---------- Más luz (17-dic: «se ve muy gris»). Blanco, halos vivos,
+   irisado de color en lo destacado y carbón solo en botones y pie. ---------- */
+.hector {
+  --iris-texto: linear-gradient(100deg, #7e9d45 0%, #3f8fc0 52%, #c9962a 100%);
+  --halo-salvia: rgba(186, 214, 140, 0.75);
+  --halo-cielo: rgba(160, 205, 235, 0.8);
+  --halo-sol: rgba(245, 214, 140, 0.8);
+  background: #fff;
+}
+.hector .hero {
+  background:
+    radial-gradient(30% 46% at 12% 32%, var(--halo-sol), transparent 72%),
+    radial-gradient(34% 52% at 88% 38%, var(--halo-cielo), transparent 72%),
+    radial-gradient(30% 40% at 50% 0%, var(--halo-salvia), transparent 72%),
+    #fff;
+}
+.hector .titleIris {
+  background: var(--iris-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.hector .vas {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: var(--tinta);
+  box-shadow: 0 40px 80px -48px rgba(32, 35, 31, 0.45);
+  overflow: visible;
+}
+.hector .vas::before {
+  top: 0; left: 0; right: 0; bottom: 0; height: auto;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--plata);
+  opacity: 1;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.hector .vasLabel { color: var(--gris); }
+.hector .vasOn { background: #f4f8ec; box-shadow: 0 0 0 1px rgba(126, 157, 69, 0.45); }
+.hector .vasOn .vasTag { color: #5f7a32; }
+.hector .vasTitulo, .hector .vasCifra { color: var(--tinta); }
+.hector .vasOff { border-color: rgba(32, 35, 31, 0.16); background: #fafbf8; }
+.hector .vasTag { color: var(--gris); }
+.hector .vasCifra { background: var(--iris-texto); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hector .libro { color: #7e9d45; }
+.hector .candado { box-shadow: 0 0 0 5px rgba(147, 192, 220, 0.18); }
+.hector .vasTexto { color: var(--gris); }
+.hector .vasTexto strong, .hector .vasTrae { color: var(--tinta); }
+.hector .vas .incluye li { color: var(--tinta); }
+
+.hector .dark {
+  color: var(--tinta);
+  background:
+    radial-gradient(30% 50% at 92% 10%, var(--halo-cielo), transparent 72%),
+    radial-gradient(30% 50% at 6% 90%, var(--halo-sol), transparent 72%),
+    radial-gradient(26% 40% at 50% 50%, rgba(186, 214, 140, 0.35), transparent 72%),
+    #fff;
+}
+.hector .dark .eyebrow { color: var(--gris); }
+.hector .lead { color: var(--tinta); }
+.hector .cifra { background: rgba(255, 255, 255, 0.85); box-shadow: 0 0 0 1px var(--linea), 0 30px 60px -40px rgba(32, 35, 31, 0.4); }
+.hector .cifra::before { opacity: 1; height: 2px; }
+.hector .cifraNum { background: var(--iris-texto); -webkit-background-clip: text; background-clip: text; }
+.hector .cifraTitulo { color: var(--tinta); }
+.hector .cifra p { color: var(--gris); }
+.hector .pilares > div { background: rgba(255, 255, 255, 0.85); border-color: var(--linea); box-shadow: 0 24px 50px -40px rgba(32, 35, 31, 0.4); }
+.hector .pilarTitle { color: var(--tinta); }
+.hector .final {
+  background:
+    radial-gradient(34% 60% at 18% 100%, var(--halo-sol), transparent 72%),
+    radial-gradient(34% 60% at 84% 70%, var(--halo-cielo), transparent 72%),
+    radial-gradient(28% 44% at 50% 8%, var(--halo-salvia), transparent 72%),
+    #fff;
+}
+.hector .dark p, .hector .pilares p { color: var(--gris); }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
+import { enlaceWhatsApp, mensajeDiagnostico } from "@/lib/whatsapp-diagnostico";
 import {
   ESTADOS_LEAD,
   estadoLeadInfo,
@@ -33,6 +34,9 @@ function formatFechaLarga(d: string): string {
 }
 
 function tagOrigen(origen: string): { label: string; color: string } {
+  if (origen.startsWith("diagnostico")) {
+    return { label: "Diagnóstico" + (origen.includes(":") ? " · " + origen.split(":")[1] : ""), color: "#36c6c0" };
+  }
   if (origen.startsWith("demo:")) {
     return { label: "Demo " + origen.slice(5).replace(/-/g, " "), color: "#f472b6" };
   }
@@ -95,6 +99,17 @@ export default function LeadsList({
               <div className="vqr-lead-meta">
                 <div>✉️ {l.email}</div>
                 {l.telefono && <div>📞 {l.telefono}</div>}
+                {l.telefono && l.origen.startsWith("diagnostico") && (
+                  <a
+                    href={enlaceWhatsApp(l.telefono, mensajeDiagnostico(l.nombre))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    style={{ color: "#25d366", fontWeight: 700, textDecoration: "none" }}
+                  >
+                    WhatsApp del diagnóstico →
+                  </a>
+                )}
                 {l.num_mesas != null && <div>🪑 {l.num_mesas} mesas</div>}
               </div>
 
@@ -277,6 +292,16 @@ function LeadModal({
                 <a href={`tel:${lead.telefono}`} style={{ color: "#cdcdd9", textDecoration: "none" }}>
                   {lead.telefono}
                 </a>
+                {lead.origen.startsWith("diagnostico") && (
+                  <a
+                    href={enlaceWhatsApp(lead.telefono, mensajeDiagnostico(lead.nombre))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ marginLeft: 10, background: "#25d366", color: "#0b1220", fontWeight: 700, borderRadius: 999, padding: "4px 12px", textDecoration: "none", fontSize: "0.85rem" }}
+                  >
+                    Mandar el WhatsApp del diagnóstico
+                  </a>
+                )}
               </div>
             )}
             {lead.sector && (

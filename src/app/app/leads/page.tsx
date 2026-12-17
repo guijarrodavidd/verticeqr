@@ -16,6 +16,7 @@ import LeadsList from "./LeadsList";
 import { config as configMailerLite } from "@/lib/mailerlite";
 import { sincronizarSiToca, puntosPorEmail, sumarRespuesta, MAX_PARA_LLAMAR, cuentaParaLlamar, type Puntos } from "@/lib/puntuacion";
 import { getRecurso } from "@/lib/recursos";
+import { enlaceWhatsApp, mensajeDiagnostico } from "@/lib/whatsapp-diagnostico";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,8 @@ function hrefFiltros(f: { estado: EstadoLeadFiltro; q?: string }) {
   const qs = sp.toString();
   return qs ? `/app/leads?${qs}` : "/app/leads";
 }
+
+const estadoLabel = (e: string) => ESTADOS_LEAD.find((x) => x.value === e)?.label ?? e;
 
 const FILTROS_ESTADO: { value: EstadoLeadFiltro; label: string; color?: string }[] = [
   { value: "todos", label: "Todos" },
@@ -79,6 +82,29 @@ export default async function LeadsPage({
       media: lista.length ? Math.round(lista.reduce((a, p) => a + p.total, 0) / lista.length) : 0,
     };
   });
+  // Quien ha hecho el diagnóstico va lo primero: los que aún no tienen respuesta
+  // arriba, y dentro de cada grupo el más reciente primero.
+  const diagnosticos = todos
+    .filter((l) => l.origen.startsWith("diagnostico") && l.estado !== "cerrado" && l.estado !== "perdido")
+    .sort((a, b) => {
+      const na = a.estado === "nuevo" ? 0 : 1;
+      const nb = b.estado === "nuevo" ? 0 : 1;
+      return na - nb || new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+    })
+    .slice(0, 30);
+  const respuestasDiagnostico = (mensaje: string | null) =>
+    (mensaje ?? "")
+      .split("\n")
+      .filter((linea) => linea.includes("? "))
+      .map((linea) => linea.slice(linea.indexOf("? ") + 2))
+      .filter((r) => r && r !== "(sin contestar)");
+  const haceCuanto = (d: string) => {
+    const min = Math.round((Date.now() - new Date(d).getTime()) / 60000);
+    if (min < 60) return `hace ${Math.max(min, 1)} min`;
+    if (min < 60 * 24) return `hace ${Math.round(min / 60)} h`;
+    return `hace ${Math.round(min / 1440)} días`;
+  };
+
   const puntosTarjeta: Record<string, { total: number; version: string }> = {};
   for (const [e, p] of Object.entries(puntos)) puntosTarjeta[e] = { total: p.total, version: p.version };
 
@@ -140,6 +166,60 @@ export default async function LeadsPage({
         Hola {user.nombre}, aquí entran las peticiones desde la landing y las
         páginas de demo. Cambia el estado conforme avanza la negociación.
       </p>
+
+      <section style={{ background: "rgba(37,211,102,0.07)", border: "1px solid rgba(37,211,102,0.35)", borderRadius: 14, padding: "1.1rem 1.2rem", marginBottom: "1.8rem" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.8rem" }}>
+          <h2 style={{ margin: 0, fontSize: "1.15rem" }}>Diagnósticos · escríbeles ya por WhatsApp</h2>
+          <span style={{ fontSize: "0.82rem", color: "#9ca3af" }}>
+            {diagnosticos.filter((l) => l.estado === "nuevo").length} sin contestar · los nuevos arriba
+          </span>
+        </div>
+        {diagnosticos.length === 0 ? (
+          <div style={{ color: "#9ca3af", fontSize: "0.92rem" }}>Todavía nadie ha rellenado el diagnóstico.</div>
+        ) : (
+          <div style={{ display: "grid", gap: "0.5rem" }}>
+            {diagnosticos.map((lead) => {
+              const nuevo = lead.estado === "nuevo";
+              const recurso = lead.origen.includes(":") ? getRecurso(lead.origen.split(":")[1])?.titulo : null;
+              return (
+                <div key={lead.id} style={{ display: "flex", alignItems: "center", gap: "0.9rem", flexWrap: "wrap", background: nuevo ? "rgba(37,211,102,0.1)" : "rgba(0,0,0,0.2)", borderRadius: 10, padding: "0.7rem 0.8rem" }}>
+                  <div style={{ flex: 1, minWidth: 240 }}>
+                    <div style={{ fontWeight: 600 }}>
+                      {lead.nombre}{" "}
+                      <span style={{ fontWeight: 400, fontSize: "0.8rem", color: nuevo ? "#25d366" : "#9ca3af" }}>
+                        {nuevo ? "Sin contestar" : estadoLabel(lead.estado)} · {haceCuanto(lead.created_at)}{recurso ? ` · vino de «${recurso}»` : ""}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: "0.8rem", color: "#9ca3af", marginTop: 2 }}>
+                      {respuestasDiagnostico(lead.mensaje).join(" · ")}
+                    </div>
+                  </div>
+                  {lead.telefono && (
+                    <>
+                      <a
+                        href={enlaceWhatsApp(lead.telefono, mensajeDiagnostico(lead.nombre))}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ background: "#25d366", color: "#0b1a10", fontWeight: 700, borderRadius: 999, padding: "0.35rem 0.85rem", textDecoration: "none", fontSize: "0.85rem" }}
+                      >
+                        WhatsApp
+                      </a>
+                      <a href={`tel:${lead.telefono}`} style={{ color: "#cdcdd9" }}>📞 {lead.telefono}</a>
+                    </>
+                  )}
+                  {nuevo && (
+                    <form action={cambiarEstado}>
+                      <input type="hidden" name="id" value={lead.id} />
+                      <input type="hidden" name="estado" value="contactado" />
+                      <button type="submit" className="vqr-filter-chip">Ya le escribí</button>
+                    </form>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
 
       {Object.keys(puntos).length > 0 && (
         <section style={{ background: "rgba(94,230,216,0.06)", border: "1px solid rgba(94,230,216,0.25)", borderRadius: 14, padding: "1.1rem 1.2rem", marginBottom: "1.8rem" }}>
