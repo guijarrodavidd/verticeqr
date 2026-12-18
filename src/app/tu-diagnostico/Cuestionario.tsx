@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PREGUNTAS } from "./preguntas";
-import { enviarDiagnostico } from "./actions";
+import { avanceDiagnostico, enviarDiagnostico } from "./actions";
 import styles from "./diagnostico.module.css";
 
 const PREFIJOS: [string, string, string][] = [
@@ -35,6 +35,15 @@ export function Cuestionario({ recurso, error }: { recurso?: string; error?: str
   const [paso, setPaso] = useState(error ? total : 0);
   const [resp, setResp] = useState<Record<string, string>>({});
   const [libre, setLibre] = useState<Record<string, string>>({});
+
+  // Apunta en el panel en qué pregunta va (solo si ya pidió un recurso), por si se queda a medias.
+  const ultimoAviso = useRef(-1);
+  useEffect(() => {
+    if (ultimoAviso.current === paso) return;
+    ultimoAviso.current = paso;
+    avanceDiagnostico(paso, resp, libre, recurso).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paso]);
 
   const p = PREGUNTAS[paso];
   const progreso = Math.round((Math.min(paso, total) / (total + 1)) * 100) + 6;

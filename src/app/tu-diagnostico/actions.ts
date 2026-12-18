@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { crearLead } from "@/lib/leads";
 import { enviarWhatsAppDiagnostico } from "@/lib/whatsapp-envio";
+import { borrarAvanceDiagnostico, guardarAvanceDiagnostico } from "@/lib/diagnostico-avance";
 import { PREGUNTAS } from "./preguntas";
 
 // Guarda el diagnóstico como lead (origen «diagnostico» o «diagnostico:<recurso>»)
@@ -48,6 +49,13 @@ export async function enviarDiagnostico(formData: FormData) {
     console.error("[diagnostico] no se pudo guardar el lead", err);
   }
 
+  // Ya lo ha terminado: fuera la fila de «a medias».
+  try {
+    await borrarAvanceDiagnostico([email, (await leerQuien())?.email ?? ""]);
+  } catch (err) {
+    console.error("[diagnostico] no se pudo borrar el avance", err);
+  }
+
   const hoja = process.env.LEADS_SHEET_URL;
   if (hoja) {
     try {
@@ -81,4 +89,50 @@ export async function enviarDiagnostico(formData: FormData) {
     maxAge: 60 * 60 * 24 * 30,
   });
   redirect("/tu-diagnostico/resultado");
+}
+
+type Quien = { nombre: string; email: string; telefono: string };
+
+// La cookie «quien» la pone el formulario del recurso (src/app/recurso/[slug]/actions.ts).
+async function leerQuien(): Promise<Quien | null> {
+  try {
+    const q = JSON.parse((await cookies()).get("quien")?.value ?? "null");
+    if (q && typeof q.email === "string" && q.email.includes("@")) {
+      return { nombre: String(q.nombre ?? ""), email: q.email, telefono: String(q.telefono ?? "") };
+    }
+  } catch {
+    // cookie rota: como si no hubiera
+  }
+  return null;
+}
+
+// Se llama al abrir el diagnóstico y en cada pregunta. Solo apunta a quien ya
+// pidió un recurso (dio sus datos y aceptó): a los demás no se les conoce hasta
+// que envían el formulario final.
+export async function avanceDiagnostico(paso: number, resp: Record<string, string>, libre: Record<string, string>, recurso?: string) {
+  const quien = await leerQuien();
+  if (!quien) return;
+  const total = PREGUNTAS.length;
+  const n = Math.max(0, Math.min(Number(paso) || 0, total));
+  const donde =
+    n === 0 && !Object.keys(resp ?? {}).length
+      ? "Ha abierto el diagnóstico y no ha contestado ninguna pregunta."
+      : n >= total
+        ? `Ha contestado las ${total} preguntas y se ha quedado en el último paso, el de sus datos.`
+        : `Se ha quedado en la pregunta ${n + 1} de ${total}.`;
+  const contestadas = PREGUNTAS.filter((p) => resp?.[p.id]).map((p) => {
+    let r = String(resp[p.id]).slice(0, 200);
+    const l = String(libre?.[p.id] ?? "").trim().slice(0, 200);
+    if (l) r = `${r}: ${l}`;
+    return `${p.texto} ${r}`;
+  });
+  try {
+    await guardarAvanceDiagnostico({
+      ...quien,
+      recurso: String(recurso ?? "").replace(/[^a-z0-9-]/gi, "").slice(0, 40) || undefined,
+      resumen: `Diagnóstico a medias. ${donde}\n${contestadas.join("\n")}`.trim(),
+    });
+  } catch (err) {
+    console.error("[diagnostico] no se pudo guardar el avance", err);
+  }
 }

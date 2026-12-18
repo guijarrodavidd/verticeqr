@@ -107,6 +107,13 @@ export async function pedirRecurso(formData: FormData) {
     marca: esDeHector(recurso) ? "hector" : "vertice",
   });
 
+  // Para reconocerle si luego abre el diagnóstico y se queda a medias (sale en /app/leads).
+  (await cookies()).set("quien", JSON.stringify({ nombre, email, telefono }), {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 90,
+  });
   (await cookies()).set(`rec_${slug}`, "1", {
     httpOnly: true,
     sameSite: "lax",

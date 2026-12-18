@@ -34,6 +34,9 @@ function formatFechaLarga(d: string): string {
 }
 
 function tagOrigen(origen: string): { label: string; color: string } {
+  if (origen.startsWith("diagnostico-a-medias")) {
+    return { label: "Diagnóstico a medias" + (origen.includes(":") ? " · " + origen.split(":")[1] : ""), color: "#f5b342" };
+  }
   if (origen.startsWith("diagnostico")) {
     return { label: "Diagnóstico" + (origen.includes(":") ? " · " + origen.split(":")[1] : ""), color: "#36c6c0" };
   }
@@ -101,7 +104,7 @@ export default function LeadsList({
                 {l.telefono && <div>📞 {l.telefono}</div>}
                 {l.telefono && l.origen.startsWith("diagnostico") && (
                   <a
-                    href={enlaceWhatsApp(l.telefono, mensajeDiagnostico(l.nombre))}
+                    href={enlaceWhatsApp(l.telefono, mensajeDiagnostico(l.nombre, l.origen))}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
@@ -294,7 +297,7 @@ function LeadModal({
                 </a>
                 {lead.origen.startsWith("diagnostico") && (
                   <a
-                    href={enlaceWhatsApp(lead.telefono, mensajeDiagnostico(lead.nombre))}
+                    href={enlaceWhatsApp(lead.telefono, mensajeDiagnostico(lead.nombre, lead.origen))}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ marginLeft: 10, background: "#25d366", color: "#0b1220", fontWeight: 700, borderRadius: 999, padding: "4px 12px", textDecoration: "none", fontSize: "0.85rem" }}

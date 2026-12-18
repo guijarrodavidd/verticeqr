@@ -2,8 +2,16 @@
 // Hasta que esté la API de WhatsApp, sale desde el panel de leads: botón que abre
 // WhatsApp con su número y este mensaje ya escrito.
 
-export function mensajeDiagnostico(nombre: string): string {
+export function mensajeDiagnostico(nombre: string, origen = ""): string {
   const n = nombre.trim().split(/\s+/)[0] || "";
+  // Quien lo empezó y no lo envió (origen «diagnostico-a-medias»).
+  if (origen.startsWith("diagnostico-a-medias")) {
+    return (
+      `Muy buenas${n ? ` ${n}` : ""}, soy Héctor García. Te escribo porque empezaste el diagnóstico de cómo ` +
+      `quitarte horas de oficina con Claude y no llegó a enviarse. ¿Se te cortó o te surgió alguna duda con las ` +
+      `preguntas? Si me cuentas qué hotel llevas, te lo preparo igual.`
+    );
+  }
   return (
     `Muy buenas${n ? ` ${n}` : ""}, soy Héctor García. Te escribo porque acabo de recibir tu formulario ` +
     `para el diagnóstico de cómo quitarte horas de oficina con Claude. Mientras lo preparo me gustaría ` +

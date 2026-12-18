@@ -169,7 +169,7 @@ export default async function LeadsPage({
 
       <section style={{ background: "rgba(37,211,102,0.07)", border: "1px solid rgba(37,211,102,0.35)", borderRadius: 14, padding: "1.1rem 1.2rem", marginBottom: "1.8rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.8rem" }}>
-          <h2 style={{ margin: 0, fontSize: "1.15rem" }}>Diagnósticos · escríbeles ya por WhatsApp</h2>
+          <h2 style={{ margin: 0, fontSize: "1.15rem" }}>Diagnósticos · escríbeles ya por WhatsApp (también los que se quedan a medias)</h2>
           <span style={{ fontSize: "0.82rem", color: "#9ca3af" }}>
             {diagnosticos.filter((l) => l.estado === "nuevo").length} sin contestar · los nuevos arriba
           </span>
@@ -181,23 +181,31 @@ export default async function LeadsPage({
             {diagnosticos.map((lead) => {
               const nuevo = lead.estado === "nuevo";
               const recurso = lead.origen.includes(":") ? getRecurso(lead.origen.split(":")[1])?.titulo : null;
+              const aMedias = lead.origen.startsWith("diagnostico-a-medias");
+              const donde = aMedias ? (lead.mensaje ?? "").split("\n")[0].replace(/^Diagnóstico a medias\.\s*/, "") : "";
               return (
                 <div key={lead.id} style={{ display: "flex", alignItems: "center", gap: "0.9rem", flexWrap: "wrap", background: nuevo ? "rgba(37,211,102,0.1)" : "rgba(0,0,0,0.2)", borderRadius: 10, padding: "0.7rem 0.8rem" }}>
                   <div style={{ flex: 1, minWidth: 240 }}>
                     <div style={{ fontWeight: 600 }}>
                       {lead.nombre}{" "}
+                      {aMedias && (
+                        <span style={{ fontWeight: 700, fontSize: "0.72rem", color: "#0b1a10", background: "#f5b342", borderRadius: 999, padding: "1px 8px", marginRight: 6 }}>
+                          A medias
+                        </span>
+                      )}
                       <span style={{ fontWeight: 400, fontSize: "0.8rem", color: nuevo ? "#25d366" : "#9ca3af" }}>
                         {nuevo ? "Sin contestar" : estadoLabel(lead.estado)} · {haceCuanto(lead.created_at)}{recurso ? ` · vino de «${recurso}»` : ""}
                       </span>
                     </div>
                     <div style={{ fontSize: "0.8rem", color: "#9ca3af", marginTop: 2 }}>
+                      {aMedias && <span style={{ color: "#f5b342" }}>{donde} </span>}
                       {respuestasDiagnostico(lead.mensaje).join(" · ")}
                     </div>
                   </div>
                   {lead.telefono && (
                     <>
                       <a
-                        href={enlaceWhatsApp(lead.telefono, mensajeDiagnostico(lead.nombre))}
+                        href={enlaceWhatsApp(lead.telefono, mensajeDiagnostico(lead.nombre, lead.origen))}
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{ background: "#25d366", color: "#0b1a10", fontWeight: 700, borderRadius: 999, padding: "0.35rem 0.85rem", textDecoration: "none", fontSize: "0.85rem" }}
