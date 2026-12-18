@@ -527,6 +527,22 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir el subdirector",
   },
   {
+    slug: "todo",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "Tu equipo de Claude para todo el hotel",
+    subtitulo:
+      "48 piezas en 6 bloques con todo lo que se repite cada mes en un hotel, del presupuesto del año al manual del hotel. Cada una con su prompt listo para pegar en Claude.",
+    incluye: [
+      "48 piezas ordenadas en 6 bloques: dirección, equipo y turnos, guías, textos, avisos y plantillas",
+      "El prompt de cada una, listo para copiar en Claude",
+      "Lo que le tienes que pasar y lo que te devuelve",
+      "Lo que tienes que revisar tú antes de usarlo",
+    ],
+    destino: "/todo",
+    cta: "Abrir las 48 piezas",
+  },
+  {
     slug: "organigrama",
     marca: "hector",
     etiqueta: "Recurso gratuito",
