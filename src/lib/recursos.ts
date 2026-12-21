@@ -543,6 +543,22 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir las 48 piezas",
   },
   {
+    slug: "reservas",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "El equipo de IA de un 5 estrellas para llenar tu hotel",
+    subtitulo:
+      "108 asistentes de Claude en 12 departamentos con lo que hace el equipo comercial de un 5 estrellas, de la competencia al plan del trimestre. Cada uno con su prompt listo para pegar en Claude.",
+    incluye: [
+      "108 asistentes en 12 departamentos: competencia, huéspedes, Instagram, ofertas, grupos, reserva directa, números de ventas y más",
+      "El prompt de cada uno, listo para copiar en Claude",
+      "Lo que le tienes que pasar y lo que te devuelve",
+      "Lo que tienes que revisar tú antes de usarlo",
+    ],
+    destino: "/reservas",
+    cta: "Abrir los 108 asistentes",
+  },
+  {
     slug: "organigrama",
     marca: "hector",
     etiqueta: "Recurso gratuito",
