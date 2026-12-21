@@ -79,7 +79,7 @@ export default async function LeadsPage({
   for (const l of todos) {
     if (!l.origen.startsWith("recurso:")) continue;
     const e = l.email.toLowerCase();
-    const slug = l.origen.slice(9);
+    const slug = l.origen.slice("recurso:".length);
     const r = recursosPorEmail.get(e);
     if (!r) recursosPorEmail.set(e, { lead: ultimoPorEmail.get(e) ?? l, slugs: [slug], ultimo: String(l.created_at) });
     else {
@@ -302,7 +302,7 @@ export default async function LeadsPage({
           ) : (
             <div style={{ display: "grid", gap: "0.5rem" }}>
               {paraLlamar.map(({ lead, p }) => {
-                const slug = lead.origen.startsWith("recurso:") ? lead.origen.slice(9) : "";
+                const slug = lead.origen.startsWith("recurso:") ? lead.origen.slice("recurso:".length) : "";
                 return (
                   <div key={lead.id} style={{ display: "flex", alignItems: "center", gap: "0.9rem", flexWrap: "wrap", background: "rgba(0,0,0,0.2)", borderRadius: 10, padding: "0.6rem 0.8rem" }}>
                     <strong style={{ fontSize: "1.15rem", color: "#5ee6d8", minWidth: 42 }}>{p.total}</strong>
