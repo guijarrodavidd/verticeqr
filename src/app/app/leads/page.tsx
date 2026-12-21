@@ -73,6 +73,28 @@ export default async function LeadsPage({
     .filter((x) => x.p && cuentaParaLlamar(x.p) && x.lead.estado !== "cerrado" && x.lead.estado !== "perdido")
     .sort((a, b) => b.p.total - a.p.total)
     .slice(0, MAX_PARA_LLAMAR);
+  // 21-dic-2026 (Héctor): quien pide 2 recursos distintos o más tiene una necesidad clara de eso,
+  // así que se le llama. Van en su propia lista, arriba, aunque no haya abierto ni pinchado nada.
+  const recursosPorEmail = new Map<string, { lead: (typeof todos)[number]; slugs: string[]; ultimo: string }>();
+  for (const l of todos) {
+    if (!l.origen.startsWith("recurso:")) continue;
+    const e = l.email.toLowerCase();
+    const slug = l.origen.slice(9);
+    const r = recursosPorEmail.get(e);
+    if (!r) recursosPorEmail.set(e, { lead: ultimoPorEmail.get(e) ?? l, slugs: [slug], ultimo: String(l.created_at) });
+    else {
+      if (!r.slugs.includes(slug)) r.slugs.push(slug);
+      if (new Date(l.created_at).getTime() > new Date(r.ultimo).getTime()) r.ultimo = String(l.created_at);
+    }
+  }
+  const variosRecursos = [...recursosPorEmail.values()]
+    .filter((r) => r.slugs.length >= 2 && r.lead.estado !== "cerrado" && r.lead.estado !== "perdido")
+    .sort(
+      (a, b) =>
+        (a.lead.estado === "nuevo" ? 0 : 1) - (b.lead.estado === "nuevo" ? 0 : 1) ||
+        new Date(b.ultimo).getTime() - new Date(a.ultimo).getTime(),
+    )
+    .slice(0, 30);
   const resumenAB = (["A", "B"] as const).map((v) => {
     const lista = Object.values(puntos).filter((p) => p.version === v);
     return {
@@ -228,6 +250,43 @@ export default async function LeadsPage({
           </div>
         )}
       </section>
+
+      {variosRecursos.length > 0 && (
+        <section style={{ background: "rgba(245,179,66,0.07)", border: "1px solid rgba(245,179,66,0.4)", borderRadius: 14, padding: "1.1rem 1.2rem", marginBottom: "1.8rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.8rem" }}>
+            <h2 style={{ margin: 0, fontSize: "1.15rem" }}>Han pedido 2 recursos o más · llámales</h2>
+            <span style={{ fontSize: "0.82rem", color: "#9ca3af" }}>
+              {variosRecursos.filter((r) => r.lead.estado === "nuevo").length} sin llamar · los que faltan arriba
+            </span>
+          </div>
+          <div style={{ display: "grid", gap: "0.5rem" }}>
+            {variosRecursos.map(({ lead, slugs, ultimo }) => (
+              <div key={lead.id} style={{ display: "flex", alignItems: "center", gap: "0.9rem", flexWrap: "wrap", background: "rgba(0,0,0,0.2)", borderRadius: 10, padding: "0.6rem 0.8rem" }}>
+                <strong style={{ fontSize: "1.15rem", color: "#f5b342", minWidth: 42 }}>{slugs.length}</strong>
+                <div style={{ flex: 1, minWidth: 180 }}>
+                  <div style={{ fontWeight: 600 }}>
+                    {lead.nombre}
+                    {lead.estado !== "nuevo" && <span style={{ fontWeight: 400, color: "#9ca3af" }}> · {lead.estado}</span>}
+                  </div>
+                  <div style={{ fontSize: "0.8rem", color: "#9ca3af" }}>
+                    {slugs.map((s) => getRecurso(s)?.titulo ?? s).join(" · ")} · el último {haceCuanto(ultimo)}
+                  </div>
+                </div>
+                {lead.telefono && (
+                  <a href={`tel:${lead.telefono}`} style={{ color: "#cdcdd9" }}>📞 {lead.telefono}</a>
+                )}
+                {lead.estado === "nuevo" && (
+                  <form action={cambiarEstado}>
+                    <input type="hidden" name="id" value={lead.id} />
+                    <input type="hidden" name="estado" value="contactado" />
+                    <button type="submit" className="vqr-filter-chip">Ya le llamé</button>
+                  </form>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {Object.keys(puntos).length > 0 && (
         <section style={{ background: "rgba(94,230,216,0.06)", border: "1px solid rgba(94,230,216,0.25)", borderRadius: 14, padding: "1.1rem 1.2rem", marginBottom: "1.8rem" }}>
