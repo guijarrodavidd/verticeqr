@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>El motor completo de tu hotel con Claude</title>
+<meta name="description" content="Una ficha con tu hotel y 8 asistentes de Claude que trabajan con ella: llegadas, cuadrante, bajas, reseñas, grupos, averías, informe del mes y reunión de propiedad, cada uno con su prompt y un ejemplo hecho.">
+<meta property="og:title" content="El motor completo de tu hotel con Claude">
+<meta property="og:description" content="Una ficha con tu hotel y 8 asistentes de Claude que trabajan con ella: llegadas, cuadrante, bajas, reseñas, grupos, averías, informe del mes y reunión de propiedad, cada uno con su prompt y un ejemplo hecho.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F5F4FA;--card:#FFFFFF;--card2:#F7F6FB;--line:#E4E1F0;--ink:#15121F;--text:#2C2838;--muted:#625D72;--acc:#E8643A;--barra:linear-gradient(180deg,#5B4FCF 0%,#4636B0 100%)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--text);font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-size:15.5px;line-height:1.6;padding-block:0 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:26px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:24px;letter-spacing:-.02em;color:var(--ink)}
+.logo svg{width:28px;height:28px}
+.kick{font-size:13.5px;font-weight:600;color:var(--muted)}
+.hero{padding-top:26px;display:grid;gap:14px}
+h1{font-weight:850;font-size:clamp(38px,6.4vw,74px);line-height:1.02;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{font-weight:700;font-size:clamp(18px,2.4vw,24px);color:var(--ink)}
+.lead{max-width:680px;font-size:16.5px;color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.barrita{width:220px;max-width:100%;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.barrita i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
+.prog span{font-size:14px;font-weight:600;color:var(--ink)}
+.aviso{margin-top:30px;display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;font-size:14.5px}
+.aviso b{flex:none;background:var(--ink);color:#fff;font-size:12.5px;letter-spacing:.03em;border-radius:8px;padding:3px 10px}
+section.fase{margin-top:56px;scroll-margin-top:16px}
+.fcab{display:flex;gap:14px;align-items:center}
+.fcab>i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--muted)}
+h2{font-weight:800;color:var(--ink);font-size:clamp(26px,4.2vw,40px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.h2sub{margin-top:6px;color:var(--muted);max-width:700px}
+.mods{margin-top:16px;display:grid;gap:10px}
+.mod{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:18px;scroll-margin-top:16px}
+.mod summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;min-height:60px}
+.mod summary::-webkit-details-marker{display:none}
+.num{flex:none;min-width:42px;height:42px;padding:0 6px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.mod.done .num{background:var(--ink)}
+.tit{flex:1;min-width:0;display:grid;gap:4px}
+.tit b{font-weight:750;font-size:19px;color:var(--ink);line-height:1.2}
+.tit .bajo{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:12px;font-weight:500;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:1px 9px}
+.ok{flex:none;display:none;font-size:13px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:2px 10px}
+.mod.done .ok{display:inline-block}
+.mod summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
+.mod[open] summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.in{padding:2px 20px 20px;display:grid;gap:10px;min-width:0}
+.cuando{font-size:13.5px;font-weight:600;color:var(--c)}
+.para{font-size:16px;color:var(--ink);font-weight:500}
+h4{font-size:15.5px;font-weight:750;color:var(--ink);margin-top:8px;display:flex;align-items:center;gap:9px}
+h4::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.pasos{padding-left:22px;display:grid;gap:6px;font-size:15px}
+.pasos li::marker{color:var(--c);font-weight:700}
+.dev{font-size:15px}
+.nota{font-size:13.5px;color:var(--muted)}
+.code{background:var(--card2);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--line)}
+.codebar span{font-size:13.5px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{font:700 14px "Inter",Arial,sans-serif;background:var(--barra);color:#fff;border:0;border-radius:999px;padding:0 18px;min-height:38px;min-width:96px;cursor:pointer;flex:none}
+pre{font-family:"Inter",Arial,sans-serif;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;padding:14px 16px;max-height:440px;overflow:auto;color:var(--text)}
+.ej{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.peg{font-size:13.5px;color:var(--muted);background:var(--card2);padding:11px 16px}
+.peg b{color:var(--ink);margin-right:4px}
+.res{padding:13px 16px;font-size:14px;display:grid;gap:2px;border-left:4px solid var(--c)}
+.res b{font-size:13.5px;font-weight:800;color:var(--c);margin-top:7px;letter-spacing:.02em}
+.res b:first-child{margin-top:0}
+.res .sp{height:4px}
+.rev{list-style:none;display:grid;gap:6px;font-size:14.5px}
+.rev li{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 12px 9px 36px;position:relative}
+.rev li::before{content:"";position:absolute;left:13px;top:15px;width:10px;height:10px;border-radius:3px;border:2px solid var(--c)}
+.acc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.hecho{font:700 15px "Inter",Arial,sans-serif;background:var(--c);color:#fff;border:0;border-radius:999px;padding:0 20px;min-height:46px;cursor:pointer}
+.mod.done .hecho{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.cta{margin-top:70px;scroll-margin-top:16px;display:grid;gap:14px}
+.cta p{max-width:680px;font-size:16.5px}
+.cta .btn{display:grid;place-items:center;min-height:80px;border-radius:44px;background:var(--barra);color:#fff;text-decoration:none;font-weight:850;font-size:clamp(22px,4.2vw,40px);letter-spacing:.01em;margin-top:6px;text-align:center;padding:10px 20px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:44px;line-height:1.5}
+@media (max-width:760px){
+  .aviso{flex-direction:column;align-items:flex-start}
+  .mod summary{padding:10px 12px 10px 8px;gap:10px}
+  .num{min-width:38px;height:38px;font-size:15px}
+  .tit b{font-size:17.5px}
+  .in{padding:2px 14px 16px}
+}
+
+
+.centro{text-align:center;justify-items:center}
+.centro .prog{justify-content:center}
+.tag{font-size:13px;font-weight:700;letter-spacing:.18em;color:#6B5FA8;margin:0 0 6px}
+h1 em{font-style:normal;color:#E8643A;display:block}
+.indice{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.blq{background:#fff;border:1.5px solid #E4E1F3;border-radius:16px;padding:14px 16px;min-width:0}
+.bh{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.bh b{font-family:Georgia,serif;color:var(--c);font-size:19px}
+.bh span{font-weight:800;font-size:18px;color:var(--ink);flex:1}
+.bh small{font-size:12.5px;font-weight:700;color:#5B4FCF;background:#F1EFFF;border:1.5px solid #CFC9F6;border-radius:20px;padding:2px 9px;white-space:nowrap}
+.blq ul{list-style:none;display:grid;gap:2px}
+.blq a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px 6px;border-radius:8px;font-size:15px;font-weight:600;color:var(--text)}
+.blq a:hover{background:#F6F4FF}
+.blq a i{width:9px;height:9px;border-radius:3px;background:var(--c);flex:none}
+.blq a span{flex:1;min-width:0}
+.blq a em{font-style:normal;font-size:13px;color:#9995A8;font-variant-numeric:tabular-nums}
+.blq a.done span{text-decoration:line-through;color:var(--muted)}
+.nota-b{margin:0 0 12px;font-size:14.5px;color:var(--muted);background:#fff;border:1.5px dashed #CFE6E0;border-radius:12px;padding:10px 14px}
+@media (max-width:760px){.indice{grid-template-columns:minmax(0,1fr)}}
+
+
+.error{margin-top:14px;display:grid;gap:4px;background:#FFF6F1;border:1.5px solid #F4C9B3;border-left:5px solid #E8643A;border-radius:14px;padding:12px 16px;max-width:760px;font-size:15px}.error b{font-size:13.5px;font-weight:800;letter-spacing:.02em;color:#C2491F}
+.h2sub{margin-top:10px}
+
+</style></head><body><div class="wrap">
+<div class="top"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#D97757" d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z"/></svg>Claude</div><span class="kick">Recurso gratis de Héctor García</span></div>
+<header class="hero centro">
+  <p class="tag">PARA DIRECTORES · SUBDIRECTORES · JEFES DE DEPARTAMENTO</p>
+  <h1>El motor completo de tu hotel <em>con Claude</em></h1>
+  <p class="lead">Apuntas una vez en una ficha tu equipo, tus tarifas y tu forma de hablar, y 8 asistentes hacen el resto: de las llegadas de primera hora a la reunión con la propiedad. Cada asistente trae para qué sirve, lo que le pasas, el prompt listo para copiar, un ejemplo ya hecho y lo que tienes que revisar tú antes de mandarlo. Empieza por la ficha y después por el asistente que más horas te quita hoy.</p>
+  <div class="prog"><div class="barrita"><i id="barra"></i></div><span id="cuenta"></span></div>
+</header>
+<nav class="indice" aria-label="La ficha y los 8 asistentes"><div class="blq" style="--c:#1E9E8A"><div class="bh"><b>0</b><span>Antes de empezar</span><small>1</small></div><ul><li><a href="#m-ficha" data-ir="ficha"><i></i><span>La ficha de tu hotel</span><em>00</em></a></li></ul></div><div class="blq" style="--c:#1F9BB8"><div class="bh"><b>I</b><span>Cada mañana</span><small>3</small></div><ul><li><a href="#m-a1" data-ir="a1"><i></i><span>Llegadas del día</span><em>01</em></a></li><li><a href="#m-a2" data-ir="a2"><i></i><span>Cuadrante del equipo</span><em>02</em></a></li><li><a href="#m-a3" data-ir="a3"><i></i><span>Bajas y refuerzos</span><em>03</em></a></li></ul></div><div class="blq" style="--c:#D64F84"><div class="bh"><b>II</b><span>Durante el día</span><small>3</small></div><ul><li><a href="#m-a4" data-ir="a4"><i></i><span>Reseñas y quejas</span><em>04</em></a></li><li><a href="#m-a5" data-ir="a5"><i></i><span>Grupos y eventos</span><em>05</em></a></li><li><a href="#m-a6" data-ir="a6"><i></i><span>Averías</span><em>06</em></a></li></ul></div><div class="blq" style="--c:#6F5AE0"><div class="bh"><b>III</b><span>A final de mes</span><small>2</small></div><ul><li><a href="#m-a7" data-ir="a7"><i></i><span>Informe del mes</span><em>07</em></a></li><li><a href="#m-a8" data-ir="a8"><i></i><span>Reunión de propiedad</span><em>08</em></a></li></ul></div></nav>
+<div class="aviso"><b>ANTES DE EMPEZAR</b><span>Nada de nombres ni datos de huéspedes en Claude: trabaja con números de habitación y totales. Del equipo, solo puesto, nombre de pila y jornada, y las bajas sin el motivo. Cada prompt termina con un bloque PARA REVISAR con lo que tienes que comprobar tú. Claude prepara y redacta, y lo que sale del hotel lo mandas tú.</span></div>
+<section class="fase" id="l-0" style="--c:#1E9E8A"><div class="fcab"><i>0</i><div><p class="eyebrow">Se escribe una vez</p><h2>La ficha que lo alimenta todo</h2></div></div><p class="h2sub">Tu hotel contado en una página. Cada asistente la lee antes de trabajar, por eso lo que te devuelve habla de tu equipo, de tus precios y con tu tono.</p><div class="mods">
+    <details class="mod" id="m-ficha" data-m="ficha" style="--c:#1E9E8A" open>
+      <summary><span class="num">00</span><span class="tit"><b>La ficha de tu hotel</b><span class="chips"><span>Equipo</span><span>Tarifas</span><span>Tono</span><span>Propiedad</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Es lo único que escribes una vez. Los 8 asistentes leen de aquí tu equipo, tus tarifas, tu forma de hablar y lo que mira la propiedad, así que no tienes que explicárselo cada vez.</p>
+      <h4>Cómo se usa</h4><ul class="pasos">
+        <li>Copia la ficha y rellena lo que va entre corchetes. Con media hora basta, y lo que no sepas hoy lo completas otro día.</li>
+        <li>Si tienes Claude Pro, crea un proyecto llamado «Mi hotel» y pega la ficha en sus instrucciones. Cada asistente lo abres como chat nuevo dentro de ese proyecto.</li>
+        <li>Si usas la versión gratis, pega la ficha al final de cada prompt.</li>
+        <li>Cuando cambie algo (una tarifa, alguien nuevo en el equipo), lo cambias en la ficha y todos los asistentes lo usan desde ese momento.</li>
+      </ul>
+      <h4>La ficha</h4><div class="code"><div class="codebar"><span>00 · La ficha de tu hotel</span><button class="copy" type="button" data-t="p-ficha">Copiar</button></div><pre id="p-ficha">FICHA DE MI HOTEL
+
+EL HOTEL
+Nombre: [ ]
+Categoría y número de habitaciones, por tipo: [ ]
+Ciudad y tipo de cliente que tenemos: [ ]
+Hora de entrada y de salida: [ ]
+Servicios: [restaurante, bar, spa, parking, salones...]
+
+EQUIPO
+Por departamento, puesto y nombre de pila, jornada semanal y días libres fijos:
+Recepción: [ ]
+Pisos: [ ]
+Sala y cocina: [ ]
+Mantenimiento: [ ]
+Reglas de nuestro convenio (descanso entre turnos, libres seguidos, horas extra): [ ]
+Habitaciones que hace cada camarera de pisos en un turno: [ ]
+
+TARIFAS
+Tarifa por tipo de habitación y temporada: [ ]
+Tarifa de grupo y condiciones (depósito, cancelación, fecha de la lista de habitaciones): [ ]
+Menús de grupos y eventos, con precio por persona: [ ]
+¿Los precios llevan el IVA incluido?: [ ]
+
+TONO
+Cómo le hablamos al huésped (de tú o de usted, cercano o formal): [ ]
+Frases que usamos: [ ]
+Palabras que no usamos nunca: [ ]
+Idiomas de nuestros huéspedes: [ ]
+
+PROPIEDAD
+Quién es y qué mira cada mes: [ ]
+Presupuesto del año, mes a mes: [ ]
+Lo que suele preguntar en las reuniones: [ ]</pre></div>
+      <h4>Revísalo tú</h4><ul class="rev"><li>Que del equipo solo pones puesto, nombre de pila y jornada</li><li>Que las tarifas son las vigentes y dices si llevan IVA</li><li>Que ningún dato de huéspedes entra en la ficha</li></ul>
+      <div class="acc"><button class="hecho" type="button" data-m="ficha">Marcar como hecho</button></div></div>
+    </details></div></section><section class="fase" id="l-1" style="--c:#1F9BB8"><div class="fcab"><i>I</i><div><p class="eyebrow">Asistentes 01-03</p><h2>Cada mañana</h2></div></div><p class="h2sub">Lo que tienes que tener claro antes de las 9: quién llega hoy, quién trabaja esta semana y qué hacer cuando alguien avisa de que no viene.</p><div class="error"><b>El error que debes evitar</b><span>Hacer el cuadrante con la ocupación de la semana pasada. Cuádralo con la prevista, día a día, o te sobra gente el martes y te falta el sábado.</span></div><div class="mods">
+    <details class="mod" id="m-a1" data-m="a1" style="--c:#1F9BB8">
+      <summary><span class="num">01</span><span class="tit"><b>Llegadas del día</b><span class="chips"><span>Recepción</span><span>Cada mañana</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Repasar las llegadas antes de que empiece el turno, para que cada departamento sepa qué preparar y nadie se entere de la cuna cuando la familia ya está en el mostrador.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las llegadas de hoy exportadas del programa de reservas, sin nombres de huéspedes: habitación, personas, noches, régimen, hora prevista y peticiones</li><li>Las habitaciones que hoy no se pueden dar: fuera de servicio o con salida tardía</li></ul><h4>Lo que te devuelve</h4><p class="dev">Un repaso por departamento con lo que hay que preparar y la hora límite, los conflictos que hay que resolver antes de que lleguen y un mensaje corto para el grupo del equipo.</p><h4>El prompt</h4><p class="nota">Ábrelo en un chat nuevo dentro de tu proyecto, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>01 · Llegadas del día</span><button class="copy" type="button" data-t="p-a1">Copiar</button></div><pre id="p-a1">Actúa como jefe de recepción con 15 años en hoteles de 5 estrellas, que repasa las llegadas antes de que empiece el turno de mañana. Trabajas con el nivel de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+Te pego las llegadas de hoy, sacadas del programa de reservas y sin nombres de huéspedes (habitación, personas, noches, régimen, hora prevista y peticiones):
+[PEGA AQUÍ LAS LLEGADAS]
+
+Y las habitaciones que hoy no se pueden dar, por avería o salida tardía:
+[PEGA AQUÍ]
+
+Quiero:
+1. Un resumen de dos líneas: cuántas llegadas, cuántas personas y a qué hora se concentran.
+2. Lo que tiene que preparar cada departamento (pisos, recepción, cocina y mantenimiento), con la habitación y la hora límite.
+3. Los conflictos: habitación asignada que no está lista, llegadas antes de la hora de entrada y peticiones sin confirmar, con una propuesta para cada uno.
+4. Los clientes que repiten o traen alguna nota, si vienen marcados en la lista, para que recepción sepa a quién recibe.
+5. Un mensaje corto para el grupo del equipo con lo más importante del día.
+
+Escribe en frases cortas, como se habla en un hotel. No inventes nada que no esté en lo que te paso ni en la ficha: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> las 12 llegadas del sábado (2 VIP, 1 cuna y 3 que llegan antes de las 12) y que la 214 tiene el aire averiado.</p><div class="res"><b>Resumen</b><span>12 llegadas y 25 personas. La mitad entra entre las 14:00 y las 16:00.</span><span class="sp"></span><b>Pisos</b><span>305: cuna montada antes de las 13:00.</span><span>401 y 402 (VIP): fruta y nota de bienvenida antes de las 14:00.</span><span class="sp"></span><b>Recepción</b><span>3 llegadas antes de las 12:00: guardarles el equipaje y ofrecerles el desayuno mientras esperan.</span><span class="sp"></span><b>Conflicto</b><span>La 214 está asignada a una llegada de las 17:00 y sigue sin aire. Confirmar con mantenimiento antes de las 15:00 o pasarla a la 216.</span><span class="sp"></span><b>Mensaje para el equipo</b><span>Hoy 12 llegadas, VIP en la 401 y la 402 y cuna en la 305. Ojo con la 214, que sigue sin aire.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las horas de llegada y las peticiones coinciden con las de la reserva</li><li>Que la habitación que propone para el cambio está libre de verdad</li><li>Que en el mensaje al equipo no sale ningún dato del huésped</li></ul><div class="acc"><button class="hecho" type="button" data-m="a1">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-a2" data-m="a2" style="--c:#1F9BB8">
+      <summary><span class="num">02</span><span class="tit"><b>Cuadrante del equipo</b><span class="chips"><span>Pisos</span><span>Recepción</span><span>Sala</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Hacer el cuadrante de la semana cuadrado con la ocupación prevista, día a día, y con las horas de cada contrato, sin pasarte la tarde del jueves con el Excel.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>La ocupación prevista de la semana, día a día: habitaciones ocupadas y salidas, y cubiertos si los tienes</li><li>Los libres pedidos, las vacaciones y las bajas de esa semana</li><li>El cuadrante de la semana pasada, si quieres que mantenga los turnos de cada uno</li></ul><h4>Lo que te devuelve</h4><p class="dev">El cuadrante por departamento en una tabla de días y turnos, las horas de cada persona frente a su contrato, los días en que falta o sobra gente y los avisos si alguna regla del convenio no se cumple.</p><h4>El prompt</h4><p class="nota">Ábrelo en un chat nuevo dentro de tu proyecto, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>02 · Cuadrante del equipo</span><button class="copy" type="button" data-t="p-a2">Copiar</button></div><pre id="p-a2">Actúa como responsable de personal de un hotel de 5 estrellas, que hace cada semana los cuadrantes de pisos, recepción y sala cuadrándolos con la ocupación. Trabajas con el nivel de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+En la ficha tienes el equipo, sus jornadas, sus libres fijos, las reglas del convenio y las habitaciones que hace cada camarera en un turno.
+
+Ocupación prevista de la semana, día a día:
+[PEGA AQUÍ]
+
+Libres pedidos, vacaciones y bajas de esta semana:
+[PEGA AQUÍ]
+
+Cuadrante de la semana pasada (opcional):
+[PEGA AQUÍ]
+
+Quiero:
+1. Cuánta gente hace falta cada día en cada departamento, con la cuenta a la vista (por ejemplo, 45 ocupadas entre 15 por camarera son 3 camareras). Si sale con decimales, redondea hacia arriba.
+2. El cuadrante en una tabla por departamento: días en columnas, personas en filas y el turno en cada casilla.
+3. Las horas de cada persona en la semana frente a las de su contrato.
+4. Los días en que falta o sobra gente, con una propuesta de cambio de libre.
+5. Avisos si alguna regla del convenio no se cumple.
+
+Escribe en frases cortas, como se habla en un hotel. No inventes nada que no esté en lo que te paso ni en la ficha: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> la ocupación de la semana (de 38 a 60 habitaciones ocupadas), 6 camareras de pisos de 40 horas y la regla de 15 habitaciones por camarera.</p><div class="res"><b>Lo que hace falta en pisos</b><span>Lunes, 45 ocupadas: 3 camareras.</span><span>Martes, 38 ocupadas: 3 camareras (2,5 redondeado arriba).</span><span>Sábado, 60 ocupadas: 4 camareras.</span><span class="sp"></span><b>Aviso</b><span>El jueves hay 52 ocupadas y libran 3 de las 6: hacen falta 4 y hay 3.</span><span class="sp"></span><b>Propuesta</b><span>Pasar el libre de Pilar del jueves al miércoles. El miércoles hay 40 ocupadas y trabajan 4, con 3 basta.</span><span class="sp"></span><b>Horas</b><span>Las 6 quedan en sus 40 horas de la semana.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que la ocupación que le has pasado es la última, con las reservas de ayer</li><li>Que respeta los libres que ya habías prometido</li><li>Que ninguna persona pasa de las horas de su contrato</li></ul><div class="acc"><button class="hecho" type="button" data-m="a2">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-a3" data-m="a3" style="--c:#1F9BB8">
+      <summary><span class="num">03</span><span class="tit"><b>Bajas y refuerzos</b><span class="chips"><span>Aviso a las 7</span><span>Horas extra</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Resolver en cinco minutos el aviso de las 7 de la mañana: quién cubre, cómo queda el turno y qué mensaje le mandas, sin romper los descansos ni disparar las horas extra.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Quién avisa, su puesto y su turno</li><li>El cuadrante de esta semana con las horas que lleva cada uno</li><li>La ocupación de hoy</li></ul><h4>Lo que te devuelve</h4><p class="dev">Dos o tres opciones de quién cubre, ordenadas de mejor a peor, con las horas que se quedaría cada uno, cómo queda el turno con cada opción y el mensaje de WhatsApp listo para mandar.</p><h4>El prompt</h4><p class="nota">Ábrelo en un chat nuevo dentro de tu proyecto, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>03 · Bajas y refuerzos</span><button class="copy" type="button" data-t="p-a3">Copiar</button></div><pre id="p-a3">Actúa como jefe de turno con experiencia en hoteles de 5 estrellas, que a las 7 de la mañana tiene que cubrir una baja sin dejar el servicio cojo. Trabajas con el nivel de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+En la ficha tienes el equipo, sus jornadas y las reglas del convenio.
+
+Quién avisa, su puesto y su turno (sin el motivo médico):
+[PEGA AQUÍ]
+
+Cuadrante de esta semana con las horas que lleva cada uno:
+[PEGA AQUÍ]
+
+Ocupación de hoy (ocupadas y salidas):
+[PEGA AQUÍ]
+
+Quiero:
+1. Dos o tres opciones de quién cubre, ordenadas de mejor a peor. Para cada una, las horas con las que se queda esa persona en la semana, si genera horas extra y si rompe alguna regla del convenio.
+2. Cómo queda el turno de hoy con cada opción y si hace falta dejar algo para mañana.
+3. El mensaje de WhatsApp para pedírselo a la primera opción, corto y amable.
+4. Lo que hay que apuntar: la baja, el cambio de libre o las horas extra.
+
+Escribe en frases cortas, como se habla en un hotel. No inventes nada que no esté en lo que te paso ni en la ficha: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> Lucía, camarera de pisos de 8 a 16, avisa a las 7:05 de que está enferma. Hoy hay 56 ocupadas y 20 salidas.</p><div class="res"><b>Quién cubre</b><span>1. Sonia. Libra hoy y esta semana tiene 32 horas de sus 40. Cubriendo se queda en 40, sin horas extra.</span><span>2. Marta. Libra hoy, pero ya lleva sus 40 horas. Serían 8 horas extra.</span><span>3. Repartirlo. Ana y Rosa se quedan 2 horas más cada una y las habitaciones de cliente que no salen se dejan para mañana.</span><span class="sp"></span><b>Cómo queda el turno</b><span>Con Sonia hay 4 camareras para 56 ocupadas, como estaba previsto.</span><span class="sp"></span><b>Mensaje para Sonia</b><span>Hola Sonia, Lucía se ha puesto enferma. ¿Podrías venir hoy de 8 a 16? Con esto completas tus 40 horas de la semana.</span><span class="sp"></span><b>Para apuntar</b><span>La baja de Lucía desde hoy. Si Sonia no puede, opción 2 y 8 horas extra a Marta.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las horas que lleva cada uno son las de verdad, con los cambios de esta semana</li><li>Que la opción que eliges respeta el descanso entre turnos</li><li>Que el mensaje no dice nada del motivo de la baja</li></ul><div class="acc"><button class="hecho" type="button" data-m="a3">Marcar como hecho</button></div></div>
+    </details></div></section><section class="fase" id="l-2" style="--c:#D64F84"><div class="fcab"><i>II</i><div><p class="eyebrow">Asistentes 04-06</p><h2>Durante el día</h2></div></div><p class="h2sub">Lo que llega por escrito y se queda esperando: las reseñas, las peticiones de bodas y grupos, y los avisos de averías que se acumulan en el libro.</p><div class="error"><b>El error que debes evitar</b><span>Dejar para cuando haya un rato lo que llega por escrito. El grupo pide precio a varios hoteles a la vez y suele quedarse con el que contesta primero.</span></div><div class="mods">
+    <details class="mod" id="m-a4" data-m="a4" style="--c:#D64F84">
+      <summary><span class="num">04</span><span class="tit"><b>Reseñas y quejas</b><span class="chips"><span>Google</span><span>Booking</span><span>En su idioma</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Tener cada reseña contestada con el tono de tu hotel y en el idioma del huésped, y que las quejas lleguen al departamento que las tiene que arreglar.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las reseñas nuevas copiadas de Google, Booking o TripAdvisor, sin el nombre del autor</li><li>Las quejas que se hayan apuntado hoy en recepción, si las hay</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una respuesta para cada reseña, en su idioma y con algo concreto de lo que cuenta, qué departamento tiene que revisar cada queja y el tema que se repite.</p><h4>El prompt</h4><p class="nota">Ábrelo en un chat nuevo dentro de tu proyecto, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>04 · Reseñas y quejas</span><button class="copy" type="button" data-t="p-a4">Copiar</button></div><pre id="p-a4">Actúa como responsable de reputación online de un hotel de 5 estrellas, que contesta cada reseña en su idioma, con el tono de la casa, y pasa cada queja al departamento que toca. Trabajas con el nivel de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+El tono y los idiomas los tienes en la ficha.
+
+Reseñas nuevas, sin el nombre del autor:
+[PEGA AQUÍ LAS RESEÑAS]
+
+Quejas apuntadas hoy en recepción (opcional):
+[PEGA AQUÍ]
+
+Quiero:
+1. Una respuesta para cada reseña, de 3 a 5 líneas, en el idioma en que está escrita y con algo concreto de lo que cuenta el huésped. Que no parezca copiada de otra.
+2. En las negativas, sin culpar al huésped y sin prometer descuentos ni compensaciones. Si hay que ofrecer algo, márcalo para que lo decida yo.
+3. Para cada queja, qué departamento la tiene que revisar y qué tiene que comprobar.
+4. El tema que se repite en estas reseñas.
+5. Las reseñas que mejor contesto yo por teléfono o en persona antes que por escrito.
+
+Escribe en frases cortas, como se habla en un hotel. No inventes nada que no esté en lo que te paso ni en la ficha: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> 3 reseñas nuevas: una de 5 en Google, una de 4 en Booking en inglés y una de 2 en Google que se queja del ruido de la calle en la 108.</p><div class="res"><b>Respuesta a la de 2 (Google)</b><span>Gracias por contarlo. La 108 da a la calle y el viernes por la noche se nota, tienes razón. Ya hemos pedido que revisen el cierre de la ventana y en recepción ofreceremos una habitación interior a quien pida descansar. Nos encantaría que la próxima noche fuera más tranquila.</span><span class="sp"></span><b>Las otras dos</b><span>La de 5 y la de 4 tienen su respuesta lista. La de 4, en inglés.</span><span class="sp"></span><b>Avisos</b><span>Mantenimiento: revisar el cierre de la ventana de la 108.</span><span>Recepción: ofrecer habitación interior a quien pida silencio.</span><span class="sp"></span><b>Lo que se repite</b><span>El ruido de la calle sale en 2 de las últimas 10 reseñas.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que cada respuesta habla de lo que contó ese huésped</li><li>Que no promete nada que el hotel no vaya a hacer</li><li>Que la respuesta en otro idioma suena natural (pídele a alguien del equipo que la lea)</li></ul><div class="acc"><button class="hecho" type="button" data-m="a4">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-a5" data-m="a5" style="--c:#D64F84">
+      <summary><span class="num">05</span><span class="tit"><b>Grupos y eventos</b><span class="chips"><span>Bodas</span><span>Grupos</span><span>Empresas</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Mandar la propuesta de una boda o un grupo el mismo día que llega la petición, con las habitaciones, el menú, el precio y las condiciones, y la ficha para cocina ya preparada.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>La petición tal como llega: fechas, personas, habitaciones, comidas y lo que pidan</li><li>La disponibilidad de esas fechas</li></ul><h4>Lo que te devuelve</h4><p class="dev">La propuesta con el precio desglosado y sus condiciones, las preguntas que faltan por hacer, el correo para mandar y la ficha interna para cocina y pisos.</p><h4>El prompt</h4><p class="nota">Ábrelo en un chat nuevo dentro de tu proyecto, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>05 · Grupos y eventos</span><button class="copy" type="button" data-t="p-a5">Copiar</button></div><pre id="p-a5">Actúa como responsable de grupos y eventos de un hotel de 5 estrellas, que manda la propuesta el mismo día que llega la petición. Trabajas con el nivel de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+Las tarifas de grupo, los menús, las condiciones y si los precios llevan IVA los tienes en la ficha.
+
+La petición tal como ha llegado (quita los datos personales que no hagan falta):
+[PEGA AQUÍ LA PETICIÓN]
+
+Disponibilidad de esas fechas:
+[PEGA AQUÍ]
+
+Quiero:
+1. Un resumen de lo que piden en dos líneas.
+2. La propuesta: habitaciones y menú con su precio, cada línea con la cuenta a la vista (personas por precio), el total y el depósito para confirmar según mis condiciones.
+3. Las preguntas que faltan por hacer antes de cerrar: niños, alergias, horarios, montaje.
+4. El correo para mandar la propuesta, con el tono de la ficha.
+5. La ficha interna para cocina y pisos con fechas, horas, cubiertos y habitaciones.
+
+Usa solo los precios de la ficha. Si la petición pide algo que no tiene precio en la ficha, márcalo como «a confirmar».
+
+Escribe en frases cortas, como se habla en un hotel. No inventes nada que no esté en lo que te paso ni en la ficha: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> la petición de una boda para el sábado 12 de junio, con 120 invitados y 30 habitaciones dobles para una noche.</p><div class="res"><b>Lo que piden</b><span>Boda el sábado 12 de junio, 120 invitados y 30 dobles para la noche del sábado.</span><span class="sp"></span><b>Propuesta</b><span>Banquete, menú Mediterráneo: 120 × 85 € = 10.200 €</span><span>Habitaciones: 30 dobles × 120 € con desayuno = 3.600 €</span><span>Total: 13.800 €, IVA incluido</span><span>Depósito para confirmar (30 %): 4.140 €</span><span class="sp"></span><b>Falta preguntar</b><span>Cuántos niños hay y qué menús especiales hacen falta.</span><span>Hora de la ceremonia y si se celebra en el hotel.</span><span class="sp"></span><b>Para cocina</b><span>120 cubiertos el sábado 12 a las 14:00. Alergias, a confirmar 10 días antes.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que todos los precios salen de tu ficha y las cuentas dan</li><li>Que las fechas y las habitaciones están libres de verdad</li><li>Que las condiciones de cancelación son las tuyas</li></ul><div class="acc"><button class="hecho" type="button" data-m="a5">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-a6" data-m="a6" style="--c:#D64F84">
+      <summary><span class="num">06</span><span class="tit"><b>Averías</b><span class="chips"><span>Mantenimiento</span><span>Por urgencia</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Ordenar los avisos del día para que lo urgente se haga primero, y que ninguna habitación con llegada se quede sin arreglar mientras el técnico cambia una bombilla del pasillo.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Los avisos del día tal como llegan: libro de averías, WhatsApp, notas de pisos</li><li>Las habitaciones ocupadas y las llegadas de hoy</li><li>Los técnicos que hay hoy y su horario</li></ul><h4>Lo que te devuelve</h4><p class="dev">La lista de averías ordenada por urgencia, con quién la hace y antes de qué hora, las habitaciones que hay que bloquear y las que se repiten.</p><h4>El prompt</h4><p class="nota">Ábrelo en un chat nuevo dentro de tu proyecto, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>06 · Averías</span><button class="copy" type="button" data-t="p-a6">Copiar</button></div><pre id="p-a6">Actúa como jefe de mantenimiento con 20 años en hoteles de 5 estrellas, que ordena el parte del día para que lo urgente se haga primero. Trabajas con el nivel de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+Avisos del día tal como han llegado:
+[PEGA AQUÍ LOS AVISOS]
+
+Habitaciones ocupadas y llegadas de hoy:
+[PEGA AQUÍ]
+
+Técnicos de hoy y su horario:
+[PEGA AQUÍ]
+
+Quiero:
+1. Los avisos ordenados en cuatro niveles. Ahora mismo: agua, luz, gas o seguridad. Antes de las 15:00: habitación ocupada o con llegada hoy. Hoy: zonas comunes a la vista del huésped. Puede esperar: lo demás.
+2. Para cada aviso, quién lo hace y antes de qué hora, con los técnicos que hay hoy.
+3. Las habitaciones que hay que bloquear si no se arreglan a tiempo, y el aviso para recepción.
+4. Lo que hay que pedir a un proveedor.
+5. Las averías que se repiten, si te paso avisos de otros días.
+
+Escribe en frases cortas, como se habla en un hotel. No inventes nada que no esté en lo que te paso ni en la ficha: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> 9 avisos del día: el aire de la 214, una fuga en el baño de la 109, la cisterna de la 305, una bombilla del pasillo 2, la puerta del parking y 4 de pintura y silicona.</p><div class="res"><b>Ahora mismo</b><span>109, fuga en el baño: cortar el agua y revisarla antes de las 10:00. Está ocupada.</span><span class="sp"></span><b>Antes de las 15:00</b><span>214, el aire no enfría: tiene llegada a las 17:00. Si no queda arreglado, bloquearla y avisar a recepción.</span><span>305, la cisterna no para de cargar: está ocupada.</span><span class="sp"></span><b>Hoy</b><span>Bombilla del pasillo 2 y ruido en la puerta del parking.</span><span class="sp"></span><b>Puede esperar</b><span>Los 4 avisos de pintura y silicona, juntos el martes.</span><span class="sp"></span><b>Se repite</b><span>Es la tercera vez este mes que falla el aire de la 214: pedir que lo revise el técnico del equipo.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que no se ha quedado ningún aviso fuera de la lista</li><li>Que las habitaciones con llegada hoy están en el nivel que les toca</li><li>Que recepción sabe qué habitaciones pueden quedar bloqueadas</li></ul><div class="acc"><button class="hecho" type="button" data-m="a6">Marcar como hecho</button></div></div>
+    </details></div></section><section class="fase" id="l-3" style="--c:#6F5AE0"><div class="fcab"><i>III</i><div><p class="eyebrow">Asistentes 07-08</p><h2>A final de mes</h2></div></div><p class="h2sub">El cierre que te come los primeros días del mes: el informe con sus números explicados y la reunión con la propiedad preparada antes de entrar.</p><div class="error"><b>El error que debes evitar</b><span>Mandar a la propiedad las cifras sin explicar de dónde sale la diferencia. Si no lo explicas tú en el informe, te lo preguntan en la reunión y lo contestas de memoria.</span></div><div class="mods">
+    <details class="mod" id="m-a7" data-m="a7" style="--c:#6F5AE0">
+      <summary><span class="num">07</span><span class="tit"><b>Informe del mes</b><span class="chips"><span>Cierre de mes</span><span>Para la propiedad</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Tener el informe del mes en una página, con cada cifra comparada con el presupuesto y con el año pasado, y explicado de dónde sale cada diferencia.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Los totales del mes: habitaciones disponibles y vendidas, ingresos de habitaciones, restaurante, bar y otros</li><li>El presupuesto del mes y el mismo mes del año pasado</li><li>Lo que pasó en el mes: obras, grupos, eventos de la zona</li></ul><h4>Lo que te devuelve</h4><p class="dev">El informe en una página: ocupación, precio medio e ingreso por habitación disponible, frente a presupuesto y año pasado, y la diferencia separada en lo que viene de vender más noches y lo que viene del precio.</p><h4>El prompt</h4><p class="nota">Ábrelo en un chat nuevo dentro de tu proyecto, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>07 · Informe del mes</span><button class="copy" type="button" data-t="p-a7">Copiar</button></div><pre id="p-a7">Actúa como el controller de un hotel de 5 estrellas, que prepara el cierre de mes para el director en lenguaje claro. Trabajas con el nivel de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+Totales del mes:
+[PEGA AQUÍ: habitaciones disponibles, noches vendidas, ingresos de habitaciones, restaurante, bar y otros]
+
+Presupuesto del mes y mismo mes del año pasado:
+[PEGA AQUÍ]
+
+Lo que pasó en el mes:
+[PEGA AQUÍ]
+
+Quiero:
+1. Una línea con cómo ha ido el mes.
+2. Las cifras: ocupación, precio medio, ingreso por habitación disponible e ingresos por departamento, cada una frente al presupuesto y al año pasado. Con la cuenta a la vista.
+3. De dónde sale la diferencia con el año pasado, separando lo que viene de vender más o menos noches y lo que viene del precio. Las dos partes tienen que sumar la diferencia total.
+4. Lo que ha ido bien y lo que no, con el motivo, usando lo que pasó en el mes.
+5. Qué haría el mes que viene.
+
+Comprueba cada operación antes de escribirla. Si un número no cuadra con otro, dímelo en vez de redondearlo.
+
+Escribe en frases cortas, como se habla en un hotel. No inventes nada que no esté en lo que te paso ni en la ficha: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> noviembre de un hotel de 80 habitaciones: 1.680 noches vendidas y 168.000 € de habitaciones. Presupuesto, 72 % de ocupación. Noviembre del año pasado, 65 % a 96 € de precio medio.</p><div class="res"><b>Noviembre en una línea</b><span>Cierra con 168.000 € en habitaciones, 18.240 € más que el año pasado.</span><span class="sp"></span><b>Las cifras</b><span>Ocupación: 70 % (1.680 de 2.400 noches). Presupuesto, 72 %. Año pasado, 65 %.</span><span>Precio medio: 100 €. Año pasado, 96 €.</span><span>Ingreso por habitación disponible: 70 €. Año pasado, 62,40 €.</span><span class="sp"></span><b>De dónde salen los 18.240 €</b><span>120 noches más que el año pasado, a 96 €: 11.520 €.</span><span>4 € más de precio medio en 1.680 noches: 6.720 €.</span><span class="sp"></span><b>Frente al presupuesto</b><span>Faltan 48 noches para el 72 % (1.728). A 100 €, son 4.800 € que no entraron.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los totales que le pasas son los del cierre definitivo</li><li>Que las dos partes de la diferencia suman el total</li><li>Que lo que explica de cada cifra es lo que pasó de verdad</li></ul><div class="acc"><button class="hecho" type="button" data-m="a7">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-a8" data-m="a8" style="--c:#6F5AE0">
+      <summary><span class="num">08</span><span class="tit"><b>Reunión de propiedad</b><span class="chips"><span>Preguntas</span><span>Orden del día</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Entrar en la reunión sabiendo lo que te van a preguntar y con la respuesta y el dato preparados, en vez de enterarte en la sala.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El informe del mes (el que te da el asistente 07)</li><li>Lo que necesitas que aprueben: compras, obras, contrataciones</li></ul><h4>Lo que te devuelve</h4><p class="dev">Las 8 preguntas más probables de la propiedad con su respuesta y el dato que la sostiene, lo que falta por preparar, el orden del día y el resumen para mandar antes.</p><h4>El prompt</h4><p class="nota">Ábrelo en un chat nuevo dentro de tu proyecto, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>08 · Reunión de propiedad</span><button class="copy" type="button" data-t="p-a8">Copiar</button></div><pre id="p-a8">Actúa como el representante de la propiedad de un hotel, con años en inversión hotelera, que lee el informe del director antes de la reunión y va directo a lo que no cuadra. Trabajas con el nivel de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+En la ficha tienes quién es la propiedad, qué mira cada mes y lo que suele preguntar.
+
+Informe del mes:
+[PEGA AQUÍ EL INFORME]
+
+Lo que necesito que aprueben:
+[PEGA AQUÍ]
+
+Quiero:
+1. Las 8 preguntas que me va a hacer la propiedad, ordenadas por lo que más le va a preocupar, escritas como las diría.
+2. Para cada una, la respuesta en dos o tres líneas con el dato del informe que la sostiene.
+3. Las preguntas que hoy no puedo contestar y qué dato tengo que preparar antes.
+4. El orden del día en 5 puntos, con la decisión que pido al final.
+5. Un resumen de 5 líneas para mandar a la propiedad el día antes.
+
+Escribe en frases cortas, como se habla en un hotel. No inventes nada que no esté en lo que te paso ni en la ficha: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> el informe de noviembre del asistente 07 y que queremos que aprueben el cambio de camas de la segunda planta.</p><div class="res"><b>Lo primero que te van a preguntar</b><span>«Si hemos subido el precio, ¿por qué no llegamos al presupuesto?»</span><span>Respuesta: faltaron 48 noches para el 72 %, unos 4.800 €. Frente al año pasado vamos 5 puntos por encima en ocupación y 4 € en precio.</span><span class="sp"></span><b>La que hoy no puedes contestar</b><span>«¿Cuánto cuestan las camas y en cuánto tiempo se recuperan?»</span><span>Falta el dato: pide 2 presupuestos antes de la reunión.</span><span class="sp"></span><b>La decisión que pides</b><span>Aprobar el cambio de camas de la segunda planta, con los 2 presupuestos delante.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que cada respuesta usa un dato que está en el informe</li><li>Que tienes preparado lo que te marca como pendiente</li><li>Que el resumen previo no adelanta nada que quieras contar en persona</li></ul><div class="acc"><button class="hecho" type="button" data-m="a8">Marcar como hecho</button></div></div>
+    </details></div></section>
+
+<section class="cta" id="diagnostico">
+  <h2>El paso siguiente: que trabajen solos</h2>
+  <p>Con este motor cada tarea la lanzas tú cuando la necesitas. El paso siguiente es que te llegue preparada a su hora, el repaso de llegadas antes de las 8 y el informe el día 1, y aprender a dejarlo automatizado tú. En una llamada corta vemos qué parte te quita más horas y por cuál empezaría yo.</p>
+  <a class="btn" href="/analisis?desde=motor">Quiero que analicéis mi caso</a>
+</section>
+<footer>Héctor García · verticeqr.com<br>Claude es una marca de Anthropic. Este recurso es independiente de Anthropic.</footer>
+</div>
+<script>
+(function () {
+  var CLAVE = 'motor-hechos', hechos = {};
+  try { hechos = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch (err) { hechos = {}; }
+  var ids = [].map.call(document.querySelectorAll('.mod'), function (m) { return m.dataset.m; });
+  var N = ids.length;
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(hechos)); } catch (err) {} }
+  function pintar() {
+    var n = 0;
+    ids.forEach(function (id) {
+      var h = !!hechos[id]; if (h) n++;
+      var mod = document.getElementById('m-' + id); mod.classList.toggle('done', h);
+      mod.querySelector('.hecho').textContent = h ? 'Hecho · desmarcar' : 'Marcar como hecho';
+      document.querySelectorAll('[data-ir="' + id + '"]').forEach(function (a) { a.classList.toggle('done', h); });
+    });
+    var c = document.getElementById('cuenta'); if (c) c.textContent = n + ' de ' + N + ' hechos';
+    var b = document.getElementById('barra'); if (b) b.style.width = (n / N * 100) + '%';
+  }
+  function abrir(id) {
+    var mod = document.getElementById('m-' + id); if (!mod) return;
+    mod.open = true;
+    setTimeout(function () { mod.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+  }
+  document.querySelectorAll('[data-ir]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault(); abrir(a.dataset.ir);
+      try { history.replaceState(null, '', '#m-' + a.dataset.ir); } catch (err) {}
+    });
+  });
+  document.querySelectorAll('.hecho').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.dataset.m; if (hechos[id]) delete hechos[id]; else hechos[id] = 1; guardar(); pintar();
+    });
+  });
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.dataset.t), t = el.innerText;
+      var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1600); };
+      var sel = function () { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Seleccionado'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, sel); else sel();
+    });
+  });
+  var m = location.hash.match(/^#m-([a-z0-9-]+)$/); if (m) abrir(m[1]);
+  pintar();
+})();
+
+</script>
+</body></html>

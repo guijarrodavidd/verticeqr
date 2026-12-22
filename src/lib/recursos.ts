@@ -543,6 +543,22 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir las 48 piezas",
   },
   {
+    slug: "motor",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "El motor completo de tu hotel con Claude",
+    subtitulo:
+      "Una ficha con tu equipo, tus tarifas y tu forma de hablar, y 8 asistentes de Claude que trabajan con ella, de las llegadas de primera hora a la reunión con la propiedad. Cada uno con su prompt y un ejemplo ya hecho.",
+    incluye: [
+      "La ficha de tu hotel, que se rellena una vez y la leen todos los asistentes",
+      "8 asistentes: llegadas, cuadrante, bajas, reseñas, grupos, averías, informe del mes y reunión de propiedad",
+      "El prompt de cada uno, listo para copiar en Claude, con un ejemplo ya hecho",
+      "Lo que tienes que revisar tú antes de mandarlo",
+    ],
+    destino: "/motor",
+    cta: "Abrir el motor",
+  },
+  {
     slug: "reservas",
     marca: "hector",
     etiqueta: "Recurso gratuito",

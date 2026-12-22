@@ -62,6 +62,8 @@ const nextConfig: NextConfig = {
       { source: "/todo", destination: "/todo/index.html" },
       // Recurso del post RESERVAS (21-dic-2026): el equipo de IA de un 5 estrellas para llenar tu hotel, 108 asistentes en 12 departamentos.
       { source: "/reservas", destination: "/reservas/index.html" },
+      // Recurso MOTOR (post del motor completo, 22-dic-2026)
+      { source: "/motor", destination: "/motor/index.html" },
       { source: "/despacho", destination: "/despacho/index.html" },
       { source: "/informe", destination: "/informe/index.html" },
       // Recurso del post CURSO (18-nov-2026): el curso de Claude, 8 líneas y 40 módulos. Abierto, sin formulario.
