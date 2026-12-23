@@ -543,6 +543,22 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir las 48 piezas",
   },
   {
+    slug: "clientes",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "Encuentra y cierra más reservas para tu hotel con Claude",
+    subtitulo:
+      "Un agente comercial que instalas en tu Claude y conectas a tu correo. Le escribes «Haz la ronda» y sus 8 agentes buscan eventos y empresas de tu zona, rescatan las consultas sin cerrar, escriben la propuesta y preparan el seguimiento. Nada sale sin tu ok.",
+    incluye: [
+      "La ficha comercial de tu hotel, que se rellena una vez",
+      "Las instrucciones del agente para instalarlo en tu Claude, con búsqueda web, Gmail y Notion o Drive",
+      "8 agentes: rastreador, consultas, propuesta, precio, corrector, seguimiento, empresas e informe, cada uno con un ejemplo hecho",
+      "Las órdenes para usarlo y lo que tienes que revisar tú antes de mandar nada",
+    ],
+    destino: "/clientes",
+    cta: "Abrir el agente",
+  },
+  {
     slug: "motor",
     marca: "hector",
     etiqueta: "Recurso gratuito",

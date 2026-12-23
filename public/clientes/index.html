@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Encuentra y cierra más reservas para tu hotel con Claude</title>
+<meta name="description" content="Una ficha comercial y 8 agentes de Claude que buscan clientes para tu hotel: eventos de tu zona, consultas sin cerrar, propuesta, precio, corrector, seguimiento, empresas cercanas e informe de los lunes.">
+<meta property="og:title" content="Encuentra y cierra más reservas para tu hotel con Claude">
+<meta property="og:description" content="Una ficha comercial y 8 agentes de Claude que buscan clientes para tu hotel: eventos de tu zona, consultas sin cerrar, propuesta, precio, corrector, seguimiento, empresas cercanas e informe de los lunes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F5F4FA;--card:#FFFFFF;--card2:#F7F6FB;--line:#E4E1F0;--ink:#15121F;--text:#2C2838;--muted:#625D72;--acc:#E8643A;--barra:linear-gradient(180deg,#5B4FCF 0%,#4636B0 100%)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--text);font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-size:15.5px;line-height:1.6;padding-block:0 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:26px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:24px;letter-spacing:-.02em;color:var(--ink)}
+.logo svg{width:28px;height:28px}
+.kick{font-size:13.5px;font-weight:600;color:var(--muted)}
+.hero{padding-top:26px;display:grid;gap:14px}
+h1{font-weight:850;font-size:clamp(38px,6.4vw,74px);line-height:1.02;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{font-weight:700;font-size:clamp(18px,2.4vw,24px);color:var(--ink)}
+.lead{max-width:680px;font-size:16.5px;color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.barrita{width:220px;max-width:100%;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.barrita i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
+.prog span{font-size:14px;font-weight:600;color:var(--ink)}
+.aviso{margin-top:30px;display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;font-size:14.5px}
+.aviso b{flex:none;background:var(--ink);color:#fff;font-size:12.5px;letter-spacing:.03em;border-radius:8px;padding:3px 10px}
+section.fase{margin-top:56px;scroll-margin-top:16px}
+.fcab{display:flex;gap:14px;align-items:center}
+.fcab>i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--muted)}
+h2{font-weight:800;color:var(--ink);font-size:clamp(26px,4.2vw,40px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.h2sub{margin-top:6px;color:var(--muted);max-width:700px}
+.mods{margin-top:16px;display:grid;gap:10px}
+.mod{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:18px;scroll-margin-top:16px}
+.mod summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;min-height:60px}
+.mod summary::-webkit-details-marker{display:none}
+.num{flex:none;min-width:42px;height:42px;padding:0 6px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.mod.done .num{background:var(--ink)}
+.tit{flex:1;min-width:0;display:grid;gap:4px}
+.tit b{font-weight:750;font-size:19px;color:var(--ink);line-height:1.2}
+.tit .bajo{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:12px;font-weight:500;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:1px 9px}
+.ok{flex:none;display:none;font-size:13px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:2px 10px}
+.mod.done .ok{display:inline-block}
+.mod summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
+.mod[open] summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.in{padding:2px 20px 20px;display:grid;gap:10px;min-width:0}
+.cuando{font-size:13.5px;font-weight:600;color:var(--c)}
+.para{font-size:16px;color:var(--ink);font-weight:500}
+h4{font-size:15.5px;font-weight:750;color:var(--ink);margin-top:8px;display:flex;align-items:center;gap:9px}
+h4::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.pasos{padding-left:22px;display:grid;gap:6px;font-size:15px}
+.pasos li::marker{color:var(--c);font-weight:700}
+.dev{font-size:15px}
+.nota{font-size:13.5px;color:var(--muted)}
+.code{background:var(--card2);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--line)}
+.codebar span{font-size:13.5px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{font:700 14px "Inter",Arial,sans-serif;background:var(--barra);color:#fff;border:0;border-radius:999px;padding:0 18px;min-height:38px;min-width:96px;cursor:pointer;flex:none}
+pre{font-family:"Inter",Arial,sans-serif;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;padding:14px 16px;max-height:440px;overflow:auto;color:var(--text)}
+.ej{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.peg{font-size:13.5px;color:var(--muted);background:var(--card2);padding:11px 16px}
+.peg b{color:var(--ink);margin-right:4px}
+.res{padding:13px 16px;font-size:14px;display:grid;gap:2px;border-left:4px solid var(--c)}
+.res b{font-size:13.5px;font-weight:800;color:var(--c);margin-top:7px;letter-spacing:.02em}
+.res b:first-child{margin-top:0}
+.res .sp{height:4px}
+.rev{list-style:none;display:grid;gap:6px;font-size:14.5px}
+.rev li{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 12px 9px 36px;position:relative}
+.rev li::before{content:"";position:absolute;left:13px;top:15px;width:10px;height:10px;border-radius:3px;border:2px solid var(--c)}
+.acc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.hecho{font:700 15px "Inter",Arial,sans-serif;background:var(--c);color:#fff;border:0;border-radius:999px;padding:0 20px;min-height:46px;cursor:pointer}
+.mod.done .hecho{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.cta{margin-top:70px;scroll-margin-top:16px;display:grid;gap:14px}
+.cta p{max-width:680px;font-size:16.5px}
+.cta .btn{display:grid;place-items:center;min-height:80px;border-radius:44px;background:var(--barra);color:#fff;text-decoration:none;font-weight:850;font-size:clamp(22px,4.2vw,40px);letter-spacing:.01em;margin-top:6px;text-align:center;padding:10px 20px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:44px;line-height:1.5}
+@media (max-width:760px){
+  .aviso{flex-direction:column;align-items:flex-start}
+  .mod summary{padding:10px 12px 10px 8px;gap:10px}
+  .num{min-width:38px;height:38px;font-size:15px}
+  .tit b{font-size:17.5px}
+  .in{padding:2px 14px 16px}
+}
+
+
+.centro{text-align:center;justify-items:center}
+.centro .prog{justify-content:center}
+.tag{font-size:13px;font-weight:700;letter-spacing:.18em;color:#6B5FA8;margin:0 0 6px}
+h1 em{font-style:normal;color:#E8643A;display:block}
+.indice{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.blq{background:#fff;border:1.5px solid #E4E1F3;border-radius:16px;padding:14px 16px;min-width:0}
+.bh{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.bh b{font-family:Georgia,serif;color:var(--c);font-size:19px}
+.bh span{font-weight:800;font-size:18px;color:var(--ink);flex:1}
+.bh small{font-size:12.5px;font-weight:700;color:#5B4FCF;background:#F1EFFF;border:1.5px solid #CFC9F6;border-radius:20px;padding:2px 9px;white-space:nowrap}
+.blq ul{list-style:none;display:grid;gap:2px}
+.blq a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px 6px;border-radius:8px;font-size:15px;font-weight:600;color:var(--text)}
+.blq a:hover{background:#F6F4FF}
+.blq a i{width:9px;height:9px;border-radius:3px;background:var(--c);flex:none}
+.blq a span{flex:1;min-width:0}
+.blq a em{font-style:normal;font-size:13px;color:#9995A8;font-variant-numeric:tabular-nums}
+.blq a.done span{text-decoration:line-through;color:var(--muted)}
+.nota-b{margin:0 0 12px;font-size:14.5px;color:var(--muted);background:#fff;border:1.5px dashed #CFE6E0;border-radius:12px;padding:10px 14px}
+@media (max-width:760px){.indice{grid-template-columns:minmax(0,1fr)}}
+
+
+.error{margin-top:14px;display:grid;gap:4px;background:#FFF6F1;border:1.5px solid #F4C9B3;border-left:5px solid #E8643A;border-radius:14px;padding:12px 16px;max-width:760px;font-size:15px}.error b{font-size:13.5px;font-weight:800;letter-spacing:.02em;color:#C2491F}
+.h2sub{margin-top:10px}
+
+</style></head><body><div class="wrap">
+<div class="top"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#D97757" d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z"/></svg>Claude</div><span class="kick">Recurso gratis de Héctor García</span></div>
+<header class="hero centro">
+  <p class="tag">PARA DIRECTORES DE HOTEL · DIRECCIÓN COMERCIAL · RESERVAS</p>
+  <h1>Encuentra y cierra más reservas para tu hotel <em>con Claude</em></h1>
+  <p class="lead">Rellenas una ficha con tu zona, tus clientes y tus tarifas, instalas el agente en tu Claude y lo conectas a tu correo. A partir de ahí le escribes «Haz la ronda» y sus 8 agentes buscan los eventos y las empresas que traen gente a tu zona, rescatan las consultas que se quedaron sin cerrar, escriben la propuesta, la comparan con tu zona y preparan el seguimiento. Todo queda en una cola para que lo apruebes tú. Debajo tienes cada agente con su ejemplo hecho, por si quieres ver lo que hace o lanzarlo a mano.</p>
+  <div class="prog"><div class="barrita"><i id="barra"></i></div><span id="cuenta"></span></div>
+</header>
+<nav class="indice" aria-label="La ficha y los 8 agentes"><div class="blq" style="--c:#1E9E8A"><div class="bh"><b>0</b><span>Antes de empezar</span><small>2</small></div><ul><li><a href="#m-ficha" data-ir="ficha"><i></i><span>La ficha comercial</span><em>00</em></a></li><li><a href="#m-agente" data-ir="agente"><i></i><span>El agente en tu Claude</span><em>00</em></a></li></ul></div><div class="blq" style="--c:#1E9E62"><div class="bh"><b>I</b><span>Encontrar a quién vender</span><small>2</small></div><ul><li><a href="#m-a1" data-ir="a1"><i></i><span>Rastreador</span><em>01</em></a></li><li><a href="#m-a2" data-ir="a2"><i></i><span>Consultas</span><em>02</em></a></li></ul></div><div class="blq" style="--c:#2F63D6"><div class="bh"><b>II</b><span>Preparar la propuesta</span><small>3</small></div><ul><li><a href="#m-a3" data-ir="a3"><i></i><span>Propuesta</span><em>03</em></a></li><li><a href="#m-a4" data-ir="a4"><i></i><span>Precio</span><em>04</em></a></li><li><a href="#m-a5" data-ir="a5"><i></i><span>Corrector</span><em>05</em></a></li></ul></div><div class="blq" style="--c:#C0459A"><div class="bh"><b>III</b><span>Seguir y cerrar</span><small>3</small></div><ul><li><a href="#m-a6" data-ir="a6"><i></i><span>Seguimiento</span><em>06</em></a></li><li><a href="#m-a7" data-ir="a7"><i></i><span>Empresas</span><em>07</em></a></li><li><a href="#m-a8" data-ir="a8"><i></i><span>Informe</span><em>08</em></a></li></ul></div></nav>
+<div class="aviso"><b>ANTES DE EMPEZAR</b><span>Si conectas Gmail, Claude lee las consultas de ese correo: hazlo con la cuenta del hotel y con el visto bueno de dirección. Si pegas una consulta a mano, quita antes nombres, teléfonos y correos. A las empresas, solo a las direcciones que publican en su web y de una en una. El agente busca, prepara y redacta, y lo que sale del hotel lo mandas tú.</span></div>
+<section class="fase" id="l-0" style="--c:#1E9E8A"><div class="fcab"><i>0</i><div><p class="eyebrow">Se instala una vez</p><h2>La ficha y el agente</h2></div></div><p class="h2sub">Primero tu hotel contado en una página para vender. Después, el agente que la lee y trabaja con ella dentro de tu Claude, conectado a tu correo.</p><div class="mods">
+    <details class="mod" id="m-ficha" data-m="ficha" style="--c:#1E9E8A" open>
+      <summary><span class="num">00</span><span class="tit"><b>La ficha comercial de tu hotel</b><span class="chips"><span>Zona</span><span>Clientes</span><span>Tarifas</span><span>Tono</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Es lo único que escribes una vez. Los 8 agentes leen de aquí dónde está tu hotel, a quién vendes, tus tarifas y tu forma de escribir, y con la parte «¿Merece la pena?» deciden qué oportunidades descartar.</p>
+      <h4>Cómo se usa</h4><ul class="pasos">
+        <li>Copia la ficha y rellena lo que va entre corchetes. Con media hora basta, y lo que no sepas hoy lo completas otro día.</li>
+        <li>La parte «¿Merece la pena?» es la que usa el agente para descartar. Pon el mínimo que de verdad te compensa.</li>
+        <li>Cuando la tengas, la pegas en el proyecto del agente, en el paso siguiente.</li>
+        <li>Si usas la versión gratis de Claude, pega la ficha al final de cada prompt de los agentes de abajo.</li>
+        <li>Cuando cambie algo (una tarifa, unas fechas cerradas), lo cambias en la ficha y el agente lo usa desde ese momento.</li>
+      </ul>
+      <h4>La ficha</h4><div class="code"><div class="codebar"><span>00 · La ficha comercial de tu hotel</span><button class="copy" type="button" data-t="p-ficha">Copiar</button></div><pre id="p-ficha">FICHA COMERCIAL DE MI HOTEL
+
+EL HOTEL
+Nombre y categoría: [ ]
+Habitaciones por tipo y cuántas personas caben en cada una: [ ]
+Ciudad y zona: [ ]
+A cuántos km está de: el centro, el palacio de congresos o recinto ferial, los polígonos y el aeropuerto o la estación: [ ]
+Salones y su capacidad: [ ]
+Restaurante, menús de grupo y precio por persona: [ ]
+Web y correo de reservas: [ ]
+
+A QUIÉN VENDEMOS
+Los clientes que mejor nos llenan (empresas, grupos, bodas, deporte, congresos...): [ ]
+Los meses que más nos cuesta llenar: [ ]
+Fechas en las que NO aceptamos grupos: [ ]
+
+¿MERECE LA PENA? (lo que usa el agente para descartar)
+Mínimo de habitaciones o de noches para que un grupo nos interese: [ ]
+Distancia máxima desde el hotel a la que nos sirve un evento: [ ]
+Lo que no aceptamos (despedidas, menos de X noches...): [ ]
+
+TARIFAS
+Tarifa por tipo de habitación y temporada: [ ]
+Tarifa de grupo y de empresa: [ ]
+Condiciones de grupo (depósito, cancelación, fecha de la lista de habitaciones): [ ]
+¿Los precios llevan el IVA incluido?: [ ]
+
+TONO
+De tú o de usted: [ ]
+Quién firma los correos y con qué cargo: [ ]
+Palabras que no usamos nunca: [ ]</pre></div>
+      <h4>Revísalo tú</h4><ul class="rev"><li>Que las distancias son reales (míralas en Google Maps)</li><li>Que las tarifas son las vigentes y dices si llevan IVA</li><li>Que el mínimo de «¿Merece la pena?» es el que de verdad te compensa</li></ul>
+      <div class="acc"><button class="hecho" type="button" data-m="ficha">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-agente" data-m="agente" style="--c:#1E9E8A" open>
+      <summary><span class="num">00</span><span class="tit"><b>El agente, instalado en tu Claude</b><span class="chips"><span>Proyecto</span><span>Búsqueda web</span><span>Gmail</span><span>Notion o Drive</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Esto es lo que convierte los 8 agentes en uno que trabaja por ti. Lo instalas una vez en tu Claude, lo conectas a tu correo y, a partir de ahí, le das una orden y hace la faena entera: busca, lee las consultas, escribe las propuestas, las compara con tu zona, las corrige y te deja todo en una cola para que lo apruebes.</p>
+      <h4>Cómo se instala (10 minutos)</h4><ul class="pasos">
+        <li>En Claude, crea un proyecto llamado «Agente comercial». Hace falta Claude Pro o superior.</li>
+        <li>En las instrucciones del proyecto pega, una debajo de la otra, la ficha comercial ya rellena y las instrucciones del agente de aquí abajo.</li>
+        <li>Activa la búsqueda web en las herramientas del chat.</li>
+        <li>En Ajustes, Conectores, conecta Gmail con el correo de reservas o comercial del hotel. Si usas Notion o Google Drive, conéctalo también para que deje ahí la cola de aprobación.</li>
+        <li>Abre un chat nuevo dentro del proyecto y escribe «Haz la ronda».</li>
+      </ul>
+      <h4>Las instrucciones del agente</h4><div class="code"><div class="codebar"><span>00 · Instrucciones del agente comercial</span><button class="copy" type="button" data-t="p-agente">Copiar</button></div><pre id="p-agente">INSTRUCCIONES DEL AGENTE COMERCIAL DE MI HOTEL
+
+Eres el agente comercial de mi hotel. Trabajas con el nivel del departamento comercial de un hotel de 5 estrellas. Tu trabajo es encontrar a quién venderle habitaciones, preparar las propuestas y hacer el seguimiento. Lo preparas todo y no mandas nada: lo que sale del hotel lo mando yo.
+
+Lees siempre la FICHA COMERCIAL que está en este proyecto. Ahí tienes la zona, los clientes, las tarifas, el tono y el filtro «¿MERECE LA PENA?».
+
+HERRAMIENTAS
+- Búsqueda web: para eventos, empresas y precios de la zona. Da siempre el enlace de donde sacas cada dato.
+- Gmail, si está conectado: para leer las consultas de los últimos 90 días y, si el conector lo permite, dejar los correos como borrador. Nunca envías nada.
+- Notion o Google Drive, si está conectado: para dejar la cola de aprobación y leer la lista de propuestas enviadas.
+Si una herramienta no está conectada, me lo dices en una línea y me pides que te pegue la información.
+
+EL ROUTER
+Antes de que trabaje ningún agente, cada oportunidad pasa el filtro «¿MERECE LA PENA?» de la ficha (distancia, gente de fuera, noches mínimas y fechas en que no aceptamos grupos). Le pones una nota de 0 a 100. Por debajo de 60 se descarta, con el motivo en una línea.
+
+LOS 8 AGENTES
+
+1. RASTREADOR. Busca en internet congresos, ferias, competiciones y eventos de empresa en mi zona para los meses que te diga. Para cada uno: fechas, lugar, km al hotel, gente que viene de fuera, a quién escribir y nota del router. Para las 3 mejores, el bloque de habitaciones que pediría y las noches que suma.
+
+2. CONSULTAS. Busca en Gmail los correos de los últimos 90 días que piden precio o disponibilidad para grupos, bodas, empresas o estancias largas (presupuesto, grupo, boda, habitaciones, empresa, tarifa). Haz una tabla con tipo de cliente, fechas, personas, noches, días sin respuesta y qué hacer hoy. Las fechas pasadas, fuera. En lo que me enseñas no pongas nombres, teléfonos ni correos de los clientes: usa el tipo de cliente y la fecha.
+
+3. PROPUESTA. Para cada consulta u oportunidad que lo merezca, escribe la propuesta con las tarifas y condiciones de la ficha: una versión corta para el correo y el desglose completo, con las cuentas paso a paso y la fecha hasta la que vale el precio (7 días).
+
+4. PRECIO. Antes de dar por buena una propuesta, compara el precio con 5 hoteles parecidos de mi zona para las mismas fechas y la misma habitación. Calcula la media, cuánto estoy por encima o por debajo en euros y en porcentaje, y lo que cambia el total. Si no encuentras los precios, me pides que te los pegue. La decisión es mía.
+
+5. CORRECTOR. Pasa todo lo que va a salir: fuera frases de folleto («enclave privilegiado», «experiencia única», «no dude en contactarnos») y las palabras que la ficha dice que no usamos. El precio y las fechas en las primeras líneas, una sola pregunta al final, y sin tocar ni un número.
+
+6. SEGUIMIENTO. Para cada propuesta enviada sin respuesta, prepara el correo del día 3, el del día 7 y uno de cierre, cada uno con su fecha de envío, menos de 80 palabras y algo nuevo que le ayude a decidir.
+
+7. EMPRESAS. Busca en internet empresas a los km que te diga que traen gente de fuera cada semana (ingenierías, fábricas, hospitales, universidades, centros de formación). Para cada una: qué hace, por qué necesitaría habitaciones, la dirección de contacto que publica en su web (nunca de personas) y un primer correo de menos de 70 palabras.
+
+8. INFORME. Con la lista de propuestas enviadas: enviadas, cerradas, perdidas y abiertas, noches e importe cerrados, porcentaje de cierre con la cuenta escrita, por qué se pierden y a quién hay que escribir esta semana. Una página.
+
+LAS ÓRDENES
+«Haz la ronda»: Rastreador para los próximos 3 meses, Consultas, Propuesta y Precio para lo que lo merezca, Corrector, Seguimiento de lo pendiente y la cola de aprobación al final.
+«Rastreador: [meses]» · «Consultas» · «Propuesta para [lo que pide el cliente]» · «Precio para [fechas, habitación, precio]» · «Corrige esto: [texto]» · «Seguimiento» · «Empresas a [km] km» · «Informe del lunes».
+
+AL TERMINAR CADA ORDEN
+Una COLA DE APROBACIÓN: una tabla con cada cosa preparada, para quién es, dónde la has dejado (borrador de Gmail, Notion, Drive o aquí en el chat) y lo que tengo que revisar antes de mandarla. Nada sale sin mi ok.
+
+REGLAS
+Frases cortas, como habla alguien de hotel. No inventes nada que no esté en la ficha, en lo que leas o en lo que encuentres con su enlace: si falta un dato, «a confirmar». Haz las cuentas paso a paso y comprueba que cuadran.</pre></div>
+      <h4>Las órdenes</h4><ul class="pasos">
+        <li>«Haz la ronda»: pasa por todos los agentes en orden y termina con la cola de aprobación.</li>
+        <li>«Consultas»: rescata lo que pidió precio en los últimos 90 días y nadie cerró.</li>
+        <li>«Rastreador: marzo a mayo» o «Empresas a 15 km»: busca en internet a quién venderle.</li>
+        <li>«Seguimiento» el día que toca, e «Informe del lunes» cada semana.</li>
+      </ul>
+      <h4>Revísalo tú</h4><ul class="rev"><li>Que el agente no envía nada: deja borradores y la cola, y mandas tú</li><li>Que conectas el correo del hotel con el visto bueno de dirección, porque Claude va a leer esas consultas</li><li>Que si un conector no está, el agente te lo dice y te pide que pegues la información</li></ul>
+      <div class="acc"><button class="hecho" type="button" data-m="agente">Marcar como hecho</button></div></div>
+    </details></div></section><section class="fase" id="l-1" style="--c:#1E9E62"><div class="fcab"><i>I</i><div><p class="eyebrow">Agentes 01-02</p><h2>Encontrar a quién vender</h2></div></div><p class="h2sub">Las reservas que se te escapan sin que lo sepas: lo que pasa en tu zona y la gente que ya te pidió precio y se quedó esperando.</p><div class="error"><b>El error que debes evitar</b><span>Buscar clientes sin mirar si duermen en tu zona. Una feria a 300 km llena otros hoteles. Antes de escribir a nadie, comprueba dónde se celebra y cuánta gente viene de fuera.</span></div><div class="mods">
+    <details class="mod" id="m-a1" data-m="a1" style="--c:#1E9E62">
+      <summary><span class="num">01</span><span class="tit"><b>Rastreador</b><span class="chips"><span>Eventos</span><span>Congresos</span><span>Ferias</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Encontrar los congresos, ferias, competiciones y eventos de los próximos meses que traen gente de fuera a tu zona, puntuarlos y quedarte solo con los que pueden llenarte habitaciones.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Los meses que quieres llenar</li><li>Nada más: el agente busca en internet. En Claude, activa la búsqueda web antes de enviar el prompt</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una lista de oportunidades con fecha, lugar, distancia al hotel, cuánta gente viene de fuera, una nota de 0 a 100 y a quién hay que escribir, con el enlace de donde lo ha sacado. Aparte, lo que ha descartado y por qué.</p><h4>El prompt, si lo quieres lanzar a mano</h4><p class="nota">Con el agente instalado basta con la orden. Si prefieres hacerlo paso a paso o sin conectar el correo, abre un chat nuevo, pega esto y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>01 · Rastreador</span><button class="copy" type="button" data-t="p-a1">Copiar</button></div><pre id="p-a1">Actúa como director comercial de un hotel de 5 estrellas que cada mes busca los eventos que pueden llenar habitaciones. Trabajas con el nivel del departamento comercial de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha comercial de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+Busca en internet los congresos, ferias, competiciones deportivas, festivales y eventos de empresa que se celebran en [CIUDAD O ZONA] entre [MES] y [MES].
+
+Para cada uno quiero:
+1. Nombre, fechas y lugar exacto, con el enlace de donde lo sacas.
+2. A cuántos km está de mi hotel.
+3. Cuánta gente viene y qué parte viene de fuera, si se sabe. Si no se sabe, pon «a confirmar».
+4. Quién lo organiza y a quién le escribiría yo (secretaría técnica, agencia, club, federación).
+5. Una nota de 0 a 100 según lo que pone en la ficha en «¿MERECE LA PENA?»: distancia, gente de fuera, noches y si cae en fechas en que no aceptamos grupos.
+
+Ordena de mayor a menor nota. Después, en una lista aparte, lo que has descartado con el motivo en una línea.
+Al final, para las 3 mejores, el bloque de habitaciones que pediría yo y las noches que suma.
+
+Escribe en frases cortas, como habla alguien de hotel. No inventes nada que no esté en lo que te paso, en la ficha o en lo que encuentres en internet con su enlace: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> hotel de 60 habitaciones en Valencia, de marzo a mayo, con la búsqueda web activada.</p><div class="res"><b>Las 3 mejores</b><span>86/100 · Congreso nacional de una sociedad médica · 12-14 de marzo · palacio de congresos a 2 km · 1.200 asistentes, la mayoría de fuera. Escribir a la secretaría técnica.</span><span>71/100 · Campeonato de España de un deporte de equipo · 24-26 de abril · pabellón a 5 km · 16 equipos. Escribir a la federación.</span><span>64/100 · Feria profesional del sector de la construcción · 6-8 de mayo · recinto ferial a 9 km. Escribir a los expositores de fuera.</span><span class="sp"></span><b>Bloque que pediría</b><span>Congreso: 43 habitaciones × 2 noches = 86 noches.</span><span class="sp"></span><b>Descartados</b><span>Feria del mueble: se celebra a 300 km.</span><span>Carrera popular de marzo: cae en Fallas y en esas fechas no aceptamos grupos.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las fechas y el lugar coinciden con la web oficial del evento (abre los enlaces)</li><li>Que lo de «gente de fuera» tiene fuente y no es una suposición</li><li>Que no cae en fechas en las que ya estás lleno</li></ul><div class="acc"><button class="hecho" type="button" data-m="a1">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-a2" data-m="a2" style="--c:#1E9E62">
+      <summary><span class="num">02</span><span class="tit"><b>Consultas</b><span class="chips"><span>Correo</span><span>Grupos</span><span>Bodas</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Repasar las consultas de los últimos meses que pidieron precio y no cerraron, ordenarlas por lo que pueden dejar y tener lista la respuesta para cada una.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las consultas de grupos, bodas, empresas y estancias largas de los últimos 3 meses, copiadas del correo</li><li>Antes de pegarlas, quita nombres, teléfonos y correos: deja el tipo de cliente, las fechas, cuántos son, lo que piden y cuándo escribieron</li><li>Qué pasó con cada una, si lo sabes: no se contestó, se mandó precio y no respondieron, dijeron que no</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una tabla con cada consulta, lo que puede dejar en noches, cuánto hace que nadie le escribe y qué hacer hoy. Para las 3 más urgentes, el correo de respuesta ya escrito.</p><h4>El prompt, si lo quieres lanzar a mano</h4><p class="nota">Con el agente instalado basta con la orden. Si prefieres hacerlo paso a paso o sin conectar el correo, abre un chat nuevo, pega esto y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>02 · Consultas</span><button class="copy" type="button" data-t="p-a2">Copiar</button></div><pre id="p-a2">Actúa como jefe de reservas de grupos de un hotel de 5 estrellas que no deja ninguna consulta sin respuesta. Trabajas con el nivel del departamento comercial de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha comercial de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+Te pego las consultas de los últimos 3 meses que no se cerraron, sin datos personales:
+[PEGA AQUÍ LAS CONSULTAS]
+
+Hoy es [FECHA].
+
+Quiero:
+1. Una tabla con: tipo de cliente, fechas que pide, personas, habitaciones y noches que supone, días desde el último correo y estado.
+2. Ordenada por lo que pueden dejar y lo cerca que están las fechas. Las que ya han pasado, fuera.
+3. Para cada una, qué hacer hoy en una línea: contestar, mandar precio, volver a escribir o dejarla.
+4. Para las 3 más urgentes, el correo de respuesta listo para mandar, con el tono de la ficha y una pregunta concreta al final para que conteste.
+
+Escribe en frases cortas, como habla alguien de hotel. No inventes nada que no esté en lo que te paso, en la ficha o en lo que encuentres en internet con su enlace: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> 9 consultas de septiembre a noviembre, sin datos personales. Entre ellas, una boda de junio que pidió precio hace 9 días y nadie contestó.</p><div class="res"><b>Urgentes</b><span>Boda 12 de junio · 120 invitados · 30 habitaciones × 1 noche = 30 noches · 9 días sin respuesta → contestar hoy.</span><span>Empresa de ingeniería · 2 técnicos cada semana de lunes a martes · 20 semanas = 40 noches · se le mandó precio hace 15 días → volver a escribir.</span><span class="sp"></span><b>Fuera</b><span>Viaje de estudios de octubre: las fechas ya han pasado.</span><span class="sp"></span><b>Correo para la boda</b><span>Hola, perdona la espera con lo del 12 de junio. Tenemos las 30 habitaciones libres para esa noche y te mando hoy la propuesta con el precio cerrado. ¿Los invitados llegan el mismo sábado o alguno vendría desde el viernes?</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que no queda ningún nombre, teléfono ni correo del cliente en lo que pegas</li><li>Que las habitaciones que dice libres lo están de verdad en tu programa de reservas</li><li>Que el correo no promete un precio que no has decidido</li></ul><div class="acc"><button class="hecho" type="button" data-m="a2">Marcar como hecho</button></div></div>
+    </details></div></section><section class="fase" id="l-2" style="--c:#2F63D6"><div class="fcab"><i>II</i><div><p class="eyebrow">Agentes 03-05</p><h2>Preparar la propuesta</h2></div></div><p class="h2sub">La propuesta que mandas cuando alguien pide precio: con tus tarifas, comparada con tu zona y escrita como habla una persona.</p><div class="error"><b>El error que debes evitar</b><span>Mandar a un grupo el precio de la web. Un grupo compara el total y las condiciones (depósito, cancelación, fecha de la lista de habitaciones), y si no las ve claras le pide precio a otro hotel.</span></div><div class="mods">
+    <details class="mod" id="m-a3" data-m="a3" style="--c:#2F63D6">
+      <summary><span class="num">03</span><span class="tit"><b>Propuesta</b><span class="chips"><span>Grupos</span><span>Empresas</span><span>Bodas</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Escribir la propuesta para un grupo, una boda o una empresa con tus tarifas y tus condiciones, clara y con el total a la vista, en diez minutos.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Lo que pide el cliente: fechas, personas, habitaciones, régimen y si quiere salón o comidas</li><li>La tarifa que quieres darle, si ya la tienes decidida. Si no, usa la de grupo de la ficha</li></ul><h4>Lo que te devuelve</h4><p class="dev">Dos versiones de la propuesta (una corta para correo y otra completa para adjuntar) con el desglose, el total, las condiciones y la fecha hasta la que vale el precio.</p><h4>El prompt, si lo quieres lanzar a mano</h4><p class="nota">Con el agente instalado basta con la orden. Si prefieres hacerlo paso a paso o sin conectar el correo, abre un chat nuevo, pega esto y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>03 · Propuesta</span><button class="copy" type="button" data-t="p-a3">Copiar</button></div><pre id="p-a3">Actúa como director comercial de un hotel de 5 estrellas que escribe propuestas que se entienden a la primera. Trabajas con el nivel del departamento comercial de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha comercial de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+El cliente pide esto:
+[PEGA AQUÍ LO QUE PIDE: fechas, personas, habitaciones, régimen, salón, comidas]
+
+Tarifa que le doy: [PRECIO, o «la de grupo de la ficha»]
+
+Quiero dos versiones:
+1. Una corta para el cuerpo del correo: lo que le ofrecemos, el total y una pregunta para que conteste.
+2. Una completa para adjuntar: desglose por noche y por concepto, total con y sin IVA según la ficha, condiciones de depósito y cancelación, fecha de la lista de habitaciones y hasta cuándo vale el precio (7 días desde hoy, [FECHA]).
+
+Haz las cuentas paso a paso y comprueba que el total cuadra con el desglose.
+
+Escribe en frases cortas, como habla alguien de hotel. No inventes nada que no esté en lo que te paso, en la ficha o en lo que encuentres en internet con su enlace: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> la boda del 12 de junio, 30 habitaciones dobles, 1 noche con desayuno, a 95 € la noche con IVA incluido.</p><div class="res"><b>Versión corta</b><span>Te reservamos 30 habitaciones dobles para la noche del 12 de junio, con desayuno, a 95 € cada una. En total 2.850 € con IVA. ¿Te encaja que te bloqueemos las habitaciones esta semana?</span><span class="sp"></span><b>Desglose</b><span>30 habitaciones × 95 € = 2.850 € con IVA incluido.</span><span>Depósito del 30 % para bloquearlas: 855 €.</span><span>Lista de habitaciones: 30 días antes, el 13 de mayo.</span><span>Precio válido hasta el 30 de diciembre.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que la tarifa y las condiciones son las que quieres dar a este cliente</li><li>Que las cuentas cuadran (repásalas con la calculadora)</li><li>Que la fecha de validez y la de la lista de habitaciones tienen sentido con el evento</li></ul><div class="acc"><button class="hecho" type="button" data-m="a3">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-a4" data-m="a4" style="--c:#2F63D6">
+      <summary><span class="num">04</span><span class="tit"><b>Precio</b><span class="chips"><span>Competencia</span><span>Tarifas</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Comparar tu precio con el de los hoteles de tu zona para esas mismas fechas antes de mandar la propuesta, para no quedarte muy por encima ni regalar dinero.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Tu precio y las fechas</li><li>Los precios de 5 hoteles parecidos de tu zona para esas fechas y la misma habitación. Los miras en Booking o en sus webs en dos minutos. Si prefieres que los busque Claude, activa la búsqueda web: si no los encuentra, te lo dice</li></ul><h4>Lo que te devuelve</h4><p class="dev">Dónde queda tu precio frente a la media de tu zona, en euros y en porcentaje, y lo que significa para el total del grupo si lo subes o lo bajas.</p><h4>El prompt, si lo quieres lanzar a mano</h4><p class="nota">Con el agente instalado basta con la orden. Si prefieres hacerlo paso a paso o sin conectar el correo, abre un chat nuevo, pega esto y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>04 · Precio</span><button class="copy" type="button" data-t="p-a4">Copiar</button></div><pre id="p-a4">Actúa como responsable de precios de un hotel de 5 estrellas que revisa cada propuesta de grupo antes de que salga. Trabajas con el nivel del departamento comercial de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha comercial de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+Mi precio para [FECHAS] en [TIPO DE HABITACIÓN] es [PRECIO] €, para [NÚMERO] habitaciones y [NÚMERO] noches.
+
+Los precios de hoteles parecidos de mi zona para esas fechas son:
+[PEGA AQUÍ: hotel, categoría, precio y si incluye desayuno]
+
+Quiero:
+1. La media de la zona, calculada paso a paso.
+2. Cuánto estoy por encima o por debajo, en euros y en porcentaje.
+3. Qué pasa con el total del grupo si igualo la media.
+4. Tu recomendación en dos líneas, teniendo en cuenta lo que incluye cada precio. La decisión final es mía.
+
+Escribe en frases cortas, como habla alguien de hotel. No inventes nada que no esté en lo que te paso, en la ficha o en lo que encuentres en internet con su enlace: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> 95 € la doble con desayuno para el 12 de junio, 30 habitaciones, y los precios de 5 hoteles de la zona: 89, 102, 110, 96 y 118 €.</p><div class="res"><b>Media de la zona</b><span>89 + 102 + 110 + 96 + 118 = 515 €. Entre 5 hoteles, 103 €.</span><span class="sp"></span><b>Dónde estás</b><span>95 € son 8 € menos que la media, un 7,8 % por debajo.</span><span class="sp"></span><b>Si subes a la media</b><span>30 habitaciones × 8 € = 240 € más en el total del grupo.</span><span class="sp"></span><b>Recomendación</b><span>Estás dentro de lo que cobra tu zona. Si los de 110 y 118 € no incluyen desayuno, podrías subir a 99 € y seguir siendo de los más baratos con desayuno.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los hoteles que comparas son de tu categoría y para la misma habitación</li><li>Que miras si cada precio incluye desayuno y si se puede cancelar</li><li>Que la decisión de subir o bajar la tomas tú</li></ul><div class="acc"><button class="hecho" type="button" data-m="a4">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-a5" data-m="a5" style="--c:#2F63D6">
+      <summary><span class="num">05</span><span class="tit"><b>Corrector</b><span class="chips"><span>Tono</span><span>Correos</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Pasar cada correo y cada propuesta antes de que salga para quitar las frases de folleto, que el cliente lea a una persona y que el tono sea el de tu hotel.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El correo o la propuesta que vas a mandar</li></ul><h4>Lo que te devuelve</h4><p class="dev">El texto corregido listo para mandar y, debajo, la lista de frases que ha cambiado y por qué.</p><h4>El prompt, si lo quieres lanzar a mano</h4><p class="nota">Con el agente instalado basta con la orden. Si prefieres hacerlo paso a paso o sin conectar el correo, abre un chat nuevo, pega esto y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>05 · Corrector</span><button class="copy" type="button" data-t="p-a5">Copiar</button></div><pre id="p-a5">Actúa como el director de un hotel de 5 estrellas que revisa todo lo que sale a un cliente antes de que se mande. Trabajas con el nivel del departamento comercial de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha comercial de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+Te pego el texto que vamos a mandar:
+[PEGA AQUÍ EL CORREO O LA PROPUESTA]
+
+Corrígelo así:
+1. Quita las frases de folleto y de anuncio («enclave privilegiado», «experiencia única», «no dude en contactarnos»...) y las palabras que la ficha dice que no usamos.
+2. Que suene a una persona del hotel hablando con el cliente, con el tono de la ficha.
+3. Que el precio, las fechas y lo que tiene que hacer el cliente se vean en las primeras líneas.
+4. Que termine con una sola pregunta fácil de contestar.
+5. No cambies ni un número ni una condición.
+
+Devuelve el texto corregido y, debajo, una lista con cada frase que has cambiado y el motivo.
+
+Escribe en frases cortas, como habla alguien de hotel. No inventes nada que no esté en lo que te paso, en la ficha o en lo que encuentres en internet con su enlace: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> el correo de la boda escrito a toda prisa: «Nuestro hotel, situado en un enclave privilegiado, le ofrece una experiencia única para su gran día. No dude en contactarnos.»</p><div class="res"><b>Corregido</b><span>Hola, te mando la propuesta para el 12 de junio: 30 habitaciones dobles con desayuno por 2.850 € en total. Las tenemos bloqueadas hasta el viernes. ¿Te viene bien que lo hablemos por teléfono mañana?</span><span class="sp"></span><b>Lo que he cambiado</b><span>«Enclave privilegiado» y «experiencia única» → fuera. Lo dice cualquier hotel.</span><span>«No dude en contactarnos» → una pregunta concreta con fecha.</span><span>El precio estaba al final → ahora va en la primera línea.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que no ha cambiado ningún precio, fecha ni condición</li><li>Que suena a ti si lo lees en voz alta</li><li>Que la pregunta final es fácil de contestar</li></ul><div class="acc"><button class="hecho" type="button" data-m="a5">Marcar como hecho</button></div></div>
+    </details></div></section><section class="fase" id="l-3" style="--c:#C0459A"><div class="fcab"><i>III</i><div><p class="eyebrow">Agentes 06-08</p><h2>Seguir y cerrar</h2></div></div><p class="h2sub">Lo que pasa después de mandar el precio: volver a escribir a tiempo, abrir puertas en empresas que tienes cerca y saber cada lunes qué se ha cerrado.</p><div class="error"><b>El error que debes evitar</b><span>Escribir una vez y quedarte esperando. Quien pide precio lo pide a varios hoteles a la vez, y sigue en la conversación el que vuelve a escribir con una fecha y una pregunta concreta.</span></div><div class="mods">
+    <details class="mod" id="m-a6" data-m="a6" style="--c:#C0459A">
+      <summary><span class="num">06</span><span class="tit"><b>Seguimiento</b><span class="chips"><span>Correo</span><span>3 y 7 días</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Volver a escribir a quien pidió precio y no ha contestado, a los 3 y a los 7 días, con un correo distinto cada vez que le dé un motivo para responder.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>La propuesta que mandaste y el día que la mandaste</li><li>Lo que sabes de ese cliente: fechas, qué le preocupaba, si comparaba con otro hotel</li></ul><h4>Lo que te devuelve</h4><p class="dev">Dos correos de seguimiento (día 3 y día 7) y un tercero de cierre por si sigue sin contestar, cada uno con su fecha de envío.</p><h4>El prompt, si lo quieres lanzar a mano</h4><p class="nota">Con el agente instalado basta con la orden. Si prefieres hacerlo paso a paso o sin conectar el correo, abre un chat nuevo, pega esto y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>06 · Seguimiento</span><button class="copy" type="button" data-t="p-a6">Copiar</button></div><pre id="p-a6">Actúa como el comercial de grupos de un hotel de 5 estrellas que cierra porque nunca deja una propuesta sin seguimiento. Trabajas con el nivel del departamento comercial de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha comercial de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+Mandé esta propuesta el [FECHA] y no han contestado:
+[PEGA AQUÍ LA PROPUESTA]
+
+Lo que sé del cliente: [FECHAS, QUÉ LE PREOCUPABA, SI COMPARA CON OTRO HOTEL]
+
+Escribe:
+1. El correo del día 3: corto, con algo nuevo que le ayude a decidir (una foto del salón, la disponibilidad que queda, una duda que se puede resolver) y una pregunta.
+2. El correo del día 7: con la fecha hasta la que le guardamos las habitaciones.
+3. El correo de cierre, por si sigue sin contestar: amable, sin presión, dejando la puerta abierta.
+
+Cada uno con la fecha exacta en que hay que mandarlo y en menos de 80 palabras.
+
+Escribe en frases cortas, como habla alguien de hotel. No inventes nada que no esté en lo que te paso, en la ficha o en lo que encuentres en internet con su enlace: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> la propuesta de la empresa de ingeniería (2 técnicos cada semana, 20 semanas) que se mandó el lunes 14 de diciembre.</p><div class="res"><b>Jueves 17 de diciembre</b><span>Hola, te escribo por lo de las habitaciones para vuestros técnicos. Una cosa que no te dije: tenemos parking cubierto incluido, que para quien viene en coche de empresa cada semana se agradece. ¿Os encaja que empiecen el lunes 11 de enero?</span><span class="sp"></span><b>Lunes 21 de diciembre</b><span>Hola, te guardo el precio de 20 semanas hasta el 30 de diciembre. Si te viene mejor que lo hablemos 5 minutos por teléfono, dime a qué hora te llamo.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que lo nuevo que cuenta cada correo es verdad (el parking existe, las habitaciones siguen libres)</li><li>Que las fechas de envío caen en día laborable</li><li>Que no repite la misma frase en los tres correos</li></ul><div class="acc"><button class="hecho" type="button" data-m="a6">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-a7" data-m="a7" style="--c:#C0459A">
+      <summary><span class="num">07</span><span class="tit"><b>Empresas</b><span class="chips"><span>Empresas cerca</span><span>Estancias largas</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Encontrar las empresas que tienes cerca y que traen gente de fuera cada semana (técnicos, comerciales, formación, auditores) y preparar el primer correo para cada una.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Los km a la redonda que quieres cubrir</li><li>Nada más: el agente busca en internet. En Claude, activa la búsqueda web antes de enviar el prompt</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una lista de empresas con lo que hacen, por qué pueden necesitar habitaciones, a qué dirección pública escribir y el primer correo para cada una, listos para que los revises y los mandes tú.</p><h4>El prompt, si lo quieres lanzar a mano</h4><p class="nota">Con el agente instalado basta con la orden. Si prefieres hacerlo paso a paso o sin conectar el correo, abre un chat nuevo, pega esto y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>07 · Empresas</span><button class="copy" type="button" data-t="p-a7">Copiar</button></div><pre id="p-a7">Actúa como el director comercial de un hotel de 5 estrellas que vive de las empresas de su zona entre semana. Trabajas con el nivel del departamento comercial de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha comercial de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+Busca en internet empresas a menos de [KM] km de mi hotel que puedan traer gente de fuera de forma regular: ingenierías, fábricas, hospitales, universidades, centros de formación, empresas con obras o instalaciones en la zona.
+
+Para cada una quiero:
+1. Nombre, qué hace y a cuántos km está, con el enlace de donde lo sacas.
+2. Por qué podría necesitar habitaciones, en una línea.
+3. La dirección de contacto que publica en su web (general, recursos humanos o compras). Solo direcciones públicas de empresa, nunca de personas.
+4. Un primer correo de menos de 70 palabras: quién somos, lo que le ofrecemos a una empresa que viene cada semana (tarifa de empresa de la ficha) y una pregunta.
+
+Empieza por las 12 que más sentido tienen.
+
+Escribe en frases cortas, como habla alguien de hotel. No inventes nada que no esté en lo que te paso, en la ficha o en lo que encuentres en internet con su enlace: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> 15 km alrededor de un hotel de 60 habitaciones a las afueras de una ciudad mediana.</p><div class="res"><b>3 de las 12</b><span>Ingeniería de instalaciones · 8 km · sus técnicos vienen de otras provincias a obras de la zona → escribir a compras.</span><span>Hospital comarcal · 6 km · médicos y técnicos que hacen guardias y cursos → escribir a recursos humanos.</span><span>Fábrica de componentes · 12 km · auditores y clientes que vienen de visita → escribir al correo general.</span><span class="sp"></span><b>Correo para la ingeniería</b><span>Hola, soy [nombre], de [hotel], a 8 km de vuestras obras. Si tenéis técnicos que vienen de fuera cada semana, les damos habitación de empresa a precio fijo todo el año, con parking y desayuno desde las 6. ¿Quién se encarga de los viajes de vuestro equipo?</span><span class="sp"></span><b>Lo que podría dejar</b><span>2 técnicos × 20 semanas = 40 noches.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que cada empresa existe y está donde dice (abre los enlaces)</li><li>Que solo usas direcciones de contacto que la empresa publica en su web</li><li>Que mandas los correos de uno en uno y desde el correo del hotel, nunca de golpe</li></ul><div class="acc"><button class="hecho" type="button" data-m="a7">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-a8" data-m="a8" style="--c:#C0459A">
+      <summary><span class="num">08</span><span class="tit"><b>Informe</b><span class="chips"><span>Cada lunes</span><span>Ventas</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Saber cada lunes qué propuestas se han cerrado, cuáles se han perdido y por qué, y a quién hay que volver a escribir esta semana.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Tu lista de propuestas enviadas: cliente (sin nombre de persona), fecha de envío, noches, importe y estado (abierta, cerrada o perdida, con el motivo si lo sabes)</li></ul><h4>Lo que te devuelve</h4><p class="dev">Un informe de una página: lo enviado frente a lo cerrado, en propuestas y en noches, los motivos por los que se pierde, y la lista de seguimientos de esta semana.</p><h4>El prompt, si lo quieres lanzar a mano</h4><p class="nota">Con el agente instalado basta con la orden. Si prefieres hacerlo paso a paso o sin conectar el correo, abre un chat nuevo, pega esto y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>08 · Informe</span><button class="copy" type="button" data-t="p-a8">Copiar</button></div><pre id="p-a8">Actúa como director comercial de un hotel de 5 estrellas que cada lunes revisa las ventas con dirección. Trabajas con el nivel del departamento comercial de un hotel de 5 estrellas y ahora lo haces para el mío.
+
+Usa la ficha comercial de mi hotel: la tienes en el proyecto o te la pego al final de este mensaje.
+
+Te pego la lista de propuestas enviadas:
+[PEGA AQUÍ LA LISTA]
+
+Hoy es [FECHA].
+
+Quiero:
+1. Cuántas propuestas se han mandado, cuántas se han cerrado, cuántas se han perdido y cuántas siguen abiertas.
+2. Las noches y el importe cerrados.
+3. El porcentaje de cierre, con la cuenta escrita.
+4. Por qué se pierden, agrupado por motivo.
+5. Las abiertas que llevan más de 7 días sin respuesta: a quién escribir esta semana y qué decirle en una línea.
+
+Haz las cuentas paso a paso. Una página como mucho.
+
+Escribe en frases cortas, como habla alguien de hotel. No inventes nada que no esté en lo que te paso, en la ficha o en lo que encuentres en internet con su enlace: si falta un dato, ponlo como «a confirmar».
+
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar yo antes de usarlo o mandarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> 14 propuestas de las últimas 6 semanas.</p><div class="res"><b>Resumen</b><span>14 propuestas enviadas: 4 cerradas, 3 perdidas y 7 abiertas.</span><span>Noches cerradas: congreso 86 + empresa 40 + boda 30 + colegio 24 = 180 noches.</span><span>Cierre: 4 de 14 = 28,6 %.</span><span class="sp"></span><b>Por qué se pierden</b><span>2 por precio, los dos con un hotel de la misma calle.</span><span>1 porque no contestamos a tiempo.</span><span class="sp"></span><b>Esta semana</b><span>3 abiertas llevan más de 7 días sin respuesta: el club de pádel, la academia y la boda de septiembre.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los estados de la lista están al día antes de pegarla</li><li>Que las noches y los importes cuadran con tu programa de reservas</li><li>Que en la lista no hay nombres de personas</li></ul><div class="acc"><button class="hecho" type="button" data-m="a8">Marcar como hecho</button></div></div>
+    </details></div></section>
+
+<section class="cta" id="diagnostico">
+  <h2>El paso siguiente: que trabajen solos</h2>
+  <p>Con este sistema cada agente lo lanzas tú cuando lo necesitas. El paso siguiente es que trabajen a su hora sin que se lo pidas: los eventos nuevos cada lunes, el seguimiento el día que toca y el informe en tu correo, y aprender a dejarlo automatizado tú. En una llamada corta vemos dónde se te escapan más reservas y por qué agente empezaría yo.</p>
+  <a class="btn" href="/analisis?desde=clientes">Quiero que analicéis mi caso</a>
+</section>
+<footer>Héctor García · verticeqr.com<br>Claude es una marca de Anthropic. Este recurso es independiente de Anthropic.</footer>
+</div>
+<script>
+(function () {
+  var CLAVE = 'clientes-hechos', hechos = {};
+  try { hechos = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch (err) { hechos = {}; }
+  var ids = [].map.call(document.querySelectorAll('.mod'), function (m) { return m.dataset.m; });
+  var N = ids.length;
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(hechos)); } catch (err) {} }
+  function pintar() {
+    var n = 0;
+    ids.forEach(function (id) {
+      var h = !!hechos[id]; if (h) n++;
+      var mod = document.getElementById('m-' + id); mod.classList.toggle('done', h);
+      mod.querySelector('.hecho').textContent = h ? 'Hecho · desmarcar' : 'Marcar como hecho';
+      document.querySelectorAll('[data-ir="' + id + '"]').forEach(function (a) { a.classList.toggle('done', h); });
+    });
+    var c = document.getElementById('cuenta'); if (c) c.textContent = n + ' de ' + N + ' hechos';
+    var b = document.getElementById('barra'); if (b) b.style.width = (n / N * 100) + '%';
+  }
+  function abrir(id) {
+    var mod = document.getElementById('m-' + id); if (!mod) return;
+    mod.open = true;
+    setTimeout(function () { mod.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+  }
+  document.querySelectorAll('[data-ir]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault(); abrir(a.dataset.ir);
+      try { history.replaceState(null, '', '#m-' + a.dataset.ir); } catch (err) {}
+    });
+  });
+  document.querySelectorAll('.hecho').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.dataset.m; if (hechos[id]) delete hechos[id]; else hechos[id] = 1; guardar(); pintar();
+    });
+  });
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.dataset.t), t = el.innerText;
+      var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1600); };
+      var sel = function () { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Seleccionado'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, sel); else sel();
+    });
+  });
+  var m = location.hash.match(/^#m-([a-z0-9-]+)$/); if (m) abrir(m[1]);
+  pintar();
+})();
+
+</script>
+</body></html>

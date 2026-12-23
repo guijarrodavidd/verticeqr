@@ -64,6 +64,8 @@ const nextConfig: NextConfig = {
       { source: "/reservas", destination: "/reservas/index.html" },
       // Recurso MOTOR (post del motor completo, 22-dic-2026)
       { source: "/motor", destination: "/motor/index.html" },
+      // Recurso CLIENTES (post «Encuentra + cierra más reservas», 23-dic-2026)
+      { source: "/clientes", destination: "/clientes/index.html" },
       { source: "/despacho", destination: "/despacho/index.html" },
       { source: "/informe", destination: "/informe/index.html" },
       // Recurso del post CURSO (18-nov-2026): el curso de Claude, 8 líneas y 40 módulos. Abierto, sin formulario.
