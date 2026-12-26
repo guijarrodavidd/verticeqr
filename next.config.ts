@@ -64,6 +64,8 @@ const nextConfig: NextConfig = {
       { source: "/reservas", destination: "/reservas/index.html" },
       // Recurso MOTOR (post del motor completo, 22-dic-2026)
       { source: "/motor", destination: "/motor/index.html" },
+      // Recurso VENDER (guía de ventas y marketing, 26-dic-2026)
+      { source: "/vender", destination: "/vender/index.html" },
       // Recurso CLIENTES (post «Encuentra + cierra más reservas», 23-dic-2026)
       { source: "/clientes", destination: "/clientes/index.html" },
       { source: "/despacho", destination: "/despacho/index.html" },

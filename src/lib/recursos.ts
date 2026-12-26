@@ -559,6 +559,23 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir el agente",
   },
   {
+    // Recurso del post VENDER (26-dic-2026, clon de «La guía completa de Claude ventas y marketing»): 10 capítulos, 50 prompts, 12 plantillas.
+    slug: "vender",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "La guía completa de Claude para equipos de ventas y marketing de hotel",
+    subtitulo:
+      "10 capítulos, 50 prompts y 12 plantillas para el equipo de ventas y recepción. Cada capítulo trae el método, los prompts para copiar, un ejemplo ya hecho y el error que debes evitar.",
+    incluye: [
+      "Cómo preparar Claude para el equipo, tu cliente ideal y por qué te eligen a ti",
+      "La web y la reserva directa, grupos, empresas y eventos",
+      "Redes, correos a antiguos huéspedes y la respuesta a las pegas",
+      "Reseñas, previsión de ventas, vender más al huésped alojado y tu semana de ventas",
+    ],
+    destino: "/vender",
+    cta: "Abrir la guía completa",
+  },
+  {
     slug: "motor",
     marca: "hector",
     etiqueta: "Recurso gratuito",
