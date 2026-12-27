@@ -559,6 +559,23 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir el agente",
   },
   {
+    // Recurso del post 50 (27-dic-2026, clon del «McKinsey en 50 compétences Claude» con los Reyes Magos): 50 skills de finanzas en 5 bloques.
+    slug: "finanzas",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "Las finanzas en 50 skills de Claude · El kit del director de hotel",
+    subtitulo:
+      "Todo el trabajo de finanzas de un hotel en 50 skills de Claude, de la factura del proveedor al informe para la propiedad. Cada una con su prompt para copiar, lo que le pasas, lo que te devuelve y lo que tienes que revisar tú.",
+    incluye: [
+      "Facturas de proveedores, clientes, grupos y agencias, y la caja de recepción",
+      "Cobros pendientes, impagos, conciliación bancaria y comisiones de Booking",
+      "Cierre de mes, papeles para la gestoría, presupuesto y previsión de caja",
+      "Coste por habitación, cuenta de resultados e informes para la propiedad y el banco",
+    ],
+    destino: "/finanzas",
+    cta: "Abrir las 50 skills",
+  },
+  {
     // Recurso del post VENDER (26-dic-2026, clon de «La guía completa de Claude ventas y marketing»): 10 capítulos, 50 prompts, 12 plantillas.
     slug: "vender",
     marca: "hector",

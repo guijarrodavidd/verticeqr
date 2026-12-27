@@ -66,6 +66,8 @@ const nextConfig: NextConfig = {
       { source: "/motor", destination: "/motor/index.html" },
       // Recurso VENDER (guía de ventas y marketing, 26-dic-2026)
       { source: "/vender", destination: "/vender/index.html" },
+      // Recurso del post 50 (las finanzas en 50 skills, 27-dic-2026)
+      { source: "/finanzas", destination: "/finanzas/index.html" },
       // Recurso CLIENTES (post «Encuentra + cierra más reservas», 23-dic-2026)
       { source: "/clientes", destination: "/clientes/index.html" },
       { source: "/despacho", destination: "/despacho/index.html" },

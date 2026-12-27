@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Las finanzas en 50 skills de Claude · El kit del director de hotel</title>
+<meta name="description" content="50 skills de Claude para todo el trabajo de finanzas de un hotel: facturas, cobros, cierre, costes e informes.">
+<meta property="og:title" content="Las finanzas en 50 skills de Claude · El kit del director de hotel">
+<meta property="og:description" content="50 skills de Claude para todo el trabajo de finanzas de un hotel: facturas, cobros, cierre, costes e informes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F5F7FC;--card:#FFFFFF;--card2:#F2F5FB;--line:#DDE3EF;--ink:#141B3A;--text:#27304D;--muted:#58627C;--azul:#1B2365;--rojo:#E3222A;--acc:#1B2365;--barra:linear-gradient(180deg,#2A3585 0%,#1B2365 100%)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--text);font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-size:15.5px;line-height:1.6;padding-block:0 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:26px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:24px;letter-spacing:-.02em;color:var(--ink)}
+.logo svg{width:28px;height:28px}
+.kick{font-size:13.5px;font-weight:600;color:var(--muted)}
+.hero{padding-top:26px;display:grid;gap:14px}
+h1{font-weight:850;font-size:clamp(38px,6.4vw,74px);line-height:1.02;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{font-weight:700;font-size:clamp(18px,2.4vw,24px);color:var(--ink)}
+.lead{max-width:680px;font-size:16.5px;color:var(--muted)}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.barrita{width:220px;max-width:100%;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.barrita i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
+.prog span{font-size:14px;font-weight:600;color:var(--ink)}
+.aviso{margin-top:30px;display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;font-size:14.5px}
+.aviso b{flex:none;background:var(--ink);color:#fff;font-size:12.5px;letter-spacing:.03em;border-radius:8px;padding:3px 10px}
+section.fase{margin-top:56px;scroll-margin-top:16px}
+.fcab{display:flex;gap:14px;align-items:center}
+.fcab>i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--muted)}
+h2{font-weight:800;color:var(--ink);font-size:clamp(26px,4.2vw,40px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.h2sub{margin-top:6px;color:var(--muted);max-width:700px}
+.mods{margin-top:16px;display:grid;gap:10px}
+.mod{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:18px;scroll-margin-top:16px}
+.mod summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;min-height:60px}
+.mod summary::-webkit-details-marker{display:none}
+.num{flex:none;min-width:42px;height:42px;padding:0 6px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.mod.done .num{background:var(--ink)}
+.tit{flex:1;min-width:0;display:grid;gap:4px}
+.tit b{font-weight:750;font-size:19px;color:var(--ink);line-height:1.2}
+.tit .bajo{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:12px;font-weight:500;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:1px 9px}
+.ok{flex:none;display:none;font-size:13px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:2px 10px}
+.mod.done .ok{display:inline-block}
+.mod summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
+.mod[open] summary::after{transform:rotate(225deg);margin:4px 4px 0 0}
+.in{padding:2px 20px 20px;display:grid;gap:10px;min-width:0}
+.cuando{font-size:13.5px;font-weight:600;color:var(--c)}
+.para{font-size:16px;color:var(--ink);font-weight:500}
+h4{font-size:15.5px;font-weight:750;color:var(--ink);margin-top:8px;display:flex;align-items:center;gap:9px}
+h4::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.pasos{padding-left:22px;display:grid;gap:6px;font-size:15px}
+.pasos li::marker{color:var(--c);font-weight:700}
+.dev{font-size:15px}
+.nota{font-size:13.5px;color:var(--muted)}
+.code{background:var(--card2);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--line)}
+.codebar span{font-size:13.5px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{font:700 14px "Inter",Arial,sans-serif;background:var(--barra);color:#fff;border:0;border-radius:999px;padding:0 18px;min-height:38px;min-width:96px;cursor:pointer;flex:none}
+pre{font-family:"Inter",Arial,sans-serif;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;padding:14px 16px;max-height:440px;overflow:auto;color:var(--text)}
+.ej{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.peg{font-size:13.5px;color:var(--muted);background:var(--card2);padding:11px 16px}
+.peg b{color:var(--ink);margin-right:4px}
+.res{padding:13px 16px;font-size:14px;display:grid;gap:2px;border-left:4px solid var(--c)}
+.res b{font-size:13.5px;font-weight:800;color:var(--c);margin-top:7px;letter-spacing:.02em}
+.res b:first-child{margin-top:0}
+.res .sp{height:4px}
+.rev{list-style:none;display:grid;gap:6px;font-size:14.5px}
+.rev li{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 12px 9px 36px;position:relative}
+.rev li::before{content:"";position:absolute;left:13px;top:15px;width:10px;height:10px;border-radius:3px;border:2px solid var(--c)}
+.acc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.hecho{font:700 15px "Inter",Arial,sans-serif;background:var(--c);color:#fff;border:0;border-radius:999px;padding:0 20px;min-height:46px;cursor:pointer}
+.mod.done .hecho{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.cta{margin-top:70px;scroll-margin-top:16px;display:grid;gap:14px}
+.cta p{max-width:680px;font-size:16.5px}
+.cta .btn{display:grid;place-items:center;min-height:80px;border-radius:44px;background:var(--barra);color:#fff;text-decoration:none;font-weight:850;font-size:clamp(22px,4.2vw,40px);letter-spacing:.01em;margin-top:6px;text-align:center;padding:10px 20px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:44px;line-height:1.5}
+@media (max-width:760px){
+  .aviso{flex-direction:column;align-items:flex-start}
+  .mod summary{padding:10px 12px 10px 8px;gap:10px}
+  .num{min-width:38px;height:38px;font-size:15px}
+  .tit b{font-size:17.5px}
+  .in{padding:2px 14px 16px}
+}
+
+
+h1 em{color:var(--azul)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:4px}
+.stats div{display:flex;align-items:baseline;gap:7px}
+.stats b{font-size:34px;font-weight:850;color:var(--rojo);letter-spacing:-.02em}
+.stats span{font-size:16px;font-weight:600;color:var(--ink)}
+.carpetas{margin-top:28px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:14px 6px;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px 12px}
+.cp{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--ink);text-align:center;font-weight:650;font-size:12.5px;line-height:1.15;border-radius:10px;padding:4px 2px}
+.cp:hover{background:var(--card2)}
+.cp svg{width:52px;height:48px}
+.como{margin-top:14px;background:#EEF3FC;border:1.5px solid #D3DEF3;border-radius:18px;padding:14px 18px}
+.como h3{font-size:17px;font-weight:800;color:var(--ink)}
+.como ol{margin-top:8px;padding-left:22px;display:grid;gap:6px;font-size:15px}
+.como li::marker{color:var(--rojo);font-weight:800}
+@media (max-width:860px){.carpetas{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:480px){.carpetas{grid-template-columns:repeat(4,minmax(0,1fr))}.cp svg{width:44px;height:40px}}
+
+</style></head><body><div class="wrap">
+<div class="top"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#D97757" d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z"/></svg>Claude</div><span class="kick">Recurso gratis de Héctor García</span></div>
+<header class="hero">
+  <h1>Las finanzas en <em>50 skills de Claude</em></h1>
+  <p class="sub">El kit del director de hotel</p>
+  <div class="stats"><div><b>5</b><span>bloques</span></div><div><b>50</b><span>skills</span></div><div><b>5</b><span>ejemplos ya hechos</span></div></div>
+  <p class="lead">Todo el trabajo de finanzas de un hotel, de la factura del proveedor al informe para la propiedad. Cada skill trae lo que le pasas a Claude, lo que te devuelve, el prompt para copiar y lo que tienes que revisar tú. La primera de cada bloque lleva un ejemplo hecho con un hotel de 80 habitaciones.</p>
+  <div class="prog"><div class="barrita"><i id="barra"></i></div><span id="cuenta"></span></div>
+</header>
+<nav class="carpetas" aria-label="Las 50 skills"><a class="cp" href="#m-1"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Facturas de proveedores</span></a><a class="cp" href="#m-2"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Facturas a clientes</span></a><a class="cp" href="#m-3"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Facturas de grupos</span></a><a class="cp" href="#m-4"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Facturas recurrentes</span></a><a class="cp" href="#m-5"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Facturas de agencias</span></a><a class="cp" href="#m-6"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Revisión de facturas</span></a><a class="cp" href="#m-7"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Abonos y devoluciones</span></a><a class="cp" href="#m-8"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Depósitos y anticipos</span></a><a class="cp" href="#m-9"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Cobros con tarjeta</span></a><a class="cp" href="#m-10"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Caja de recepción</span></a><a class="cp" href="#m-11"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Cobros pendientes</span></a><a class="cp" href="#m-12"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Impagos</span></a><a class="cp" href="#m-13"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Recordatorios de pago</span></a><a class="cp" href="#m-14"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Pagos a proveedores</span></a><a class="cp" href="#m-15"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Calendario de pagos</span></a><a class="cp" href="#m-16"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Conciliación bancaria</span></a><a class="cp" href="#m-17"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Comisiones de Booking</span></a><a class="cp" href="#m-18"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Comisiones del TPV</span></a><a class="cp" href="#m-19"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Tickets y gastos</span></a><a class="cp" href="#m-20"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Tarjetas de empresa</span></a><a class="cp" href="#m-21"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Cierre de mes</span></a><a class="cp" href="#m-22"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Cierre de caja diario</span></a><a class="cp" href="#m-23"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Papeles para la gestoría</span></a><a class="cp" href="#m-24"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>IVA trimestral</span></a><a class="cp" href="#m-25"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Calendario fiscal</span></a><a class="cp" href="#m-26"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Tasa turística</span></a><a class="cp" href="#m-27"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Nóminas y seguros</span></a><a class="cp" href="#m-28"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Inversiones y reformas</span></a><a class="cp" href="#m-29"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Seguros del hotel</span></a><a class="cp" href="#m-30"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Contratos de proveedores</span></a><a class="cp" href="#m-31"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Presupuesto anual</span></a><a class="cp" href="#m-32"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Real frente a presupuesto</span></a><a class="cp" href="#m-33"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Previsión de caja</span></a><a class="cp" href="#m-34"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Tesorería semanal</span></a><a class="cp" href="#m-35"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Coste por habitación</span></a><a class="cp" href="#m-36"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Coste de desayunos</span></a><a class="cp" href="#m-37"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Coste de lavandería</span></a><a class="cp" href="#m-38"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Coste de energía</span></a><a class="cp" href="#m-39"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Escandallos</span></a><a class="cp" href="#m-40"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Compras por departamento</span></a><a class="cp" href="#m-41"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Cuenta de resultados</span></a><a class="cp" href="#m-42"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Rentabilidad por canal</span></a><a class="cp" href="#m-43"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Ingresos por departamento</span></a><a class="cp" href="#m-44"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Indicadores del mes</span></a><a class="cp" href="#m-45"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Informe a la propiedad</span></a><a class="cp" href="#m-46"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Informe para el banco</span></a><a class="cp" href="#m-47"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Plan de ahorro</span></a><a class="cp" href="#m-48"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Revisión de tarifas</span></a><a class="cp" href="#m-49"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#D3E4FA' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Alertas de desvíos</span></a><a class="cp" href="#m-50"><svg viewBox='0 0 92 86' aria-hidden='true'><path d='M4 74V13a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v53Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><path d='M4 30a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8Z' fill='#FFFFFF' stroke='#1B2365' stroke-width='6' stroke-linejoin='round'/><g stroke='#E3222A' stroke-width='3' stroke-linecap='round'><path d='M46 44v28M32 58h28M36 48l20 20M56 48 36 68'/></g></svg><span>Revisiones y controles</span></a></nav>
+<div class="aviso"><b>ANTES DE EMPEZAR</b><span>Claude no entra en tu programa de recepción, ni en el de contabilidad, ni en el banco: exportas un Excel o pegas los datos. Antes de pegar, quita números de cuenta y de tarjeta y cualquier dato de huéspedes. Lo de impuestos lo prepara Claude y lo revisa siempre tu gestoría antes de presentar nada. Cada prompt termina con un bloque PARA REVISAR con lo que tienes que comprobar tú.</span></div>
+<div class="como"><h3>Cómo se usa cada skill</h3><ol><li>Abre un chat nuevo en Claude y pega el prompt.</li><li>Cambia lo que va entre corchetes por los datos de tu hotel y adjunta lo que pide.</li><li>Las que vayas a usar cada semana o cada mes, guárdalas en un proyecto de Claude con tus datos fijos. Así solo pegas lo nuevo.</li></ol></div>
+
+<section class="fase" id="b-1" style="--c:#1B2365">
+  <div class="fcab"><i>1</i><div><p class="eyebrow">Bloque 1 de 5 · skills 1 a 10</p><h2>Facturas</h2></div></div>
+  <p class="h2sub">Lo que entra y sale en papel: proveedores, clientes, grupos, agencias y la caja de recepción.</p>
+  <div class="mods">
+    <details class="mod" id="m-1" data-m="1" style="--c:#1B2365">
+      <summary><span class="num">1</span><span class="tit"><b>Facturas de proveedores</b><span class="chips"><span>Proveedores</span><span>Por departamento</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te ordena las facturas que llegan sueltas al correo y en papel, con el departamento de cada una y su fecha de pago. Lo usas cada semana o antes de pasarle el mes a la gestoría, cuando tienes 40 PDF sin abrir y sospechas que la lavandería ha subido el kilo.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Los PDF de las facturas del mes, o una foto de cada una</li><li>Los últimos precios de tus proveedores habituales (precio por kilo, por caja o por servicio), si los tienes</li><li>La lista de tus departamentos: cocina, bar, pisos, mantenimiento…</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una tabla con cada factura en su departamento, los totales del mes y avisos de subidas de precio, duplicados y fechas de pago.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>1 · Facturas de proveedores</span><button class="copy" type="button" data-t="p-1">Copiar</button></div><pre id="p-1">Actúa como responsable de pagos a proveedores que ha revisado miles de facturas de hotel. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero ordenar las facturas de proveedores de [mes] antes de pagarlas y mandarlas a la gestoría.
+
+Te paso:
+1. Las facturas [adjunta los PDF o las fotos]
+2. Los últimos precios de mis proveedores habituales [pega, si los tengo]
+3. Mis departamentos [cocina, bar, pisos, mantenimiento…]
+
+Cómo trabajas:
+· Saca de cada factura proveedor, fecha, base, IVA, total y fecha de pago. No copies números de cuenta.
+· Asigna cada una a un departamento.
+· Compara precios con los que te paso y calcula en euros cada subida.
+· Busca duplicados: mismo proveedor, mismo importe, fechas cercanas.
+
+Entrega:
+RESUMEN: número de facturas, base, IVA y total.
+POR DEPARTAMENTO: total y facturas de cada uno.
+AVISOS: subidas, duplicados y facturas sin fecha de pago.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> Cinco facturas de noviembre de un hotel de 80 habitaciones en la costa. Frutas Levante, 12/11, base 640,00 €, IVA 10 %, total 704,00 €, vence 12/12. Lavandería Mar Azul, 15/11, 1.480 kg a 0,95 €/kg, base 1.406,00 €, IVA 21 %, total 1.701,26 €, vence 15/12. Bodegas Serra, 18/11, base 920,00 €, IVA 21 %, total 1.113,20 €, sin fecha de pago. Frutas Levante, 26/11, base 712,50 €, IVA 10 %, total 783,75 €, vence 26/12. Piscinas Sol (mantenimiento), 30/11, base 350,00 €, IVA 21 %, total 423,50 €, vence 30/12. Precio anterior de la lavandería: 0,88 €/kg.</p><div class="res"><b>RESUMEN DE NOVIEMBRE</b><span>5 facturas. Base 4.028,50 €, IVA 697,21 €, total 4.725,71 €.</span><span class="sp"></span><b>POR DEPARTAMENTO</b><span>· Pisos (Lavandería Mar Azul): 1.701,26 €</span><span>· Cocina (Frutas Levante, 2 facturas): 1.487,75 €</span><span>· Bar (Bodegas Serra): 1.113,20 €</span><span>· Mantenimiento (Piscinas Sol): 423,50 €</span><span class="sp"></span><b>AVISOS</b><span>· La lavandería pasa de 0,88 a 0,95 €/kg, un 8,0 % más. Con los 1.480 kg de noviembre son 103,60 € más de base.</span><span>· Bodegas Serra: fecha de pago a confirmar, la factura no la trae.</span><span>· Sin facturas repetidas este mes.</span><span class="sp"></span><b>PARA REVISAR</b><span>· Si la subida de la lavandería está pactada o es un error de la factura.</span><span>· Pedir a Bodegas Serra la fecha de pago antes de meterla en la tanda de pagos.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las subidas que marca no estén ya pactadas con el proveedor.</li><li>Que cada factura está en el departamento que toca antes de mandarla a la gestoría.</li></ul><div class="acc"><button class="hecho" type="button" data-m="1">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-2" data-m="2" style="--c:#1B2365">
+      <summary><span class="num">2</span><span class="tit"><b>Facturas a clientes</b><span class="chips"><span>Empresas</span><span>Antes de enviar</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te deja revisada la factura de la empresa que ha alojado a su equipo, línea a línea y contra lo pactado, con el correo para enviarla. Lo usas a final de mes con las empresas que tienen tarifa propia y siempre se quejan de algún cargo.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>La cuenta de la empresa exportada del programa de recepción (Excel o PDF)</li><li>Lo pactado con esa empresa: tarifa, qué incluye y plazo de pago</li><li>El nombre fiscal y el CIF de la empresa</li></ul><h4>Lo que te devuelve</h4><p class="dev">Las líneas de la factura comprobadas, lo que no cuadra con lo pactado y el correo de envío listo.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>2 · Facturas a clientes</span><button class="copy" type="button" data-t="p-2">Copiar</button></div><pre id="p-2">Actúa como jefe de facturación de un hotel de empresa que factura cada mes a decenas de compañías con tarifa propia. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Tengo que facturar a [empresa] las estancias de [mes] sin errores.
+
+Te paso:
+1. La cuenta de la empresa del programa de recepción [adjunta Excel o PDF]
+2. Lo pactado: tarifa, qué incluye, quién paga extras y plazo de pago [pega]
+3. Nombre fiscal y CIF [pega]
+
+Cómo trabajas:
+· Agrupa los cargos por concepto: alojamiento, desayunos, comidas, parking.
+· Marca cada precio que no coincide con la tarifa pactada.
+· Aparta los extras que según el acuerdo paga cada empleado.
+· Nombra a los empleados por número de habitación y fechas.
+
+Entrega:
+LÍNEAS DE FACTURA: concepto, unidades, precio y total.
+DIFERENCIAS CON LO PACTADO: cargo e importe.
+CORREO DE ENVÍO: corto, con el importe y el plazo acordado.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que la tarifa que usa es la del acuerdo vigente con esa empresa.</li><li>Que los extras que van a cargo del empleado no han entrado en la factura de la empresa.</li></ul><div class="acc"><button class="hecho" type="button" data-m="2">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-3" data-m="3" style="--c:#1B2365">
+      <summary><span class="num">3</span><span class="tit"><b>Facturas de grupos</b><span class="chips"><span>Bodas</span><span>Grupos</span><span>Anticipos</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te separa lo que paga el organizador de lo que paga cada invitado y descuenta lo cobrado por adelantado. Lo usas el lunes después de la boda de 120 del sábado, que pagó la mitad antes y dejó la barra libre y los extras de cada habitación mezclados en la cuenta.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>La cuenta del grupo exportada del programa de recepción</li><li>El contrato o presupuesto firmado del evento</li><li>Los anticipos cobrados, con fecha e importe</li></ul><h4>Lo que te devuelve</h4><p class="dev">La cuenta del organizador con los anticipos descontados, los extras de cada habitación y lo que queda por cobrar.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>3 · Facturas de grupos</span><button class="copy" type="button" data-t="p-3">Copiar</button></div><pre id="p-3">Actúa como responsable de facturación de grupos que ha cerrado cientos de bodas y congresos en hoteles vacacionales. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Tengo que cerrar la cuenta de [grupo o evento] del [fecha] y saber qué paga cada uno.
+
+Te paso:
+1. La cuenta del grupo del programa de recepción [adjunta Excel o PDF]
+2. El presupuesto o contrato firmado [pega o adjunta]
+3. Los anticipos cobrados, con fecha e importe [pega]
+
+Cómo trabajas:
+· Separa lo que paga el organizador según contrato de los extras de cada habitación.
+· Compara personas y menús con lo contratado.
+· Resta los anticipos y calcula el pendiente.
+· Nombra las habitaciones por número, nunca por el invitado.
+
+Entrega:
+CUENTA DEL ORGANIZADOR: conceptos, importes y total.
+ANTICIPOS: lo cobrado y lo que queda.
+EXTRAS POR HABITACIÓN: número y lo que debe.
+DIFERENCIAS CON EL CONTRATO: concepto e importe.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que el número final de personas y menús es el que confirmó el organizador por escrito.</li><li>Que todos los anticipos aparecen y ninguno está descontado dos veces.</li></ul><div class="acc"><button class="hecho" type="button" data-m="3">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-4" data-m="4" style="--c:#1B2365">
+      <summary><span class="num">4</span><span class="tit"><b>Facturas recurrentes</b><span class="chips"><span>Cada mes</span><span>Fijos</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te hace la lista de lo que se factura y se paga todos los meses y te avisa de lo que falta o ha cambiado de importe. Lo usas a primeros de mes: el alquiler de la tienda del vestíbulo, la empresa con 4 habitaciones fijas, el ascensor, el programa de recepción.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>La lista de cobros fijos que haces tú cada mes (alquileres, empresas con habitaciones fijas, parking)</li><li>La lista de pagos fijos: mantenimientos, programas, alquileres, préstamos</li><li>Lo facturado y recibido este mes, exportado de contabilidad o pegado</li></ul><h4>Lo que te devuelve</h4><p class="dev">Un calendario del mes con cada factura fija, las que faltan y las que han cambiado de importe.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>4 · Facturas recurrentes</span><button class="copy" type="button" data-t="p-4">Copiar</button></div><pre id="p-4">Actúa como controller de un grupo hotelero que cada mes repasa las facturas fijas de varios hoteles. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero controlar las facturas que se repiten cada mes, emitidas y recibidas, para que en [mes] no se escape ninguna.
+
+Te paso:
+1. Mis cobros fijos: concepto, cliente, importe y día [pega]
+2. Mis pagos fijos: concepto, proveedor, importe y día [pega]
+3. Lo emitido y recibido este mes [pega el listado de contabilidad]
+
+Cómo trabajas:
+· Cruza la lista de fijos con lo que ha llegado o se ha emitido.
+· Marca las que faltan y cuándo deberían estar.
+· Compara importes con el mes anterior y calcula la diferencia en euros.
+
+Entrega:
+CALENDARIO DEL MES: cada factura fija por día.
+FALTAN: concepto e importe esperado.
+CAMBIOS DE IMPORTE: qué ha cambiado y cuánto supone al año.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los cambios de importe se corresponden con una subida pactada en el contrato.</li><li>Que las facturas que faltan no estén en otra dirección de correo.</li></ul><div class="acc"><button class="hecho" type="button" data-m="4">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-5" data-m="5" style="--c:#1B2365">
+      <summary><span class="num">5</span><span class="tit"><b>Facturas de agencias</b><span class="chips"><span>Agencias</span><span>Comisiones</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Cruza las estancias de agencias y turoperadores con lo facturado y con sus liquidaciones, para que ninguna noche se quede sin cobrar. Lo usas con la agencia que factura con un mes de retraso y paga descontando comisiones que no siempre cuadran.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las reservas de agencias del mes, exportadas del programa de recepción</li><li>Las facturas que has emitido a cada agencia</li><li>Las liquidaciones o pagos recibidos de las agencias y el porcentaje de comisión de cada contrato</li></ul><h4>Lo que te devuelve</h4><p class="dev">Las estancias sin facturar, las diferencias de comisión y lo que te debe cada agencia.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>5 · Facturas de agencias</span><button class="copy" type="button" data-t="p-5">Copiar</button></div><pre id="p-5">Actúa como responsable de cuentas de agencias y turoperadores con años de liquidaciones en hoteles vacacionales. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero comprobar que las estancias de agencia de [mes] están facturadas y cobradas con la comisión correcta.
+
+Te paso:
+1. Las reservas de agencias del mes [exporta Excel del programa de recepción]
+2. Las facturas emitidas a cada agencia [pega]
+3. Lo que han pagado y la comisión de cada contrato [pega]
+
+Cómo trabajas:
+· Cruza cada reserva con su factura por el localizador de la agencia.
+· Marca estancias sin factura y facturas sin estancia.
+· Recalcula la comisión con el porcentaje del contrato.
+· Agrupa lo pendiente por agencia y antigüedad.
+
+Entrega:
+ESTANCIAS SIN FACTURAR: localizador, fechas e importe.
+DIFERENCIAS DE COMISIÓN: descontado, lo que toca y diferencia.
+PENDIENTE POR AGENCIA: total y desde cuándo.
+CORREO PARA LA AGENCIA: reservas e importes a regularizar.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que el porcentaje de comisión es el del contrato de esta temporada.</li><li>Que las reservas canceladas con gastos están facturadas según la política de cancelación.</li></ul><div class="acc"><button class="hecho" type="button" data-m="5">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-6" data-m="6" style="--c:#1B2365">
+      <summary><span class="num">6</span><span class="tit"><b>Revisión de facturas</b><span class="chips"><span>Errores</span><span>Antes de la gestoría</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Repasa las facturas emitidas del mes buscando números saltados, sumas que no cuadran e IVA mal calculado. Lo usas antes de pasarle el mes a la gestoría, para que no te llamen el día 15 preguntando por la factura 0342 que no aparece.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El listado de facturas emitidas del mes, exportado del programa (Excel o CSV)</li><li>El tipo o tipos de IVA que te confirme tu gestoría para cada concepto</li><li>Las rectificativas del mes, si las hay</li></ul><h4>Lo que te devuelve</h4><p class="dev">La lista de errores por factura, los huecos de numeración y el listado limpio para la gestoría.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>6 · Revisión de facturas</span><button class="copy" type="button" data-t="p-6">Copiar</button></div><pre id="p-6">Actúa como auditor de facturación hotelera que revisa cada mes cientos de facturas. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero corregir los errores de las facturas emitidas en [mes] antes de mandarlas a la gestoría.
+
+Te paso:
+1. El listado de facturas emitidas [exporta Excel o CSV]
+2. Los tipos de IVA que me ha confirmado mi gestoría [indica]
+3. Las rectificativas del mes [pega, si hay]
+
+Cómo trabajas:
+· Comprueba que la numeración es seguida en cada serie.
+· Recalcula base, IVA y total con mis tipos y marca diferencias de más de un céntimo.
+· Busca facturas a empresa sin CIF o sin nombre fiscal completo.
+· Revisa que cada rectificativa apunta a una factura que existe.
+
+Entrega:
+ERRORES: factura, qué falla y cuánto.
+NUMERACIÓN: huecos y duplicados.
+LISTADO LIMPIO: totales por tipo de IVA.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Esto lo revisa mi gestoría antes de presentar nada.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los huecos de numeración tienen explicación (facturas anuladas) antes de mandarlo.</li><li>Que los tipos de IVA que has indicado son los que te ha confirmado la gestoría.</li></ul><div class="acc"><button class="hecho" type="button" data-m="6">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-7" data-m="7" style="--c:#1B2365">
+      <summary><span class="num">7</span><span class="tit"><b>Abonos y devoluciones</b><span class="chips"><span>Rectificativas</span><span>Reclamaciones</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te prepara la devolución de un cobro de más o una reclamación aceptada: cuánto se devuelve, los datos de la factura rectificativa y la respuesta al cliente. Lo usas cuando la empresa del polígono reclama dos noches que no durmió o un huésped pagó el parking dos veces.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>La factura original o su número e importes</li><li>La reclamación del cliente o lo que ha pasado, contado en dos líneas</li><li>Lo que se ha decidido devolver, si ya está decidido</li></ul><h4>Lo que te devuelve</h4><p class="dev">El importe a devolver, los datos para sacar la rectificativa en tu programa y la respuesta al cliente.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>7 · Abonos y devoluciones</span><button class="copy" type="button" data-t="p-7">Copiar</button></div><pre id="p-7">Actúa como responsable de facturación que hace cada semana devoluciones y rectificativas. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Tengo que devolver parte de una factura a un cliente.
+
+Te paso:
+1. La factura original: número, fecha, conceptos e importes [pega o adjunta]
+2. Qué ha pasado y qué reclama el cliente [pega]
+3. Lo que hemos decidido devolver [indica]
+
+Cómo trabajas:
+· Calcula lo que se devuelve por concepto, con base e IVA de la original.
+· Prepara los datos de la rectificativa para mi programa: factura que corrige, motivo e importes en negativo.
+· Indica cómo se devuelve: misma tarjeta o transferencia.
+· Nombra al cliente por número de reserva o empresa.
+
+Entrega:
+IMPORTE A DEVOLVER: por concepto y total.
+DATOS DE LA RECTIFICATIVA: listos para copiar.
+RESPUESTA AL CLIENTE: corta, con el importe y cuándo lo recibirá.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Esto lo revisa mi gestoría antes de presentar nada.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que la rectificativa corrige la factura correcta y lleva el mismo tipo de IVA que la original.</li><li>Que la devolución no se ha hecho ya desde el datáfono.</li></ul><div class="acc"><button class="hecho" type="button" data-m="7">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-8" data-m="8" style="--c:#1B2365">
+      <summary><span class="num">8</span><span class="tit"><b>Depósitos y anticipos</b><span class="chips"><span>Señales</span><span>Eventos</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te dice qué anticipos tienes cobrados, cuáles ya están descontados de una factura y cuáles siguen sueltos. Lo usas a final de mes, cuando hay señales de bodas de junio, prepagos de grupos y algún depósito de un evento cancelado que nadie ha mirado.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El listado de anticipos cobrados, exportado del programa de recepción o de contabilidad</li><li>Las facturas finales de los eventos y grupos ya celebrados</li><li>Las condiciones de cancelación de cada contrato, si tienes alguno cancelado</li></ul><h4>Lo que te devuelve</h4><p class="dev">La lista de anticipos sin aplicar, los ya aplicados, lo pendiente de cobrar y avisos de eventos pasados con dinero sin cerrar.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>8 · Depósitos y anticipos</span><button class="copy" type="button" data-t="p-8">Copiar</button></div><pre id="p-8">Actúa como responsable de cobros de eventos que ha llevado los anticipos de cientos de bodas y congresos. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero saber a [fecha] qué anticipos tengo, cuáles están ya descontados y qué falta por cobrar.
+
+Te paso:
+1. Los anticipos cobrados: evento, fecha e importe [exporta o pega]
+2. Las facturas finales de los eventos celebrados [pega]
+3. Los contratos: fecha, importe total y condiciones de cancelación [pega]
+
+Cómo trabajas:
+· Cruza cada anticipo con su evento y su factura final.
+· Marca eventos ya celebrados con anticipo sin descontar.
+· Calcula lo que falta de cada evento futuro y cuándo vence.
+· En los cancelados, di qué dice el contrato sobre el anticipo.
+
+Entrega:
+ANTICIPOS SIN APLICAR: evento, fecha e importe.
+YA APLICADOS: evento y factura.
+PENDIENTE DE COBRAR: evento, importe y fecha.
+AVISOS: eventos pasados sin cerrar y cancelaciones por resolver.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que ningún anticipo está descontado en dos facturas.</li><li>Qué se hace con el anticipo de cada cancelación según su contrato, antes de decírselo al cliente.</li></ul><div class="acc"><button class="hecho" type="button" data-m="8">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-9" data-m="9" style="--c:#1B2365">
+      <summary><span class="num">9</span><span class="tit"><b>Cobros con tarjeta</b><span class="chips"><span>Datáfono</span><span>Cuadre</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Cuadra lo que el programa de recepción dice que se ha cobrado con tarjeta con lo que el banco ha ingresado de verdad. Lo usas cada semana, y sobre todo después del puente de diciembre, cuando aparecen cobros duplicados y preautorizaciones sin cerrar.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Los cobros con tarjeta del programa de recepción por día (Excel o CSV)</li><li>Las liquidaciones del datáfono o del banco de las mismas fechas</li><li>Las devoluciones o reclamaciones de tarjeta que te haya avisado el banco</li></ul><h4>Lo que te devuelve</h4><p class="dev">El cuadre por día, las diferencias explicadas y la lista de preautorizaciones y reclamaciones abiertas.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>9 · Cobros con tarjeta</span><button class="copy" type="button" data-t="p-9">Copiar</button></div><pre id="p-9">Actúa como responsable de ingresos que cuadra a diario las tarjetas de varios hoteles. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero cuadrar los cobros con tarjeta de [fechas] entre el programa de recepción y el banco.
+
+Te paso:
+1. Los cobros con tarjeta del programa por día y reserva [exporta Excel o CSV]
+2. Las liquidaciones del datáfono o del banco [pega o adjunta]
+3. Las reclamaciones avisadas por el banco [pega, si hay]
+
+Cómo trabajas:
+· Te llegan los datos sin tarjetas ni nombres. Trabaja con reserva, fecha e importe.
+· Saca la diferencia diaria entre programa y banco.
+· Explica cada diferencia: duplicado, cobro del día siguiente o comisión.
+· Lista las preautorizaciones abiertas tras la salida del huésped.
+
+Entrega:
+CUADRE POR DÍA: programa, banco y diferencia.
+DIFERENCIAS: reserva, importe y motivo probable.
+PREAUTORIZACIONES ABIERTAS: reserva, importe y salida.
+RECLAMACIONES: reserva, importe y papeles para responder al banco.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las diferencias marcadas como «día siguiente» aparecen de verdad en la liquidación del día siguiente.</li><li>Que ninguna preautorización abierta corresponde a un huésped que sigue alojado.</li></ul><div class="acc"><button class="hecho" type="button" data-m="9">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-10" data-m="10" style="--c:#1B2365">
+      <summary><span class="num">10</span><span class="tit"><b>Caja de recepción</b><span class="chips"><span>Efectivo</span><span>Turnos</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Repasa la caja de recepción de todo el mes por turnos y te enseña dónde se repiten los descuadres y qué salidas de efectivo no tienen ticket. Lo usas cuando la caja falla 20 € un día sí y otro no, o cuando se paga al panadero desde recepción.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las hojas de cierre de caja de cada turno del mes (Excel, PDF o fotos)</li><li>El fondo fijo de caja que tiene que haber siempre</li><li>Las salidas de efectivo del mes con su ticket, si las apuntáis aparte</li></ul><h4>Lo que te devuelve</h4><p class="dev">El cuadre por turno, los descuadres que se repiten, las salidas sin justificante y cómo queda el fondo.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>10 · Caja de recepción</span><button class="copy" type="button" data-t="p-10">Copiar</button></div><pre id="p-10">Actúa como controller que ha revisado cajas de recepción de hoteles abiertos 24 horas. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero saber de dónde vienen los descuadres de caja de [mes] y qué efectivo sale sin justificante.
+
+Te paso:
+1. Los cierres de caja de cada turno [adjunta Excel, PDF o fotos]
+2. El fondo fijo de caja [indica]
+3. Las salidas de efectivo [pega, si las hay aparte]
+
+Cómo trabajas:
+· Nombra cada turno por puesto o nombre de pila.
+· Calcula por turno lo esperado, lo contado y la diferencia.
+· Busca patrones por turno, día de la semana o importe.
+· Separa las salidas de efectivo con ticket de las que no lo tienen.
+
+Entrega:
+CUADRE POR TURNO: fecha, turno, esperado, contado y diferencia.
+DESCUADRES QUE SE REPITEN: patrón e importe del mes.
+SALIDAS SIN TICKET: fecha e importe.
+FONDO DE CAJA: días que no cuadra.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Si algún descuadre viene de un cobro con tarjeta apuntado como efectivo.</li><li>Hablar con el turno afectado con los datos delante, sin dar nada por hecho.</li></ul><div class="acc"><button class="hecho" type="button" data-m="10">Marcar como hecho</button></div></div>
+    </details></div>
+</section>
+<section class="fase" id="b-2" style="--c:#2F6FE8">
+  <div class="fcab"><i>2</i><div><p class="eyebrow">Bloque 2 de 5 · skills 11 a 20</p><h2>Cobros y pagos</h2></div></div>
+  <p class="h2sub">Que te paguen lo que te deben, pagar a tiempo y saber qué se queda Booking y el banco.</p>
+  <div class="mods">
+    <details class="mod" id="m-11" data-m="11" style="--c:#2F6FE8">
+      <summary><span class="num">11</span><span class="tit"><b>Cobros pendientes</b><span class="chips"><span>Lo que te deben</span><span>Prioridades</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te dice cuánto te deben y a quién llamar primero. Lo usas cada lunes o antes de la reunión con la propiedad, cuando la empresa del polígono paga a 60 días y la agencia lleva dos meses sin pagar.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El listado de facturas pendientes de cobro, exportado de contabilidad o del programa de recepción</li><li>La fecha de vencimiento o el plazo de pago de cada cliente</li><li>Lo que ya has hecho con cada uno (correo, llamada), si lo apuntas</li></ul><h4>Lo que te devuelve</h4><p class="dev">El total pendiente, lo vencido por antigüedad y una lista ordenada de a quién reclamar primero.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>11 · Cobros pendientes</span><button class="copy" type="button" data-t="p-11">Copiar</button></div><pre id="p-11">Actúa como responsable de cobros que ha bajado lo vencido en varios hoteles sin perder clientes. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero saber a [fecha de hoy] cuánto me deben y a quién reclamar primero.
+
+Te paso:
+1. Las facturas pendientes: cliente, fecha, importe y vencimiento [exporta o pega]
+2. Lo que ya he hecho con cada uno [pega, si lo tengo]
+
+Cómo trabajas:
+· Calcula los días vencidos a la fecha que te doy.
+· Agrupa lo vencido en tramos: de 1 a 30 días, de 31 a 60 y más de 60.
+· Ordena a quién reclamar por importe y antigüedad, con el siguiente paso.
+· Si es un particular, usa solo el número de reserva.
+
+Entrega:
+RESUMEN: pendiente, vencido con su porcentaje y sin vencer.
+VENCIDO POR ANTIGÜEDAD: importe y facturas por tramo.
+A QUIÉN LLAMAR PRIMERO: cliente, importe, días y siguiente paso.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> Fecha de hoy: 31/12/2026. Hotel de 80 habitaciones en una ciudad media. Facturas pendientes: Construcciones Turia (empresa del polígono, paga a 60 días), factura del 15/10, 2.340,00 €, vence 14/12. Boda García-Pons, resto de la boda del 5/12 (pagaron la mitad por adelantado), 6.200,00 €, vence 12/12. Agencia Viajes Sol, factura del 30/09, 1.875,40 €, vence 30/10, se le mandó un correo en noviembre. Asociación Médica del congreso, factura del 20/12, 4.500,00 €, vence 19/01/2027. Club Deportivo Arenal, factura del 01/11, 980,00 €, vence 01/12.</p><div class="res"><b>RESUMEN A 31/12</b><span>Pendiente de cobro: 15.895,40 €. Vencido: 11.395,40 € (71,7 %). Sin vencer: 4.500,00 €.</span><span class="sp"></span><b>VENCIDO POR ANTIGÜEDAD</b><span>· De 1 a 30 días: 9.520,00 € (3 facturas)</span><span>· De 31 a 60 días: 0,00 €</span><span>· Más de 60 días: 1.875,40 € (1 factura)</span><span class="sp"></span><b>A QUIÉN LLAMAR PRIMERO</b><span>· Boda García-Pons: 6.200,00 €, 19 días. Llamada a los novios o a quien firmó el contrato.</span><span>· Agencia Viajes Sol: 1.875,40 €, 62 días. Ya tiene un correo de noviembre: toca llamada y segundo correo.</span><span>· Construcciones Turia: 2.340,00 €, 17 días. Correo a administración recordando el vencimiento del 14/12.</span><span>· Club Deportivo Arenal: 980,00 €, 30 días. Correo de recordatorio.</span><span>· Asociación Médica: 4.500,00 €, vence el 19/01. Nada hasta esa fecha.</span><span class="sp"></span><b>PARA REVISAR</b><span>· Que ninguno de estos pagos ha entrado en el banco en los últimos días.</span><span>· Persona de contacto en Viajes Sol: a confirmar.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que ninguno de estos cobros ha entrado ya en el banco esta semana.</li><li>Con quién hablar en cada empresa antes de llamar.</li></ul><div class="acc"><button class="hecho" type="button" data-m="11">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-12" data-m="12" style="--c:#2F6FE8">
+      <summary><span class="num">12</span><span class="tit"><b>Impagos</b><span class="chips"><span>Morosos</span><span>Siguiente paso</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te ordena cada cliente que ya no paga: lo que debe y el siguiente paso, con un correo formal preparado. Lo usas cuando una factura pasa de 90 días y la empresa sigue reservando como si nada.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El listado de facturas impagadas con importe y fecha</li><li>El historial de lo que has hecho con cada cliente: correos, llamadas, promesas de pago</li><li>Si el cliente tiene reservas futuras en el hotel</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una ficha por impago con su siguiente paso, un correo formal y qué hacer con sus próximas reservas.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>12 · Impagos</span><button class="copy" type="button" data-t="p-12">Copiar</button></div><pre id="p-12">Actúa como responsable de cobros que ha recuperado deudas antiguas de empresas y agencias. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Tengo clientes que llevan meses sin pagar y quiero un plan para cada uno.
+
+Te paso:
+1. Las facturas impagadas: cliente, fecha e importe [pega]
+2. Lo que hemos hecho con cada uno y cuándo [pega]
+3. Si tienen reservas futuras [indica]
+
+Cómo trabajas:
+· Haz una ficha por cliente: deuda, antigüedad y lo hecho.
+· Propón el siguiente paso: llamada, plan de pagos o pasarlo al abogado.
+· Redacta un correo firme y educado, con importes y fecha límite. Sin amenazas.
+· Para sus reservas futuras, propón pago por adelantado.
+
+Entrega:
+FICHA DE CADA IMPAGO: deuda, antigüedad e historial.
+SIGUIENTE PASO: qué, quién y cuándo.
+CORREO FORMAL: para enviar desde el correo del hotel.
+PRÓXIMAS RESERVAS: condiciones.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Los pasos legales los decide mi gestoría o mi abogado.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que la deuda que figura es la real, sin abonos ni pagos parciales que falten por apuntar.</li><li>Que la fecha límite del correo te deja tiempo para dar el siguiente paso si no pagan.</li></ul><div class="acc"><button class="hecho" type="button" data-m="12">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-13" data-m="13" style="--c:#2F6FE8">
+      <summary><span class="num">13</span><span class="tit"><b>Recordatorios de pago</b><span class="chips"><span>Correos</span><span>Cobros</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te escribe tres correos de recordatorio, de más suave a más firme, para mandarlos antes y después del vencimiento. Lo usas con las empresas y grupos que pagan tarde por despiste, para no tener que redactar el mismo correo cada semana.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El tipo de cliente: empresa, agencia, organizador de evento</li><li>Los datos de la factura: número, importe y vencimiento</li><li>Cómo puede pagar: transferencia, enlace de pago o tarjeta en recepción</li></ul><h4>Lo que te devuelve</h4><p class="dev">Tres correos listos para copiar y cuándo mandar cada uno.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>13 · Recordatorios de pago</span><button class="copy" type="button" data-t="p-13">Copiar</button></div><pre id="p-13">Actúa como responsable de cobros que escribe cada semana decenas de recordatorios y consigue que paguen sin perder al cliente. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero tres recordatorios de pago para [tipo de cliente] que pueda reutilizar.
+
+Te paso:
+1. El tipo de cliente y nuestra relación [indica: empresa habitual, agencia, evento]
+2. Número de factura, importe y vencimiento [pega]
+3. Formas de pago [indica]
+
+Cómo trabajas:
+· Correo 1, tres días antes del vencimiento: aviso amable.
+· Correo 2, al día siguiente del vencimiento: directo, con la factura y la forma de pago.
+· Correo 3, a los 15 días: firme y educado, pidiendo una fecha de pago.
+· Sin amenazas.
+· Deja entre corchetes lo que cambio en cada envío.
+
+Entrega:
+CORREO 1, CORREO 2 Y CORREO 3: asunto y texto de cada uno.
+CUÁNDO MANDAR CADA UNO: días respecto al vencimiento.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que el cliente no ha pagado ya antes de mandar cada correo.</li><li>Que el tono encaja con la relación que tienes con ese cliente.</li></ul><div class="acc"><button class="hecho" type="button" data-m="13">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-14" data-m="14" style="--c:#2F6FE8">
+      <summary><span class="num">14</span><span class="tit"><b>Pagos a proveedores</b><span class="chips"><span>Tanda semanal</span><span>Prioridades</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te prepara la tanda de pagos de la semana, con lo que pagas ya y lo que puede esperar. Lo usas el jueves antes de entrar en el banco, cuando hay más facturas que saldo.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las facturas pendientes de pago con proveedor, importe y vencimiento</li><li>El saldo que tienes disponible para pagar esta semana</li><li>Las facturas con incidencia (mercancía que faltó, precio mal) y los proveedores que no pueden esperar</li></ul><h4>Lo que te devuelve</h4><p class="dev">La lista de pagos de la semana ordenada, lo que se aplaza y el total que sale del banco.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>14 · Pagos a proveedores</span><button class="copy" type="button" data-t="p-14">Copiar</button></div><pre id="p-14">Actúa como responsable de tesorería de un grupo hotelero que cada semana decide qué se paga con un saldo justo. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero preparar los pagos a proveedores de esta semana con [importe] € disponibles.
+
+Te paso:
+1. Las facturas pendientes: proveedor, importe y vencimiento [exporta o pega, sin números de cuenta]
+2. El saldo que puedo usar [indica]
+3. Facturas con incidencia y proveedores que no pueden esperar [indica]
+
+Cómo trabajas:
+· Ordena por vencimiento y por lo que el hotel necesita para funcionar: cocina, lavandería, mantenimiento.
+· Ajusta la lista al saldo.
+· Aparta las facturas con incidencia y di qué falta para pagarlas.
+
+Entrega:
+PAGAR ESTA SEMANA: proveedor, factura, importe y total.
+PUEDE ESPERAR: proveedor, importe y fecha límite.
+NO PAGAR TODAVÍA: factura y motivo.
+MENSAJE A PROVEEDORES APLAZADOS: corto y educado, con nueva fecha.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las facturas de la lista están aprobadas por el jefe de cada departamento.</li><li>Que el total no deja el banco por debajo de lo que necesitas para nóminas y seguros sociales.</li></ul><div class="acc"><button class="hecho" type="button" data-m="14">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-15" data-m="15" style="--c:#2F6FE8">
+      <summary><span class="num">15</span><span class="tit"><b>Calendario de pagos</b><span class="chips"><span>Por semanas</span><span>Fechas</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te pone en un calendario todos los pagos de los próximos meses: proveedores, nóminas, alquiler, préstamo, seguros e impuestos. Lo usas para ver con tiempo las semanas que se juntan muchos pagos, como la de nóminas con la paga extra y la factura de la luz de agosto.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Los pagos fijos: alquiler, préstamo, seguros, mantenimientos</li><li>El total de nóminas y seguros sociales por mes (sin nombres ni sueldos individuales)</li><li>Las facturas de proveedores pendientes con su vencimiento y las fechas de impuestos que te confirme tu gestoría</li></ul><h4>Lo que te devuelve</h4><p class="dev">Un calendario por semanas con cada pago, las semanas cargadas y qué pagos se podrían mover.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>15 · Calendario de pagos</span><button class="copy" type="button" data-t="p-15">Copiar</button></div><pre id="p-15">Actúa como responsable de tesorería que ha organizado los pagos de hoteles vacacionales con meses muy fuertes y muy flojos. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero un calendario con todos los pagos de [meses] para ver qué semanas irán justas.
+
+Te paso:
+1. Pagos fijos con importe y día [pega]
+2. Total mensual de nóminas y seguros sociales, sin datos individuales [indica]
+3. Facturas de proveedores con vencimiento [exporta o pega]
+4. Fechas e importes de impuestos que me ha confirmado mi gestoría [indica]
+
+Cómo trabajas:
+· Coloca cada pago en su semana y suma cada semana.
+· Marca las semanas más cargadas.
+· Di qué pagos se pueden mover (proveedores con margen) y cuáles no (nóminas, impuestos, préstamo).
+
+Entrega:
+CALENDARIO POR SEMANAS: fecha, concepto, importe y total semanal.
+SEMANAS CARGADAS: cuáles y por qué.
+PAGOS QUE SE PUEDEN MOVER: a qué fecha y con quién hablarlo.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las fechas de impuestos son las que te ha dado la gestoría.</li><li>Que no falta ningún pago anual: seguros, licencias, cuotas.</li></ul><div class="acc"><button class="hecho" type="button" data-m="15">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-16" data-m="16" style="--c:#2F6FE8">
+      <summary><span class="num">16</span><span class="tit"><b>Conciliación bancaria</b><span class="chips"><span>Banco</span><span>Cuadre</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Hace la conciliación bancaria, que es cuadrar movimiento a movimiento lo que dice el banco con lo que tienes apuntado en el hotel. Lo usas a final de mes, cuando el saldo del banco no coincide con el de contabilidad por 1.300 € y nadie sabe de dónde salen.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El extracto del banco del mes en Excel o CSV, sin el número de cuenta completo</li><li>Los cobros y pagos apuntados en contabilidad o en tu Excel del mismo periodo</li><li>El saldo inicial y final de los dos</li></ul><h4>Lo que te devuelve</h4><p class="dev">Los movimientos que cuadran, los que están solo en el banco, los que están solo en el hotel y la diferencia explicada.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>16 · Conciliación bancaria</span><button class="copy" type="button" data-t="p-16">Copiar</button></div><pre id="p-16">Actúa como contable que lleva años cuadrando bancos de varios hoteles. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero hacer la conciliación bancaria de [mes]: cuadrar uno a uno los movimientos del banco con lo que tengo apuntado.
+
+Te paso:
+1. El extracto del banco, sin el número de cuenta completo [exporta Excel o CSV]
+2. Lo apuntado en contabilidad o en mi Excel [exporta o pega]
+3. Saldos inicial y final de banco y contabilidad [indica]
+
+Cómo trabajas:
+· Empareja movimientos por importe y fecha, con tres días de margen.
+· Junta los ingresos del datáfono que el banco agrupa en un solo apunte.
+· Lista lo que está solo en el banco y lo que está solo en el hotel.
+
+Entrega:
+CUADRADOS: movimientos e importe.
+SOLO EN EL BANCO: fecha, concepto e importe.
+SOLO EN EL HOTEL: fecha, concepto e importe.
+DIFERENCIA FINAL: cuánto queda sin explicar.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los emparejamientos con importes iguales y fechas cercanas son de verdad el mismo movimiento.</li><li>Que las partidas «solo en el banco» se apuntan en contabilidad antes de cerrar el mes.</li></ul><div class="acc"><button class="hecho" type="button" data-m="16">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-17" data-m="17" style="--c:#2F6FE8">
+      <summary><span class="num">17</span><span class="tit"><b>Comisiones de Booking</b><span class="chips"><span>Booking</span><span>Reclamar</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Revisa la factura de comisiones de Booking, Expedia y similares reserva por reserva y te dice qué reclamar. Lo usas cada mes, cuando te cobran comisión por cancelaciones gratuitas o sobre la tasa turística.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>La factura o el listado de comisiones del mes, descargado del extranet</li><li>Las reservas de ese canal del mes, exportadas del programa de recepción, con su estado (alojado, cancelado, no presentado)</li><li>El porcentaje de comisión de tu contrato</li></ul><h4>Lo que te devuelve</h4><p class="dev">Las comisiones a reclamar con su importe, lo que te queda de cada 100 € vendidos por ese canal y el texto de la reclamación.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>17 · Comisiones de Booking</span><button class="copy" type="button" data-t="p-17">Copiar</button></div><pre id="p-17">Actúa como responsable de ingresos que revisa cada mes las comisiones de Booking, Expedia y similares. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero reclamar lo mal cobrado en la factura de comisiones de [canal] de [mes].
+
+Te paso:
+1. La factura o listado de comisiones del extranet [adjunta o pega]
+2. Las reservas del canal con estado e importe final [exporta del programa de recepción, sin nombres]
+3. El porcentaje de mi contrato [indica]
+
+Cómo trabajas:
+· Cruza cada comisión con su reserva y su estado real.
+· Marca comisiones de canceladas sin gastos, no presentadas sin cobro o con importe distinto.
+· Recalcula con mi porcentaje y marca conceptos que excluye mi contrato.
+· Calcula cuánto me queda de cada 100 € vendidos por este canal.
+
+Entrega:
+COMISIONES A RECLAMAR: reserva, motivo, importe y total.
+LO QUE TE QUEDA: de cada 100 € vendidos.
+RECLAMACIÓN: texto corto para el extranet.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que cada reserva marcada como no presentada está registrada así en el extranet.</li><li>Qué conceptos excluye tu contrato antes de reclamar por la tasa turística o los extras.</li></ul><div class="acc"><button class="hecho" type="button" data-m="17">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-18" data-m="18" style="--c:#2F6FE8">
+      <summary><span class="num">18</span><span class="tit"><b>Comisiones del TPV</b><span class="chips"><span>Datáfono</span><span>Banco</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Calcula lo que te cuesta de verdad el TPV, que es el datáfono y el cobro online con tarjeta, y lo compara con lo que firmaste con el banco. Lo usas una vez al trimestre, o cuando ves que en verano las comisiones se disparan con las tarjetas extranjeras y de empresa.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las liquidaciones del datáfono o el extracto de comisiones del banco de los últimos 3 meses</li><li>Las condiciones de tu contrato del TPV: porcentaje, cuota fija, alquiler del aparato</li><li>El total cobrado con tarjeta en esos meses según tu programa de recepción</li></ul><h4>Lo que te devuelve</h4><p class="dev">Lo que has pagado en comisiones, el porcentaje real por tipo de tarjeta, los cobros que no cuadran con el contrato y las preguntas para el banco.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>18 · Comisiones del TPV</span><button class="copy" type="button" data-t="p-18">Copiar</button></div><pre id="p-18">Actúa como responsable de tesorería que ha renegociado contratos de TPV (datáfono y cobro online) para varios hoteles. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero saber cuánto me ha costado el TPV en [periodo] y si me cobran lo que dice el contrato.
+
+Te paso:
+1. Las liquidaciones o el extracto de comisiones [adjunta o pega]
+2. Las condiciones del contrato: porcentajes, cuotas y alquiler [pega]
+3. Lo cobrado con tarjeta según el programa de recepción [indica]
+
+Cómo trabajas:
+· Suma comisiones, cuotas y alquileres por mes.
+· Calcula el porcentaje real sobre lo cobrado, también por tipo de tarjeta si viene separado.
+· Marca cada cargo que no aparece en el contrato.
+
+Entrega:
+LO QUE HAS PAGADO: por mes y total, con el porcentaje real.
+POR TIPO DE TARJETA: volumen, comisión y porcentaje.
+COBROS QUE NO CUADRAN CON EL CONTRATO: concepto e importe.
+PREGUNTAS PARA EL BANCO: con importes.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las condiciones que has pegado son las del contrato firmado que está en vigor.</li><li>Que el total cobrado con tarjeta coincide con lo que liquida el banco.</li></ul><div class="acc"><button class="hecho" type="button" data-m="18">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-19" data-m="19" style="--c:#2F6FE8">
+      <summary><span class="num">19</span><span class="tit"><b>Tickets y gastos</b><span class="chips"><span>Gastos menores</span><span>Para la gestoría</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Convierte las fotos de los tickets de compras pequeñas en una tabla ordenada para la gestoría, por departamento. Lo usas a final de mes con el sobre de tickets: la ferretería o el supermercado del domingo que faltó leche.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las fotos de los tickets del mes</li><li>La lista de tus departamentos</li><li>Quién hizo cada compra, por puesto, si lo sabes</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una tabla de gastos por fecha y departamento, los tickets que conviene cambiar por factura y el total del mes.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>19 · Tickets y gastos</span><button class="copy" type="button" data-t="p-19">Copiar</button></div><pre id="p-19">Actúa como administrativo de hotel que cada mes ordena cientos de tickets de compras pequeñas para la gestoría. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero pasar los tickets de gastos de [mes] a una tabla para la gestoría.
+
+Te paso:
+1. Las fotos de los tickets [adjunta]
+2. Mis departamentos [cocina, bar, pisos, mantenimiento…]
+3. Quién hizo cada compra, solo por puesto [indica, si lo sé]
+
+Cómo trabajas:
+· Saca de cada ticket fecha, comercio, concepto, importe y el IVA si aparece.
+· Asigna cada uno a un departamento.
+· Marca los ilegibles.
+· Aparta los que quizá haya que cambiar por factura a nombre del hotel.
+
+Entrega:
+TABLA DE GASTOS: fecha, comercio, concepto, departamento e importe.
+POR DEPARTAMENTO: total de cada uno.
+TICKETS A REVISAR: ilegibles o incompletos.
+PARA PEDIR FACTURA: comercio, fecha e importe.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Esto lo revisa mi gestoría antes de presentar nada.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los importes de los tickets borrosos son los correctos, mirando el papel.</li><li>Con la gestoría, qué tickets necesitan factura completa.</li></ul><div class="acc"><button class="hecho" type="button" data-m="19">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-20" data-m="20" style="--c:#2F6FE8">
+      <summary><span class="num">20</span><span class="tit"><b>Tarjetas de empresa</b><span class="chips"><span>Tarjetas</span><span>Justificantes</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Cruza el extracto de las tarjetas del hotel con los tickets y facturas y te dice qué cargos no tienen justificante. Lo usas cada mes con la tarjeta de dirección y la de compras por internet, donde se cuelan suscripciones que nadie recuerda haber contratado.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El extracto de cada tarjeta del mes, sin el número completo de la tarjeta</li><li>Los tickets y facturas de esas compras (PDF o fotos)</li><li>Qué puesto usa cada tarjeta</li></ul><h4>Lo que te devuelve</h4><p class="dev">La lista de cargos con y sin justificante, las suscripciones que se repiten y los cargos raros.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>20 · Tarjetas de empresa</span><button class="copy" type="button" data-t="p-20">Copiar</button></div><pre id="p-20">Actúa como controller de un grupo hotelero que revisa cada mes los gastos de las tarjetas de empresa de varios hoteles. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero revisar los cargos de las tarjetas del hotel de [mes] y saber cuáles no tienen justificante.
+
+Te paso:
+1. El extracto de cada tarjeta, sin el número completo [exporta o pega]
+2. Los tickets y facturas de esas compras [adjunta]
+3. Qué puesto usa cada tarjeta [indica: dirección, mantenimiento, compras]
+
+Cómo trabajas:
+· Llama a cada tarjeta por el puesto que la usa.
+· Empareja cada cargo con su ticket o factura por importe, fecha y comercio.
+· Marca suscripciones repetidas.
+· Señala cargos que no encajan con el uso de esa tarjeta.
+
+Entrega:
+CON JUSTIFICANTE: cargos e importe por tarjeta.
+SIN JUSTIFICANTE: fecha, comercio e importe.
+SUSCRIPCIONES: servicio, importe mensual y tarjeta.
+AVISOS: cargos raros y por qué.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las suscripciones marcadas se siguen usando antes de darlas de baja.</li><li>Pedir los justificantes que faltan a quien usa cada tarjeta antes de cerrar el mes.</li></ul><div class="acc"><button class="hecho" type="button" data-m="20">Marcar como hecho</button></div></div>
+    </details></div>
+</section>
+<section class="fase" id="b-3" style="--c:#E3222A">
+  <div class="fcab"><i>3</i><div><p class="eyebrow">Bloque 3 de 5 · skills 21 a 30</p><h2>Cierre e impuestos</h2></div></div>
+  <p class="h2sub">El cierre de cada mes y lo que le llevas a la gestoría, ordenado y sin prisas el último día.</p>
+  <div class="mods">
+    <details class="mod" id="m-21" data-m="21" style="--c:#E3222A">
+      <summary><span class="num">21</span><span class="tit"><b>Cierre de mes</b><span class="chips"><span>Fin de mes</span><span>Cuadre</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Cruza lo que dice el programa de recepción con lo que ha contabilizado la gestoría y te saca la lista de lo que falta para cerrar. Lo usas los dos primeros días del mes, antes de mandar nada a la propiedad.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El resumen de ingresos del mes por departamento, exportado del programa de recepción</li><li>El Excel de la gestoría con lo contabilizado ese mes</li><li>Las facturas de proveedores recibidas y la lista de los que facturan cada mes</li></ul><h4>Lo que te devuelve</h4><p class="dev">Las diferencias de ingresos explicadas, las facturas que faltan con su importe estimado y las tareas para cerrar el mes.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>21 · Cierre de mes</span><button class="copy" type="button" data-t="p-21">Copiar</button></div><pre id="p-21">Actúa como jefe de administración hotelera con cien cierres de mes hechos. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero cerrar [mes] antes de mandar los números a la propiedad.
+
+Te paso:
+1. Ingresos del mes por departamento, del programa de recepción [pega o adjunta]
+2. Lo contabilizado por la gestoría [pega o adjunta]
+3. Facturas de proveedores recibidas y proveedores que facturan cada mes [pega]
+Antes, quita números de cuenta y datos de huéspedes.
+
+Cómo trabajas:
+· Compara cada departamento y explica cada diferencia con los datos.
+· Detecta proveedores habituales sin factura y estima su importe con el mes anterior, como provisional.
+· Ordena lo pendiente por responsable y fecha.
+
+Entrega:
+CUADRE DE INGRESOS: programa frente a contabilidad, diferencia y motivo.
+FACTURAS QUE FALTAN: proveedor, importe estimado y de dónde sale.
+TAREAS PARA CERRAR: tarea, responsable y fecha.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Esto lo revisa mi gestoría antes de presentar nada.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> Hotel de 80 habitaciones en la costa, cierre de noviembre. Del programa de recepción: habitaciones 96.400,00 €, restaurante y bar 21.350,00 €, otros 2.180,00 €. Del Excel de la gestoría: habitaciones 94.150,00 €, restaurante y bar 21.350,00 €, otros 2.180,00 €. El listado de reservas facturadas del mes. Facturas de proveedores recibidas: faltan la lavandería externa (en octubre fueron 3.120,00 €) y la luz (noviembre del año pasado, 4.380,00 €).</p><div class="res"><b>CUADRE DE INGRESOS</b><span>Programa de recepción: 119.930,00 €. Contabilidad: 117.680,00 €.</span><span>· Diferencia: 2.250,00 €, toda en habitaciones.</span><span>· Coincide con la estancia de la empresa del polígono (del 24 al 28), que está en el programa y sin factura emitida.</span><span>· Restaurante y bar (21.350,00 €) y otros (2.180,00 €) cuadran.</span><span class="sp"></span><b>FACTURAS QUE FALTAN</b><span>· Lavandería externa: estimado con octubre, 3.120,00 €. Provisional.</span><span>· Luz: estimado con noviembre del año pasado, 4.380,00 €. Provisional.</span><span>· Total pendiente de factura: 7.500,00 €.</span><span class="sp"></span><b>TAREAS PARA CERRAR</b><span>· Recepción: emitir la factura de la empresa del polígono antes del día 3.</span><span>· Administración: pedir a la lavandería la factura de noviembre.</span><span>· Dirección: avisar a la gestoría de las dos estimaciones provisionales.</span><span class="sp"></span><b>PARA REVISAR</b><span>· Que la estancia del polígono no tenga ya una factura a nombre de otra empresa.</span><span>· Si la factura de la luz trae ajustes de meses anteriores.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que cada estimación provisional se cambie por la factura real cuando llegue</li><li>Que las diferencias de ingresos no sean facturas ya emitidas con fecha de otro mes</li></ul><div class="acc"><button class="hecho" type="button" data-m="21">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-22" data-m="22" style="--c:#E3222A">
+      <summary><span class="num">22</span><span class="tit"><b>Cierre de caja diario</b><span class="chips"><span>Recepción</span><span>Cada día</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Cuadra cada mañana la caja de la noche anterior, separando efectivo, tarjeta, transferencias y cargos a habitación. Lo usas cuando el turno de noche deja una diferencia de 40 € y nadie sabe de dónde sale.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El informe de cierre de caja del programa de recepción</li><li>El cierre del datáfono del mismo día</li><li>El recuento de efectivo que hizo el turno de noche, con el fondo de caja</li></ul><h4>Lo que te devuelve</h4><p class="dev">Si la caja cuadra, cuánto se descuadra en cada forma de pago y qué movimiento puede explicarlo.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>22 · Cierre de caja diario</span><button class="copy" type="button" data-t="p-22">Copiar</button></div><pre id="p-22">Actúa como auditor nocturno de hotel con años revisando cajas de recepción y de bar. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero cuadrar la caja del [fecha] y saber de dónde sale cualquier diferencia.
+
+Te paso:
+1. Cierre de caja del programa de recepción [pega o adjunta]
+2. Cierre del datáfono del mismo día [pega]
+3. Recuento de efectivo del turno, con el fondo de caja [pega]
+Antes, quita números de tarjeta y nombres de huéspedes; deja el número de habitación.
+
+Cómo trabajas:
+· Separa efectivo, tarjeta, transferencias y cargos a habitación.
+· Compara cada forma de pago con su comprobante y calcula la diferencia.
+· Si no cuadra, busca el movimiento que lo explica, por ejemplo un cobro repetido o una devolución sin anotar.
+
+Entrega:
+CUADRE: programa frente a lo real, por forma de pago.
+POSIBLES CAUSAS: movimiento, hora e importe.
+NOTA PARA EL TURNO: qué corregir y cómo anotarlo.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que el fondo de caja de partida sea el mismo que dejó el turno anterior</li><li>Que cada devolución en efectivo tenga su justificante firmado</li></ul><div class="acc"><button class="hecho" type="button" data-m="22">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-23" data-m="23" style="--c:#E3222A">
+      <summary><span class="num">23</span><span class="tit"><b>Papeles para la gestoría</b><span class="chips"><span>Gestoría</span><span>Fin de mes</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Ordena todo lo que la gestoría necesita del mes y te dice qué falta antes de mandarlo. Lo usas el día 1, para no recibir el día 12 el correo de «nos faltan cuatro facturas».</p><h4>Lo que le pasas</h4><ul class="pasos"><li>La lista de facturas recibidas y emitidas del mes: archivo, proveedor o cliente, fecha e importe</li><li>El correo o la lista con lo que te pide tu gestoría cada mes</li><li>Los movimientos del banco del mes, sin números de cuenta completos</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una lista de envío ordenada, lo que falta y a quién pedirlo, y el correo para la gestoría listo para mandar.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>23 · Papeles para la gestoría</span><button class="copy" type="button" data-t="p-23">Copiar</button></div><pre id="p-23">Actúa como administrativo de hotel con diez años preparando los papeles del mes para la gestoría. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero mandar a la gestoría todo lo de [mes], completo.
+
+Te paso:
+1. Facturas recibidas y emitidas: proveedor o cliente, fecha e importe [pega]
+2. Lo que me pide mi gestoría cada mes [pega su correo]
+3. Movimientos del banco del mes [pega o adjunta]
+Antes, quita números de cuenta y datos de huéspedes.
+
+Cómo trabajas:
+· Agrupa los papeles como pide mi gestoría.
+· Cruza el banco con las facturas y señala los pagos sin factura.
+· Propón un nombre de archivo: fecha, proveedor e importe.
+
+Entrega:
+LISTA DE ENVÍO: carpeta, documento y si está o falta.
+LO QUE FALTA: documento y a quién pedírselo.
+CORREO PARA LA GESTORÍA: breve, con lo que va y lo que falta.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Esto lo revisa mi gestoría antes de presentar nada.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los pagos del banco sin factura no sean recibos domiciliados que la gestoría ya tiene</li><li>Que el correo diga qué documentos llegarán más tarde y en qué fecha</li></ul><div class="acc"><button class="hecho" type="button" data-m="23">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-24" data-m="24" style="--c:#E3222A">
+      <summary><span class="num">24</span><span class="tit"><b>IVA trimestral</b><span class="chips"><span>Impuestos</span><span>Trimestre</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Prepara el resumen del IVA del trimestre con lo cobrado y lo pagado, para llegar a la gestoría con las cuentas hechas y las facturas raras ya localizadas. Lo usas en cuanto acaba el trimestre, antes de que la gestoría te pida los papeles.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las facturas emitidas del trimestre con base, tipo de IVA y cuota, exportadas del programa de recepción o de facturación</li><li>Las facturas recibidas de proveedores con los mismos datos</li><li>Los tipos de IVA que te ha confirmado tu gestoría para cada servicio</li></ul><h4>Lo que te devuelve</h4><p class="dev">Un resumen del IVA cobrado y pagado por tipo, con las facturas dudosas señaladas, para que la gestoría lo revise y lo presente.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>24 · IVA trimestral</span><button class="copy" type="button" data-t="p-24">Copiar</button></div><pre id="p-24">Actúa como técnico de administración hotelera que prepara el IVA trimestral con la gestoría. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero preparar el IVA del [trimestre] para que mi gestoría lo revise.
+
+Te paso:
+1. Facturas emitidas: número, base, tipo de IVA y cuota (el IVA en euros) [pega]
+2. Facturas recibidas con los mismos datos [pega]
+3. Tipos de IVA que me ha confirmado mi gestoría para cada servicio [escríbelos]
+Antes, quita los nombres de huéspedes particulares.
+
+Cómo trabajas:
+· Usa solo los tipos que te paso. Si una factura lleva otro, señálala sin corregirla.
+· Suma bases y cuotas por tipo, en emitidas y en recibidas.
+· Busca facturas repetidas y saltos de numeración.
+
+Entrega:
+IVA COBRADO E IVA PAGADO: base y cuota por tipo, con totales.
+DIFERENCIA: cobrado menos pagado, orientativa.
+FACTURAS DUDOSAS: número, motivo y qué preguntar.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Esto lo revisa mi gestoría antes de presentar nada.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los tipos de IVA de cada servicio sean los que te ha confirmado la gestoría</li><li>Que estén todos los abonos y facturas rectificativas del trimestre</li></ul><div class="acc"><button class="hecho" type="button" data-m="24">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-25" data-m="25" style="--c:#E3222A">
+      <summary><span class="num">25</span><span class="tit"><b>Calendario fiscal</b><span class="chips"><span>Impuestos</span><span>Fechas</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te deja en una tabla lo que presenta tu gestoría durante el año y lo que tienes que mandarle antes de cada fecha. Lo usas en enero o al cambiar de gestoría, para que ningún plazo te pille en pleno puente de diciembre.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>La lista de impuestos y declaraciones que presenta el hotel, con las fechas que te ha dado tu gestoría</li><li>Las fechas fuertes del hotel: temporada alta, cierre por vacaciones, eventos grandes</li><li>Quién prepara cada cosa en el hotel, con puesto y nombre de pila</li></ul><h4>Lo que te devuelve</h4><p class="dev">Un calendario mes a mes con cada presentación, lo que hay que mandar a la gestoría, la fecha interna y el responsable.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>25 · Calendario fiscal</span><button class="copy" type="button" data-t="p-25">Copiar</button></div><pre id="p-25">Actúa como responsable de administración hotelera que organiza cada año las fechas de impuestos con la gestoría. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero un calendario de [año] con lo que presenta mi gestoría y lo que le mando antes.
+
+Te paso:
+1. Declaraciones del hotel con las fechas que me ha dado mi gestoría [pega]
+2. Fechas fuertes: temporada alta, cierres, eventos [pega]
+3. Responsable de cada cosa: puesto y nombre de pila [pega]
+
+Cómo trabajas:
+· Usa solo mis fechas. Si falta alguna, «a confirmar con la gestoría».
+· Pon una fecha interna para mandarle los papeles [número] días antes.
+· Avisa si una fecha interna cae en temporada alta o en puente.
+
+Entrega:
+CALENDARIO: mes, declaración, fecha de la gestoría, fecha interna y responsable.
+CHOQUES: fechas en picos de trabajo y propuesta.
+RECORDATORIOS: texto para el móvil.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Esto lo revisa mi gestoría antes de presentar nada.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que todas las fechas las haya confirmado tu gestoría para este año</li><li>Que cada responsable sepa qué tiene que preparar y para cuándo</li></ul><div class="acc"><button class="hecho" type="button" data-m="25">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-26" data-m="26" style="--c:#E3222A">
+      <summary><span class="num">26</span><span class="tit"><b>Tasa turística</b><span class="chips"><span>Impuestos</span><span>Estancias</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Si en tu zona se cobra tasa turística, calcula lo que tocaba cobrar estancia por estancia y te señala las que no cuadran antes de pasárselo a la gestoría. Lo usas al final de cada periodo, sobre todo después de meses con muchos grupos.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Si hay tasa turística en tu municipio, con las tarifas y exenciones que te ha confirmado tu gestoría</li><li>El listado de estancias del periodo del programa de recepción: noches, personas, edades si cuentan y tasa cobrada, sin nombres</li><li>El total de tasa cobrada que sale en el programa</li></ul><h4>Lo que te devuelve</h4><p class="dev">Lo que tocaba cobrar, lo que se cobró y las estancias con diferencias, listo para que la gestoría lo revise.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>26 · Tasa turística</span><button class="copy" type="button" data-t="p-26">Copiar</button></div><pre id="p-26">Actúa como técnico de administración hotelera con años preparando la tasa turística con la gestoría. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. En mi zona [hay o no sé si hay] tasa turística. Quiero preparar la del [periodo].
+
+Te paso:
+1. Tarifas, tope de noches y exenciones que confirma mi gestoría [escríbelas]
+2. Estancias: reserva, noches, personas, edades y tasa cobrada [pega]
+3. Total de tasa del programa de recepción [pega]
+Antes, quita nombres, DNI y datos de huéspedes.
+
+Cómo trabajas:
+· Si no sé si hay tasa, no calcules y dame las preguntas para la gestoría.
+· Calcula por estancia lo que tocaba cobrar y compáralo con lo cobrado.
+· Señala exenciones sin motivo y estancias por encima del tope.
+
+Entrega:
+RESUMEN: lo que tocaba, lo cobrado y la diferencia.
+ESTANCIAS CON DIFERENCIA: reserva, motivo posible e importe.
+PREGUNTAS PARA LA GESTORÍA.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Esto lo revisa mi gestoría antes de presentar nada.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las tarifas y exenciones sean las de este año en tu municipio, confirmadas por la gestoría</li><li>Que las estancias de grupos tengan bien puesto el número de personas</li></ul><div class="acc"><button class="hecho" type="button" data-m="26">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-27" data-m="27" style="--c:#E3222A">
+      <summary><span class="num">27</span><span class="tit"><b>Nóminas y seguros</b><span class="chips"><span>Personal</span><span>Gestoría</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Ordena el coste de nóminas y Seguridad Social del mes por departamento y te avisa de lo que se sale de lo normal. Lo usas cuando llega el resumen de la gestoría y no entiendes por qué en agosto pisos costó tanto.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El resumen de costes de personal del mes que manda la gestoría, por departamento o puesto</li><li>El mismo resumen de un mes de referencia (el anterior o el del año pasado)</li><li>Altas, bajas, vacaciones y horas extra del mes por departamento, y las habitaciones ocupadas</li></ul><h4>Lo que te devuelve</h4><p class="dev">El coste de personal por departamento comparado con el mes de referencia, con cada subida explicada.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>27 · Nóminas y seguros</span><button class="copy" type="button" data-t="p-27">Copiar</button></div><pre id="p-27">Actúa como responsable de personal en hoteles que explica a la dirección cada euro de la nómina. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero entender el coste de personal de [mes] para la propiedad.
+
+Te paso:
+1. Resumen de la gestoría por departamento: sueldos brutos y Seguridad Social a cargo del hotel [pega]
+2. El mismo resumen de [mes de referencia] [pega]
+3. Altas, bajas, vacaciones, horas extra y habitaciones ocupadas del mes [pega]
+Por departamento o puesto, sin sueldos con nombre.
+
+Cómo trabajas:
+· Suma por departamento sueldos y Seguridad Social.
+· Compara con el mes de referencia y explica cada cambio.
+· Calcula el coste de personal por habitación ocupada en pisos y en recepción.
+
+Entrega:
+COSTE POR DEPARTAMENTO: este mes y el de referencia.
+QUÉ HA CAMBIADO: departamento, diferencia y motivo.
+DUDAS PARA LA GESTORÍA: conceptos o importes raros.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Esto lo revisa mi gestoría antes de presentar nada.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los dos resúmenes sean del mismo tipo de mes, sin atrasos de otros meses mezclados</li><li>Que en el documento final no aparezca ningún sueldo con nombre antes de compartirlo</li></ul><div class="acc"><button class="hecho" type="button" data-m="27">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-28" data-m="28" style="--c:#E3222A">
+      <summary><span class="num">28</span><span class="tit"><b>Inversiones y reformas</b><span class="chips"><span>Obras</span><span>Propiedad</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Controla lo gastado en una obra o en equipamiento frente a lo presupuestado y propone qué facturas son inversión y cuáles reparación, para que la gestoría lo trate bien. Lo usas al acabar la reforma de la segunda planta o al cambiar la caldera.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El presupuesto aprobado de la obra o la compra, por partidas</li><li>Las facturas de la obra: proveedor, concepto, fecha e importe</li><li>Los pagos hechos y los pendientes, con fecha</li></ul><h4>Lo que te devuelve</h4><p class="dev">Lo gastado frente a lo presupuestado por partida, lo que queda por pagar y las facturas que la gestoría tiene que clasificar.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>28 · Inversiones y reformas</span><button class="copy" type="button" data-t="p-28">Copiar</button></div><pre id="p-28">Actúa como responsable financiero de un grupo hotelero que ha controlado reformas con el hotel abierto. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero controlar lo gastado en [obra o compra] y preparar la información para la propiedad y la gestoría.
+
+Te paso:
+1. Presupuesto aprobado por partidas [pega o adjunta]
+2. Facturas de la obra: proveedor, concepto, fecha e importe [pega o adjunta]
+3. Pagos hechos y pendientes, con fecha [pega]
+Antes, quita números de cuenta.
+
+Cómo trabajas:
+· Asigna cada factura a una partida y calcula la desviación.
+· Propón qué facturas parecen inversión (algo nuevo que dura años) y cuáles reparación. Lo decide la gestoría.
+· Calcula lo que queda por pagar y cuándo.
+
+Entrega:
+PRESUPUESTO FRENTE A GASTADO: partida, presupuesto, gastado y diferencia.
+INVERSIÓN O REPARACIÓN: factura, propuesta y motivo.
+PAGOS PENDIENTES: proveedor, importe y fecha.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Esto lo revisa mi gestoría antes de presentar nada.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que la gestoría confirme qué facturas se tratan como inversión</li><li>Que cada extra de obra tenga un presupuesto firmado detrás</li></ul><div class="acc"><button class="hecho" type="button" data-m="28">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-29" data-m="29" style="--c:#E3222A">
+      <summary><span class="num">29</span><span class="tit"><b>Seguros del hotel</b><span class="chips"><span>Pólizas</span><span>Renovación</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Resume en una tabla lo que cubre cada póliza del hotel y cuándo vence, y te señala huecos y coberturas repetidas. Lo usas dos meses antes de renovar, o el día después de una fuga de agua en la cocina.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las condiciones particulares de cada póliza en PDF</li><li>Los recibos del último año, con importe y fecha</li><li>Lo que ha cambiado en el hotel desde la última renovación: obras, equipos o servicios nuevos</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una tabla de pólizas con coberturas, límites, franquicias y vencimientos, y las preguntas para el corredor.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>29 · Seguros del hotel</span><button class="copy" type="button" data-t="p-29">Copiar</button></div><pre id="p-29">Actúa como responsable de riesgos de cadena hotelera que revisa cada año las pólizas con el corredor. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero saber qué tengo asegurado y qué preguntar antes de renovar en [mes].
+
+Te paso:
+1. Condiciones particulares de cada póliza [adjunta los PDF]
+2. Recibos del último año: importe y fecha [pega]
+3. Cambios desde la última renovación: obras, equipos o servicios nuevos [pega]
+Antes, tapa los números de cuenta.
+
+Cómo trabajas:
+· Saca de cada póliza qué cubre, límite, franquicia (lo que pagas tú en cada siniestro), precio y vencimiento.
+· Cruza las coberturas con los riesgos de mi hotel y con los cambios. Señala huecos y riesgos cubiertos dos veces.
+· Usa solo lo que ponen los documentos.
+
+Entrega:
+TABLA DE PÓLIZAS: aseguradora, riesgo, límite, franquicia, precio y vencimiento.
+HUECOS Y SOLAPES: qué falta o se paga dos veces.
+PREGUNTAS PARA EL CORREDOR: por importancia.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que el capital asegurado del edificio y del contenido esté al día tras las últimas obras</li><li>Que el corredor confirme por escrito cualquier hueco antes de dar nada por cubierto</li></ul><div class="acc"><button class="hecho" type="button" data-m="29">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-30" data-m="30" style="--c:#E3222A">
+      <summary><span class="num">30</span><span class="tit"><b>Contratos de proveedores</b><span class="chips"><span>Proveedores</span><span>Precios</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Pone en una tabla lo que firmaste con cada proveedor: precio, subidas, permanencia y cómo darse de baja. Lo usas antes de que la lavandería externa te suba el precio por kilo en enero o cuando quieres pedir otra oferta.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Los contratos en PDF: lavandería, limpieza, ascensores, alarmas, telefonía…</li><li>La última factura de cada proveedor</li><li>Los contratos que quieres renegociar o cambiar este año</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una tabla de contratos con precio, subidas, permanencia, preaviso y renovación, y las facturas que no cuadran con lo firmado.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>30 · Contratos de proveedores</span><button class="copy" type="button" data-t="p-30">Copiar</button></div><pre id="p-30">Actúa como responsable de compras de una cadena hotelera que renegocia cada año los contratos de servicios. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero saber qué tengo firmado con cada proveedor y qué fechas no se me pueden pasar.
+
+Te paso:
+1. Contratos de servicios [adjunta los PDF]
+2. Última factura de cada proveedor [adjunta o pega]
+3. Contratos que quiero renegociar este año [escríbelos]
+Antes, tapa números de cuenta y firmas.
+
+Cómo trabajas:
+· Saca de cada contrato precio, cómo sube, permanencia, preaviso de baja y fecha de renovación.
+· Compara la última factura con lo firmado y señala subidas que el contrato no recoge.
+· Ordénalos por la fecha límite para avisar si no quiero renovar.
+
+Entrega:
+TABLA DE CONTRATOS: proveedor, servicio, precio, subidas, permanencia, preaviso y renovación.
+FACTURAS QUE NO CUADRAN: proveedor, lo firmado, lo facturado y la diferencia.
+FECHAS DE AVISO: contrato, día límite y qué hacer.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que el aviso de baja se mande por el medio que pide el contrato</li><li>Que cada subida aplicada en factura aparezca en lo firmado</li></ul><div class="acc"><button class="hecho" type="button" data-m="30">Marcar como hecho</button></div></div>
+    </details></div>
+</section>
+<section class="fase" id="b-4" style="--c:#2F9C88">
+  <div class="fcab"><i>4</i><div><p class="eyebrow">Bloque 4 de 5 · skills 31 a 40</p><h2>Control de costes</h2></div></div>
+  <p class="h2sub">Presupuesto, previsión de caja y cuánto te cuesta de verdad cada habitación, cada desayuno y cada kilo de ropa.</p>
+  <div class="mods">
+    <details class="mod" id="m-31" data-m="31" style="--c:#2F9C88">
+      <summary><span class="num">31</span><span class="tit"><b>Presupuesto anual</b><span class="chips"><span>Año</span><span>Propiedad</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Prepara el presupuesto del año que viene partiendo de lo real de este año y de lo que pide la propiedad, con cada cifra explicada. Lo usas en noviembre o diciembre, cuando la propiedad te pide «los números de 2027» para la semana que viene.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Ocupación, precio medio por habitación vendida e ingresos de este año, mes a mes, del programa de recepción</li><li>Los gastos del año por partida, del Excel de la gestoría</li><li>Lo que pide la propiedad y lo que ya sabes del año que viene: subida de convenio, obras, ferias</li></ul><h4>Lo que te devuelve</h4><p class="dev">Un presupuesto de ingresos y gastos para el año que viene, comparado con este, con lo que hay que confirmar.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>31 · Presupuesto anual</span><button class="copy" type="button" data-t="p-31">Copiar</button></div><pre id="p-31">Actúa como director financiero de cadena hotelera que hace presupuestos para hoteles urbanos y de costa. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Tengo que presentar a la propiedad el presupuesto de [año].
+
+Te paso:
+1. Ocupación, precio medio por habitación vendida e ingresos de este año, por mes [pega]
+2. Gastos del año por partida [pega]
+3. Lo que pide la propiedad y lo que ya sé: convenio, obras, ferias [pega]
+
+Cómo trabajas:
+· Calcula habitaciones disponibles, vendidas e ingreso con la ocupación y el precio previstos.
+· Cambia los gastos solo con lo que te paso; el resto, igual y «a confirmar».
+· Compara cada línea con este año, en euros y en porcentaje.
+
+Entrega:
+INGRESOS: disponibles, vendidas, precio medio e ingreso, con este año.
+GASTOS: partida, este año, el próximo y motivo.
+LO QUE QUEDA: ingresos menos gastos, los dos años.
+RIESGOS: qué puede hacer que no se cumpla.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> Hotel urbano de empresa de 80 habitaciones en una ciudad media, sin restaurante (el desayuno va incluido en el precio). 2026: ocupación media 68 %, precio medio por habitación vendida 92,00 €. Gastos 2026: personal 690.000,00 €, energía 118.000,00 €, resto de gastos 410.000,00 €. La propiedad pide para 2027 una ocupación del 70 % y un precio medio de 95,00 €. La gestoría calcula una subida de convenio del 3 %.</p><div class="res"><b>INGRESOS 2027</b><span>· Habitaciones disponibles: 80 × 365 = 29.200.</span><span>· Vendidas al 70 %: 20.440 (en 2026, 19.856).</span><span>· Ingreso a 95,00 €: 1.941.800,00 € (en 2026, 1.826.752,00 €).</span><span>· Subida: 115.048,00 €, un 6,30 % más.</span><span class="sp"></span><b>GASTOS 2027</b><span>· Personal con la subida del 3 %: 710.700,00 €.</span><span>· Energía: 118.000,00 €, igual que 2026. A confirmar con la tarifa nueva.</span><span>· Resto de gastos: 410.000,00 €, sin cambios. A confirmar.</span><span>· Total: 1.238.700,00 € (en 2026, 1.218.000,00 €).</span><span class="sp"></span><b>LO QUE QUEDA</b><span>Ingresos menos gastos.</span><span>· 2027: 703.100,00 €. 2026: 608.752,00 €.</span><span>· Diferencia: 94.348,00 € más.</span><span class="sp"></span><b>PARA REVISAR</b><span>· Si el 70 % aguanta con las ferias y congresos ya confirmados para 2027.</span><span>· La tarifa de luz y gas que entra en enero, porque la energía está copiada de 2026.</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que la ocupación prevista encaje con las ferias, congresos y festivos del año</li><li>Que la subida de convenio sea la que ha calculado tu gestoría</li></ul><div class="acc"><button class="hecho" type="button" data-m="31">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-32" data-m="32" style="--c:#2F9C88">
+      <summary><span class="num">32</span><span class="tit"><b>Real frente a presupuesto</b><span class="chips"><span>Cada mes</span><span>Desvíos</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Compara lo que ha pasado en el mes con lo que pusiste en el presupuesto y te dice qué partidas se han desviado y por qué. Lo usas antes de la reunión mensual con la propiedad, cuando te van a preguntar por qué la luz de agosto salió tan cara.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El presupuesto del mes y del acumulado del año, por partida</li><li>Lo real del mes y del acumulado, del Excel de la gestoría o de tu cierre</li><li>Lo que pasó en el mes: un grupo que se cayó, una avería, una subida de un proveedor</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una tabla de real frente a presupuesto con las desviaciones grandes explicadas en frases cortas y un mensaje para la propiedad.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>32 · Real frente a presupuesto</span><button class="copy" type="button" data-t="p-32">Copiar</button></div><pre id="p-32">Actúa como director financiero de hotel que cada mes explica a la propiedad en qué se ha ido el dinero. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero comparar [mes] con el presupuesto y explicar cada desviación a la propiedad.
+
+Te paso:
+1. Presupuesto del mes y del acumulado, por partida [pega o adjunta]
+2. Real del mes y del acumulado, con las mismas partidas [pega o adjunta]
+3. Lo que pasó en el mes que pueda explicar diferencias [escríbelo]
+
+Cómo trabajas:
+· Calcula la diferencia en euros y en porcentaje, del mes y del acumulado.
+· Destaca solo las desviaciones de más de [importe] € o del [porcentaje] %.
+· Explica cada una con lo que te cuento. Si no hay explicación, escribe «sin explicar» y dime qué mirar.
+
+Entrega:
+TABLA: partida, presupuesto, real y diferencia.
+DESVIACIONES GRANDES: partida, importe y motivo.
+MENSAJE PARA LA PROPIEDAD: un párrafo corto y claro.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que el real del mes esté cerrado y las facturas provisionales estén señaladas</li><li>Que el presupuesto que usas sea el último aprobado por la propiedad</li></ul><div class="acc"><button class="hecho" type="button" data-m="32">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-33" data-m="33" style="--c:#2F9C88">
+      <summary><span class="num">33</span><span class="tit"><b>Previsión de caja</b><span class="chips"><span>Caja</span><span>Meses</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te dice cuánto dinero vas a tener en el banco al final de cada uno de los próximos seis meses, con lo que vas a cobrar y lo que vas a pagar. Lo usas antes de la temporada baja, para saber si llegas a marzo sin pedir nada al banco.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El saldo del banco de hoy, sin número de cuenta</li><li>Reservas confirmadas y anticipos por mes, del programa de recepción</li><li>Los pagos fijos y previstos: nóminas, Seguridad Social, alquiler, préstamos, proveedores e impuestos con las fechas que te da la gestoría</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una previsión mes a mes de entradas, salidas y saldo final, con los meses apurados señalados.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>33 · Previsión de caja</span><button class="copy" type="button" data-t="p-33">Copiar</button></div><pre id="p-33">Actúa como tesorero de cadena hotelera que ha pasado muchas temporadas bajas sin quedarse sin dinero. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero saber cuánto tendré en el banco al final de cada mes, de [mes] a [mes].
+
+Te paso:
+1. Saldo del banco de hoy [escríbelo]
+2. Reservas confirmadas y anticipos por mes [pega o adjunta]
+3. Pagos con su mes: nóminas, Seguridad Social, préstamos, proveedores e impuestos según mi gestoría [pega]
+Antes, quita números de cuenta.
+
+Cómo trabajas:
+· Parte del saldo de hoy y suma entradas y salidas mes a mes.
+· Como ingreso seguro, solo reservas confirmadas; cualquier estimación, aparte.
+· Pon cada cobro en el mes en que entra, como la empresa del polígono que paga a 60 días.
+
+Entrega:
+PREVISIÓN MES A MES: entradas, salidas y saldo final.
+MESES APURADOS: cuánto falta y qué pagos se podrían mover.
+SUPUESTOS: de dónde sale cada cifra.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los cobros de empresas y agencias estén en el mes en que de verdad pagan</li><li>Que los impuestos y su mes sean los que te ha indicado la gestoría</li></ul><div class="acc"><button class="hecho" type="button" data-m="33">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-34" data-m="34" style="--c:#2F9C88">
+      <summary><span class="num">34</span><span class="tit"><b>Tesorería semanal</b><span class="chips"><span>Banco</span><span>Cada lunes</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Cada lunes te dice cuánto dinero vas a tener cada día de la semana y qué pagos conviene hacer ya o esperar unos días. Lo usas antes de firmar los pagos a proveedores del viernes.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Los saldos de las cuentas del hotel a hoy, sin números de cuenta</li><li>Los cobros previstos de la semana: transferencias de Booking, Expedia y similares, empresas y agencias</li><li>Los pagos que vencen esta semana y la siguiente</li></ul><h4>Lo que te devuelve</h4><p class="dev">El saldo previsto día a día de la semana y la lista de pagos ordenada por prioridad.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>34 · Tesorería semanal</span><button class="copy" type="button" data-t="p-34">Copiar</button></div><pre id="p-34">Actúa como tesorero de cadena hotelera que cada lunes decide qué se paga y qué puede esperar. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero ver la tesorería de la semana (el dinero del banco para el día a día) y decidir qué pago.
+
+Te paso:
+1. Saldos de hoy [escríbelos]
+2. Cobros previstos con fecha: Booking y similares, empresas, agencias [pega]
+3. Pagos que vencen esta semana y la siguiente [pega]
+4. Saldo mínimo que quiero tener siempre [escríbelo]
+Antes, quita números de cuenta.
+
+Cómo trabajas:
+· Calcula el saldo previsto de cada día.
+· Ordena los pagos: primero nóminas, Seguridad Social e impuestos; luego proveedores sin los que no hay servicio; después el resto.
+· Si un día baja del mínimo, propón qué pago mover sin recargo.
+
+Entrega:
+SALDO DÍA A DÍA.
+PAGOS DE LA SEMANA: proveedor, importe, día y prioridad.
+A VIGILAR: cobros que suelen llegar tarde.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las transferencias de Booking y similares lleguen el día que pones, mirando las últimas recibidas</li><li>Que ningún pago que se mueva tenga recargo o corte de servicio</li></ul><div class="acc"><button class="hecho" type="button" data-m="34">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-35" data-m="35" style="--c:#2F9C88">
+      <summary><span class="num">35</span><span class="tit"><b>Coste por habitación</b><span class="chips"><span>Pisos</span><span>Coste</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Calcula cuánto te cuesta dejar lista cada habitación ocupada, sumando personal de pisos, lavandería, amenities y productos de limpieza. Lo usas para ver si el coste se dispara en agosto o antes de pedir precio a otra empresa de limpieza.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las habitaciones ocupadas del mes, del programa de recepción</li><li>El coste de personal de pisos del mes por puesto, sin nombres</li><li>Las facturas del mes de lavandería, amenities y productos de limpieza</li></ul><h4>Lo que te devuelve</h4><p class="dev">El coste por habitación ocupada desglosado por partida y comparado con otros meses.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>35 · Coste por habitación</span><button class="copy" type="button" data-t="p-35">Copiar</button></div><pre id="p-35">Actúa como gobernanta general de cadena hotelera que controla al céntimo lo que cuesta dejar lista una habitación. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero saber cuánto me cuesta cada habitación ocupada en [mes].
+
+Te paso:
+1. Habitaciones ocupadas, con salidas y repasos si los tengo [pega]
+2. Coste de personal de pisos por puesto, con horas extra y refuerzos [pega]
+3. Facturas de lavandería, amenities (gel, champú…) y limpieza [pega o adjunta]
+4. Los mismos datos de [meses de referencia] [pega]
+Por puesto, sin nombres.
+
+Cómo trabajas:
+· Divide cada partida entre las habitaciones ocupadas.
+· Si hay salidas y repasos, calcula aparte lo que cuesta cada uno.
+· Compara con los meses de referencia y explica las subidas.
+
+Entrega:
+COSTE POR HABITACIÓN OCUPADA: por partida y total.
+COMPARACIÓN: mes a mes, con la diferencia.
+DÓNDE MIRAR: las partidas que más suben y qué comprobar.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las facturas sean del mismo mes que las habitaciones ocupadas</li><li>Que el coste de personal incluya refuerzos y horas extra si los hubo</li></ul><div class="acc"><button class="hecho" type="button" data-m="35">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-36" data-m="36" style="--c:#2F9C88">
+      <summary><span class="num">36</span><span class="tit"><b>Coste de desayunos</b><span class="chips"><span>Desayuno</span><span>Coste</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Calcula cuánto cuesta cada desayuno servido con las compras del buffet y te dice qué productos pesan más. Lo usas cuando el gasto del buffet sube y la ocupación sigue igual.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Los desayunos servidos del mes, incluidos en tarifa y vendidos aparte, del programa de recepción</li><li>Las compras de comida y bebida para desayunos del mes, por proveedor</li><li>El inventario de principio y de fin de mes del almacén de desayunos, si lo hacéis</li></ul><h4>Lo que te devuelve</h4><p class="dev">El coste de comida por desayuno servido, los productos que más pesan y propuestas para ajustar.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>36 · Coste de desayunos</span><button class="copy" type="button" data-t="p-36">Copiar</button></div><pre id="p-36">Actúa como jefe de alimentos y bebidas de cadena hotelera que ha ajustado buffets de 80 a 400 desayunos. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero saber cuánto cuesta cada desayuno servido en [mes] y dónde ajustar.
+
+Te paso:
+1. Desayunos servidos, incluidos en tarifa y vendidos aparte [pega]
+2. Compras para desayunos por proveedor y producto [pega o adjunta]
+3. Inventario inicial y final, si lo hay [pega]
+4. Los mismos datos de [mes de referencia] [pega]
+
+Cómo trabajas:
+· Consumo: inventario inicial más compras menos inventario final. Sin inventario, usa las compras y avísalo.
+· Divide entre desayunos servidos y compara con el mes de referencia.
+· Agrupa por familias (bollería, fruta, embutido, bebidas…) y busca las que más pesan.
+
+Entrega:
+COSTE POR DESAYUNO: este mes y el de referencia.
+FAMILIAS QUE MÁS PESAN: importe y porcentaje del total.
+PROPUESTAS: cambios de producto o de reposición.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los desayunos servidos incluyan los de niños y los del personal si come del buffet</li><li>Que las compras del restaurante o del bar no se mezclen con las del desayuno</li></ul><div class="acc"><button class="hecho" type="button" data-m="36">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-37" data-m="37" style="--c:#2F9C88">
+      <summary><span class="num">37</span><span class="tit"><b>Coste de lavandería</b><span class="chips"><span>Lavandería</span><span>Kilos</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Comprueba las facturas de la lavandería externa que cobra por kilo y te dice cuánto cuesta cada habitación ocupada. Lo usas cuando la factura de agosto llega más alta de lo que esperabas.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las facturas y albaranes de la lavandería del mes, con kilos y precio por kilo</li><li>El precio por kilo que pone el contrato</li><li>Las habitaciones ocupadas del mes y los cubiertos del restaurante si mandáis mantelería</li></ul><h4>Lo que te devuelve</h4><p class="dev">Los kilos y el coste por habitación ocupada, las diferencias entre albaranes y factura y lo que hay que reclamar.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>37 · Coste de lavandería</span><button class="copy" type="button" data-t="p-37">Copiar</button></div><pre id="p-37">Actúa como gobernanta general de cadena hotelera que revisa cada mes las facturas de lavandería externa. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero comprobar la factura de lavandería de [mes] y su coste por habitación ocupada.
+
+Te paso:
+1. Factura y albaranes del mes, con kilos y precio por kilo [pega o adjunta]
+2. Precio por kilo del contrato [pega]
+3. Habitaciones ocupadas y cubiertos si va mantelería [pega]
+4. Los mismos datos de [meses de referencia] [pega]
+
+Cómo trabajas:
+· Suma los kilos de los albaranes y compáralos con los facturados.
+· Comprueba el precio por kilo frente al contrato.
+· Calcula kilos y euros por habitación ocupada. Si los kilos por habitación suben sin motivo, avísame.
+
+Entrega:
+CUADRE DE ALBARANES Y FACTURA: kilos, precio y diferencia.
+COSTE POR HABITACIÓN OCUPADA: kilos y euros, con los meses de referencia.
+A RECLAMAR: concepto, importe y texto para la lavandería.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los albaranes estén firmados por alguien del hotel al entregar la ropa</li><li>Que la mantelería del restaurante se cargue a su departamento y no a pisos</li></ul><div class="acc"><button class="hecho" type="button" data-m="37">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-38" data-m="38" style="--c:#2F9C88">
+      <summary><span class="num">38</span><span class="tit"><b>Coste de energía</b><span class="chips"><span>Luz y gas</span><span>Consumo</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Ordena las facturas de luz, gas y agua y te dice cuánto gastas por habitación ocupada cada mes. Lo usas cuando llega la factura de la luz de agosto y quieres saber si sube por la ocupación o porque te cobran más caro cada kWh.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las facturas de luz, gas y agua de los últimos 12 meses, en PDF o con consumo e importe</li><li>Las habitaciones ocupadas de cada mes</li><li>Los cambios del año: piscina abierta, obras, equipos nuevos</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una tabla mes a mes de consumo, precio y coste por habitación ocupada, con los meses raros explicados.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>38 · Coste de energía</span><button class="copy" type="button" data-t="p-38">Copiar</button></div><pre id="p-38">Actúa como responsable de energía de cadena hotelera que revisa cada mes las facturas de suministros. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero entender mi gasto en luz, gas y agua de 12 meses y ver qué no encaja.
+
+Te paso:
+1. Facturas de 12 meses [adjunta los PDF o pega consumo e importe]
+2. Habitaciones ocupadas de cada mes [pega]
+3. Cambios del año que afecten al consumo [escríbelos]
+Antes, tapa números de cuenta.
+
+Cómo trabajas:
+· Saca de cada factura consumo (kWh o m³), importe y precio por unidad.
+· Separa si el gasto sube por consumir más o por pagar más caro.
+· Calcula el coste por habitación ocupada y busca meses que no encajan con la ocupación.
+
+Entrega:
+TABLA MES A MES: consumo, precio, importe y coste por habitación ocupada.
+MESES RAROS: mes, qué pasa y posible causa.
+PREGUNTAS PARA LA COMERCIALIZADORA Y PARA MANTENIMIENTO.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las facturas no traigan ajustes de otros meses que falseen la comparación</li><li>Que el precio por kWh de la factura sea el que firmaste en el contrato</li></ul><div class="acc"><button class="hecho" type="button" data-m="38">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-39" data-m="39" style="--c:#2F9C88">
+      <summary><span class="num">39</span><span class="tit"><b>Escandallos</b><span class="chips"><span>Cocina</span><span>Precios</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Hace la ficha de coste de cada plato (eso es un escandallo) con sus ingredientes y te dice cuánto te deja con el precio de carta. Lo usas antes de cambiar la carta o cuando sube el aceite.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>La receta de cada plato con cantidades por ración</li><li>Los precios de compra de los ingredientes, de las últimas facturas</li><li>El precio de carta de cada plato y el tipo de IVA que te indique tu gestoría</li></ul><h4>Lo que te devuelve</h4><p class="dev">La ficha de coste de cada plato, el porcentaje de coste sobre el precio sin IVA y los platos que dejan poco.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>39 · Escandallos</span><button class="copy" type="button" data-t="p-39">Copiar</button></div><pre id="p-39">Actúa como jefe de cocina de cadena hotelera que ha hecho escandallos para restaurante y room service. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero saber cuánto cuesta cada plato de [carta] y cuánto deja.
+
+Te paso:
+1. Recetas con cantidades por ración [pega]
+2. Precio de compra de cada ingrediente, de las últimas facturas [pega]
+3. Precio de carta con IVA y tipo de IVA que me indica mi gestoría [pega]
+
+Cómo trabajas:
+· Calcula el coste por ración con la merma (lo que se pierde al limpiar o cocinar); si falta, «a confirmar».
+· Quita el IVA al precio de carta y calcula el porcentaje de coste y los euros que deja.
+· Ordena los platos de menos a más euros que dejan.
+
+Entrega:
+FICHAS DE COSTE: ingrediente, cantidad, precio y coste por ración.
+ORDEN: precio sin IVA, coste, porcentaje y euros que deja.
+PROPUESTAS: platos a revisar.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los precios de compra sean los de la última factura y no los de hace meses</li><li>Que las raciones de la receta sean las que de verdad salen en el pase</li></ul><div class="acc"><button class="hecho" type="button" data-m="39">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-40" data-m="40" style="--c:#2F9C88">
+      <summary><span class="num">40</span><span class="tit"><b>Compras por departamento</b><span class="chips"><span>Compras</span><span>Departamentos</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Reparte las compras del mes entre cocina, bar, pisos, mantenimiento y recepción, y te dice qué proveedor y qué producto se han disparado. Lo usas cuando las compras suben y nadie sabe en qué departamento.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El listado de facturas o albaranes de compras del mes: proveedor, concepto e importe</li><li>El reparto habitual de proveedores por departamento, si lo tienes</li><li>El mismo listado de un mes de referencia y la ocupación de los dos meses</li></ul><h4>Lo que te devuelve</h4><p class="dev">Las compras por departamento y por proveedor, comparadas con el mes de referencia, con los productos que más suben de precio.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>40 · Compras por departamento</span><button class="copy" type="button" data-t="p-40">Copiar</button></div><pre id="p-40">Actúa como jefe de compras de cadena hotelera que cada mes reparte el gasto por departamentos. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel]. Quiero ver en qué departamento se han ido las compras de [mes] y qué ha subido.
+
+Te paso:
+1. Facturas o albaranes del mes: proveedor, concepto, cantidad e importe [pega]
+2. Proveedores por departamento, si lo tengo [pega]
+3. El mismo listado de [mes de referencia] y la ocupación de los dos meses [pega]
+Antes, quita números de cuenta.
+
+Cómo trabajas:
+· Asigna cada factura a un departamento; si un proveedor sirve a varios, reparte por concepto y marca dudas.
+· Compara con el mes de referencia por departamento y proveedor, según la ocupación.
+· Busca productos habituales que han subido de precio por unidad.
+
+Entrega:
+COMPRAS POR DEPARTAMENTO: este mes, referencia y diferencia.
+PROVEEDORES QUE SUBEN: proveedor, departamento y diferencia.
+PRODUCTOS MÁS CAROS: precio anterior, actual y subida.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las facturas que sirven a varios departamentos estén bien repartidas</li><li>Que una compra grande puntual, como vajilla nueva, no se confunda con una subida del gasto normal</li></ul><div class="acc"><button class="hecho" type="button" data-m="40">Marcar como hecho</button></div></div>
+    </details></div>
+</section>
+<section class="fase" id="b-5" style="--c:#8A4FE0">
+  <div class="fcab"><i>5</i><div><p class="eyebrow">Bloque 5 de 5 · skills 41 a 50</p><h2>Informes para dirección</h2></div></div>
+  <p class="h2sub">Lo que enseñas a la propiedad y al banco, y las alarmas que te avisan antes de que el mes se tuerza.</p>
+  <div class="mods">
+    <details class="mod" id="m-41" data-m="41" style="--c:#8A4FE0">
+      <summary><span class="num">41</span><span class="tit"><b>Cuenta de resultados</b><span class="chips"><span>Mensual</span><span>Gestoría</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Convierte el cierre que te manda la gestoría en una página que se lee en dos minutos, con lo que te ha quedado del mes y dónde se ha ido el dinero. La usas el día 10, cuando llega el cierre y la propiedad ya te pregunta cómo fue octubre.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El cierre del mes que te manda la gestoría, en Excel o PDF</li><li>Los ingresos por departamento que sacas del programa de recepción</li><li>El mismo mes del año pasado, si lo tienes</li><li>El gasto de personal por departamento, sin nombres</li></ul><h4>Lo que te devuelve</h4><p class="dev">La cuenta del mes ordenada por partidas, con lo que pesa cada gasto y la comparación con el año pasado.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>41 · Cuenta de resultados</span><button class="copy" type="button" data-t="p-41">Copiar</button></div><pre id="p-41">Actúa como controller de hotel con quince años de cierres. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel: vacacional, urbano, de empresa…]. Quiero la cuenta de resultados de [mes], o sea, lo que ha entrado menos lo que ha salido, en palabras normales.
+
+Te paso:
+1. El cierre de la gestoría [adjunta]
+2. Ingresos por departamento del programa de recepción [pega]
+3. El mismo mes del año pasado [pega]
+
+Cómo trabajas:
+· Agrupa los gastos en partidas que reconozca: personal, comida y bebida, comisiones de Booking y similares, energía, lavandería y resto.
+· Compara el peso de cada partida con el año pasado.
+· Si la gestoría y recepción no cuadran, señálalo.
+
+Entrega:
+RESUMEN: lo que queda, en euros y en porcentaje.
+DÓNDE SE VA EL DINERO: partidas de mayor a menor.
+FRENTE AL AÑO PASADO: lo que sube y lo que baja.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+El personal va por departamento, sin salarios con nombre.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Así queda</h4><div class="ej"><p class="peg"><b>Le pegamos</b> Cierre de octubre de la gestoría de un hotel vacacional de 80 habitaciones en la costa de Alicante. Ingresos: habitaciones 148.600,00 €, restaurante y bar 41.250,00 €, otros (parking y hamacas) 6.150,00 €. Gastos: personal 68.600,00 €, comisiones de Booking y Expedia 17.832,00 €, compras de comida y bebida 14.850,00 €, energía 9.800,00 €, lavandería externa 5.880,00 €, mantenimiento 4.900,00 €, otros 7.938,00 €. Octubre del año pasado: ingresos 189.400,00 €; personal 66.300,00 €, comisiones 14.900,00 €, comida y bebida 13.200,00 €, energía 10.400,00 €, lavandería 5.600,00 €, mantenimiento 4.100,00 €, otros 7.700,00 €.</p><div class="res"><b>RESUMEN DE OCTUBRE</b><span>Ingresos: 196.000,00 € (habitaciones 148.600,00 €, restaurante y bar 41.250,00 €, otros 6.150,00 €)</span><span>Gastos: 129.800,00 €</span><span>Lo que queda: 66.200,00 €, el 33,78 % de lo que ha entrado</span><span class="sp"></span><b>DÓNDE SE VA EL DINERO</b><span>· Personal: 68.600,00 € (35,00 % de los ingresos)</span><span>· Comisiones de Booking y Expedia: 17.832,00 € (9,10 %)</span><span>· Comida y bebida: 14.850,00 € (7,58 %), el 36,00 % de lo que factura el restaurante</span><span>· Energía: 9.800,00 € (5,00 %)</span><span>· Lavandería, mantenimiento y otros: 18.718,00 € (9,55 %)</span><span class="sp"></span><b>FRENTE A OCTUBRE DEL AÑO PASADO</b><span>· Han entrado 6.600,00 € más (+3,48 %), pero te quedan 1.000,00 € menos: 67.200,00 € entonces y 66.200,00 € ahora</span><span>· Comisiones: +2.932,00 € (+19,68 %). Es lo que más ha subido</span><span>· Personal: +2.300,00 € (+3,47 %). Mantenimiento: +800,00 € (+19,51 %)</span><span>· Energía: -600,00 € (-5,77 %)</span><span class="sp"></span><b>PARA REVISAR</b><span>· Lavandería, 5.880,00 €: confirma con el proveedor que son solo los kilos de octubre</span><span>· Comisiones: mira si la gestoría ha metido en octubre alguna factura de Booking de septiembre</span></div></div><h4>Revísalo tú</h4><ul class="rev"><li>Que el total de ingresos coincide con lo que marca el programa de recepción para ese mes</li><li>Que la gestoría ya ha metido las facturas grandes del mes, como la luz o la lavandería</li></ul><div class="acc"><button class="hecho" type="button" data-m="41">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-42" data-m="42" style="--c:#8A4FE0">
+      <summary><span class="num">42</span><span class="tit"><b>Rentabilidad por canal</b><span class="chips"><span>Canales</span><span>Comisiones</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te dice cuánto te deja de verdad cada reserva según por dónde entra, después de comisiones y gastos de cobro. La usas cuando Booking te ha llenado el puente de diciembre y quieres saber si te ha salido a cuenta frente a la web o al teléfono.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las reservas del mes por canal con noches e importe, exportadas del programa de recepción y sin nombres de huéspedes</li><li>Las facturas de comisión de Booking, Expedia y similares del mes</li><li>Lo que te cobra la pasarela de pago de tu web y las comisiones de agencias</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una tabla con lo que te queda por canal y por noche vendida, de más a menos rentable.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>42 · Rentabilidad por canal</span><button class="copy" type="button" data-t="p-42">Copiar</button></div><pre id="p-42">Actúa como director de revenue que lleva años calculando cuánto deja cada reserva según su canal. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel: vacacional, urbano, de empresa…]. Quiero saber cuánto me ha quedado limpio de cada canal en [mes].
+
+Te paso:
+1. Reservas del mes por canal con noches e importe, sin nombres de huéspedes [pega]
+2. Facturas de comisión de Booking, Expedia y similares [adjunta]
+3. Lo que cobran la pasarela de mi web y las agencias [pega]
+
+Cómo trabajas:
+· Para cada canal calcula ingreso, comisión, lo que queda y lo que queda por noche.
+· Si una factura de comisión no cuadra con las reservas, señálala.
+· Ordena los canales de más a menos rentable por noche.
+
+Entrega:
+TABLA POR CANAL: noches, ingreso, comisión y lo que queda.
+LO QUE CUESTA CADA CANAL: por cada 100 € vendidos.
+QUÉ MIRAR: los canales donde actuar y por qué.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las noches por canal suman lo mismo que las noches vendidas del mes en recepción</li><li>Que las comisiones son las facturadas ese mes y no las de estancias de otro mes</li></ul><div class="acc"><button class="hecho" type="button" data-m="42">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-43" data-m="43" style="--c:#8A4FE0">
+      <summary><span class="num">43</span><span class="tit"><b>Ingresos por departamento</b><span class="chips"><span>Ingresos</span><span>Restaurante</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te enseña cuánto factura cada parte del hotel y cuánto gasta cada huésped fuera de la habitación. La usas el mes de la boda de 120, para separar lo que trajo el evento de lo que vendió el restaurante a los clientes alojados.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El informe de ingresos por departamento del programa de recepción</li><li>Las ventas del mes del TPV del restaurante y del bar</li><li>Los eventos del mes con su importe facturado</li><li>Los huéspedes alojados del mes</li></ul><h4>Lo que te devuelve</h4><p class="dev">Los ingresos de cada departamento con su peso, el gasto medio por huésped y la comparación con el año pasado.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>43 · Ingresos por departamento</span><button class="copy" type="button" data-t="p-43">Copiar</button></div><pre id="p-43">Actúa como jefe de control de ingresos con años cuadrando lo que factura cada departamento. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel: vacacional, urbano, de empresa…]. Quiero ver cuánto ha facturado cada departamento en [mes] y cuánto gasta cada huésped fuera de la habitación.
+
+Te paso:
+1. Ingresos por departamento del programa de recepción [pega]
+2. Ventas del TPV del restaurante y del bar [pega]
+3. Eventos del mes con su importe y huéspedes alojados [pega]
+
+Cómo trabajas:
+· Separa habitaciones, desayunos, restaurante, bar, eventos y otros como parking o spa.
+· Calcula el gasto medio por huésped en restaurante y bar.
+· Si el TPV no cuadra con recepción, señala la diferencia.
+
+Entrega:
+INGRESOS POR DEPARTAMENTO: euros y porcentaje del total.
+GASTO POR HUÉSPED: cuánto deja fuera de la habitación.
+FRENTE AL AÑO PASADO: qué sube y qué baja.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que el total coincide con los ingresos del mes que tiene la gestoría</li><li>Que los eventos no se han contado dos veces, en eventos y en restaurante</li></ul><div class="acc"><button class="hecho" type="button" data-m="43">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-44" data-m="44" style="--c:#8A4FE0">
+      <summary><span class="num">44</span><span class="tit"><b>Indicadores del mes</b><span class="chips"><span>Ocupación</span><span>Precio medio</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te calcula en una tabla las cifras que mira cualquier director, explicadas con palabras normales. La usas antes de la reunión de departamentos para saber si el mes fue bien por precio o por ocupación.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Habitaciones disponibles y vendidas del mes, del programa de recepción</li><li>Ingresos de habitaciones y de restaurante y bar</li><li>El gasto de personal total del mes</li><li>El mismo mes del año pasado y lo que tenías presupuestado</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una tabla con cada indicador, cómo se calcula y si va mejor o peor que el año pasado y que el presupuesto.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>44 · Indicadores del mes</span><button class="copy" type="button" data-t="p-44">Copiar</button></div><pre id="p-44">Actúa como director financiero de cadena que cada mes prepara las cifras de seguimiento de sus hoteles. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel: vacacional, urbano, de empresa…]. Quiero las cifras de [mes] en una tabla que entienda todo mi equipo.
+
+Te paso:
+1. Habitaciones disponibles, vendidas y huéspedes del mes [pega del programa de recepción]
+2. Ingresos de habitaciones, de restaurante y bar, y gasto de personal [pega]
+3. El mismo mes del año pasado y el presupuesto [pega]
+
+Cómo trabajas:
+· Calcula ocupación, precio medio por habitación vendida, ingreso por habitación disponible, gasto por huésped en restaurante y personal sobre ingresos.
+· Explica cada uno en una línea.
+· Di si el mes ha ido mejor por precio o por ocupación.
+
+Entrega:
+TABLA DEL MES: cifra, año pasado, presupuesto y diferencia.
+QUÉ SIGNIFICA: una línea por indicador.
+LO QUE MÁS SE HA MOVIDO: causa probable, marcada «a confirmar».
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las habitaciones disponibles descuentan las que estuvieron fuera de servicio por obras o averías</li><li>Que los ingresos de habitaciones no llevan dentro el desayuno si lo vendes aparte</li></ul><div class="acc"><button class="hecho" type="button" data-m="44">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-45" data-m="45" style="--c:#8A4FE0">
+      <summary><span class="num">45</span><span class="tit"><b>Informe a la propiedad</b><span class="chips"><span>Propiedad</span><span>Mensual</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te prepara el informe mensual para la propiedad, con lo que ha pasado, por qué y qué vas a hacer. Lo usas la víspera de la reunión, para entrar con las respuestas a lo que te van a preguntar.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>La cuenta de resultados del mes y el presupuesto</li><li>Los indicadores del mes: ocupación y precio medio</li><li>Lo que pasó en el mes: una avería, un grupo cancelado, una obra</li><li>Las decisiones que necesitas que apruebe la propiedad</li></ul><h4>Lo que te devuelve</h4><p class="dev">Un informe de una página con las cifras, las causas, el plan y las preguntas que te pueden hacer con su respuesta.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>45 · Informe a la propiedad</span><button class="copy" type="button" data-t="p-45">Copiar</button></div><pre id="p-45">Actúa como director financiero que lleva años preparando el informe mensual para propietarios. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel: vacacional, urbano, de empresa…]. Tengo reunión con la propiedad el [fecha] y quiero llevar el informe de [mes] en una página.
+
+Te paso:
+1. Cuenta de resultados del mes y presupuesto [pega]
+2. Ocupación y precio medio, con el año pasado [pega]
+3. Lo que pasó en el mes y lo que necesito que aprueben [escribe]
+
+Cómo trabajas:
+· Empieza por el resultado frente a presupuesto, en euros.
+· Explica las diferencias grandes usando solo lo que te he contado.
+· Prepara las preguntas difíciles que me pueden hacer, con una respuesta corta.
+
+Entrega:
+EL MES EN CIFRAS: resultado frente a presupuesto y año pasado.
+QUÉ HA PASADO Y QUÉ VAMOS A HACER: acción, responsable y fecha.
+PARA APROBAR: lo que necesito de la propiedad.
+PREGUNTAS PROBABLES: pregunta y respuesta.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las cifras del informe son las mismas que tiene la gestoría, céntimo a céntimo</li><li>Que cada causa que explicas la puedes demostrar con un papel si te lo piden</li></ul><div class="acc"><button class="hecho" type="button" data-m="45">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-46" data-m="46" style="--c:#8A4FE0">
+      <summary><span class="num">46</span><span class="tit"><b>Informe para el banco</b><span class="chips"><span>Banco</span><span>Financiación</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te ordena los números del hotel como los quiere ver el banco cuando pides o renuevas financiación. Lo usas cuando vas a renovar la póliza de crédito antes del invierno o a pedir un préstamo para reformar las habitaciones.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Las cuentas de los dos últimos años que te da la gestoría</li><li>Ocupación y precio medio de esos años</li><li>Los préstamos que ya tienes, con cuota y fecha de fin, sin números de cuenta</li><li>Para qué pides el dinero y el presupuesto de la obra si lo hay</li></ul><h4>Lo que te devuelve</h4><p class="dev">Un dosier corto con la historia del hotel en números, para qué es el dinero y cómo se devuelve.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>46 · Informe para el banco</span><button class="copy" type="button" data-t="p-46">Copiar</button></div><pre id="p-46">Actúa como director financiero que ha negociado préstamos para reformas de hoteles. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel: vacacional, urbano, de empresa…]. Voy a pedir [renovar la póliza / un préstamo de importe] para [motivo] y quiero un dosier para el banco.
+
+Te paso:
+1. Cuentas de los dos últimos años de la gestoría [adjunta]
+2. Préstamos actuales con cuota y fecha de fin, sin números de cuenta [pega]
+3. Presupuesto de la obra o del uso del dinero [adjunta]
+
+Cómo trabajas:
+· Resume ingresos y resultado de estos dos años.
+· Calcula qué parte del resultado se llevan hoy las cuotas.
+· Explica de dónde sale la devolución, usando solo mis datos.
+
+Entrega:
+EL HOTEL EN NÚMEROS: dos años, con ocupación y precio medio.
+LO QUE YA DEBEMOS: préstamos, cuotas y fechas.
+CÓMO SE DEVUELVE: cuota prevista frente a resultado, marcada como previsión.
+PREGUNTAS DEL BANCO: pregunta y respuesta.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que las cifras del dosier son las de las cuentas presentadas, sin redondeos a tu favor</li><li>Que la deuda actual incluye todo: préstamos, rentings y aplazamientos con Hacienda o Seguridad Social si los hay</li></ul><div class="acc"><button class="hecho" type="button" data-m="46">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-47" data-m="47" style="--c:#8A4FE0">
+      <summary><span class="num">47</span><span class="tit"><b>Plan de ahorro</b><span class="chips"><span>Gastos</span><span>Proveedores</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te busca en los gastos de un año dónde se puede recortar sin que lo note el huésped, con medidas concretas y quién las hace. Lo usas en noviembre, cuando ves que la lavandería externa que cobra por kilo y la luz de agosto se han comido el verano.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Los gastos de los últimos 12 meses por partida, de la gestoría</li><li>Los contratos o tarifas de tus proveedores grandes: energía, lavandería, mantenimiento, limpieza</li><li>La ocupación de cada mes, del programa de recepción</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una lista de medidas ordenadas por lo que podrían ahorrar según tus datos, con responsable y fecha.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>47 · Plan de ahorro</span><button class="copy" type="button" data-t="p-47">Copiar</button></div><pre id="p-47">Actúa como director de operaciones que busca ahorro que el huésped no note. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel: vacacional, urbano, de empresa…]. Quiero un plan de ahorro a partir de mis gastos reales.
+
+Te paso:
+1. Gastos de los últimos 12 meses por partida [pega el Excel de la gestoría]
+2. Contratos de energía, lavandería, mantenimiento y limpieza externa [adjunta]
+3. Ocupación de cada mes [pega]
+
+Cómo trabajas:
+· Calcula cada gasto por habitación ocupada, mes a mes, y señala el que sube más que la ocupación.
+· Busca en los contratos lo que se puede renegociar: precio por kilo, tarifa de la luz, permanencias.
+· Estima lo que supone cada medida al año solo con mis datos, marcado como estimación.
+
+Entrega:
+DÓNDE SE VA DE MÁS: partidas y cifra.
+MEDIDAS: qué hacer, estimación, quién y para cuándo.
+QUÉ PEDIR A CADA PROVEEDOR: una línea por proveedor.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Las fechas de fin y la permanencia de cada contrato antes de proponer un cambio de proveedor</li><li>Que las estimaciones salen de tus facturas reales y no de un mes raro, como uno con avería</li></ul><div class="acc"><button class="hecho" type="button" data-m="47">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-48" data-m="48" style="--c:#8A4FE0">
+      <summary><span class="num">48</span><span class="tit"><b>Revisión de tarifas</b><span class="chips"><span>Precios</span><span>Competencia</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te compara tus precios con los de los hoteles de alrededor y con tu propia ocupación, y te propone qué subir o bajar por fechas. La usas antes de abrir la venta del puente de diciembre o de la temporada de verano.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>Tus tarifas por tipo de habitación y temporada</li><li>Ocupación y precio medio por mes del año pasado, del programa de recepción</li><li>Los precios de 3 a 5 hoteles de tu zona, que miras tú en Booking para las mismas fechas</li><li>Las fechas fuertes de la zona: ferias, puentes, conciertos</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una propuesta de precios por fechas y tipo de habitación, con el motivo de cada cambio.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>48 · Revisión de tarifas</span><button class="copy" type="button" data-t="p-48">Copiar</button></div><pre id="p-48">Actúa como revenue manager con años fijando precios de hotel. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel: vacacional, urbano, de empresa…]. Quiero revisar mis tarifas de [periodo].
+
+Te paso:
+1. Mis tarifas por tipo de habitación, y ocupación y precio medio por mes del año pasado [pega]
+2. Precios de [3 a 5] hoteles de mi zona para las mismas fechas, que he mirado yo en Booking [pega]
+3. Fechas fuertes de la zona: ferias, puentes, eventos [escribe]
+
+Cómo trabajas:
+· Compara mis precios con los de la zona por fecha y tipo de habitación.
+· Donde llené pronto el año pasado, señala que pude cobrar más.
+· Marca las fechas sin datos suficientes para decidir.
+
+Entrega:
+FRENTE A LA ZONA: dónde estoy por encima y por debajo.
+PROPUESTA: fecha, habitación, precio actual, precio propuesto y motivo.
+FECHAS A VIGILAR: las que conviene revisar cada semana.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que los precios de la competencia son del mismo tipo de habitación y con las mismas condiciones de desayuno y cancelación</li><li>Que los cambios respetan los precios que ya tienes firmados con agencias y empresas</li></ul><div class="acc"><button class="hecho" type="button" data-m="48">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-49" data-m="49" style="--c:#8A4FE0">
+      <summary><span class="num">49</span><span class="tit"><b>Alertas de desvíos</b><span class="chips"><span>Presupuesto</span><span>Avisos</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te marca en rojo las partidas que se están yendo del presupuesto antes de que acabe el mes. La usas a mitad de mes para no enterarte en octubre de que la factura de la luz de agosto se disparó.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El presupuesto del mes por partida</li><li>Lo gastado hasta hoy en cada partida, de tus facturas o del Excel de la gestoría</li><li>A partir de qué diferencia quieres el aviso: un porcentaje o un importe</li></ul><h4>Lo que te devuelve</h4><p class="dev">Un semáforo por partida con la diferencia, la causa probable y la pregunta que tienes que hacer al jefe de cada departamento.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>49 · Alertas de desvíos</span><button class="copy" type="button" data-t="p-49">Copiar</button></div><pre id="p-49">Actúa como controller de hotel que cada quincena revisa el gasto real frente a presupuesto. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel: vacacional, urbano, de empresa…]. Quiero saber qué partidas se salen del presupuesto en [mes] a tiempo de actuar.
+
+Te paso:
+1. Presupuesto del mes y gasto real hasta hoy, por partida [pega]
+2. Día del mes y ocupación prevista para lo que queda [indica]
+3. Aviso a partir de [porcentaje] o de [importe] € de diferencia [indica]
+
+Cómo trabajas:
+· Calcula cuánto debería llevar gastado cada partida hoy según la ocupación y compáralo con lo real.
+· Marca cada partida en rojo, amarillo o verde.
+· Proyecta cómo acaba el mes si sigue igual, marcado como previsión.
+
+Entrega:
+SEMÁFORO: partida, presupuesto, real, diferencia y color.
+EN ROJO: causa probable «a confirmar» y qué pregunto al jefe de ese departamento.
+CÓMO ACABA EL MES: total previsto frente a presupuesto.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que lo gastado incluye las facturas recibidas aunque no estén pagadas</li><li>Que el presupuesto del mes es el último aprobado por la propiedad</li></ul><div class="acc"><button class="hecho" type="button" data-m="49">Marcar como hecho</button></div></div>
+    </details>
+    <details class="mod" id="m-50" data-m="50" style="--c:#8A4FE0">
+      <summary><span class="num">50</span><span class="tit"><b>Revisiones y controles</b><span class="chips"><span>Control interno</span><span>Mensual</span></span></span><span class="ok" aria-hidden="true">Hecho</span></summary>
+      <div class="in"><p class="para">Te pasa cada mes las comprobaciones que haría un auditor de cadena: anulaciones, descuadres de caja, invitaciones y facturas repetidas. La usas el último día del mes para detectar a tiempo lo raro, sin señalar a nadie antes de preguntar.</p><h4>Lo que le pasas</h4><ul class="pasos"><li>El listado de anulaciones y abonos del mes del programa de recepción, con usuario por nombre de pila o código</li><li>Los descuadres de caja de recepción y del bar</li><li>Las invitaciones y descuentos del restaurante</li><li>Las facturas de proveedores del mes</li></ul><h4>Lo que te devuelve</h4><p class="dev">Una lista de controles con su resultado, lo que se sale de lo normal y a quién preguntar.</p><h4>El prompt</h4><p class="nota">Abre un chat nuevo en Claude, pégalo y cambia lo que va entre corchetes.</p><div class="code"><div class="codebar"><span>50 · Revisiones y controles</span><button class="copy" type="button" data-t="p-50">Copiar</button></div><pre id="p-50">Actúa como auditor interno de cadena hotelera. Trabajas con el nivel del departamento financiero de una gran cadena hotelera y ahora lo haces para mi hotel.
+
+Soy [cargo] de un hotel de [número] habitaciones en [zona], [tipo de hotel: vacacional, urbano, de empresa…]. Quiero la revisión de control de [mes] y saber qué preguntar.
+
+Te paso:
+1. Anulaciones y abonos del programa de recepción, con usuario por nombre de pila o código [pega]
+2. Descuadres de caja de recepción y del bar, e invitaciones del restaurante [pega]
+3. Facturas de proveedores del mes con número, fecha e importe [pega]
+
+Cómo trabajas:
+· Busca anulaciones o abonos que se repiten en el mismo usuario o turno.
+· Busca facturas duplicadas: mismo proveedor, importe y fecha parecida.
+· Mira si los descuadres se repiten en el mismo turno.
+
+Entrega:
+CONTROLES DEL MES: control y resultado.
+LO QUE SE SALE DE LO NORMAL: qué es, importe y cuándo pasó.
+PREGUNTAS: a quién y qué, en tono neutro.
+
+Reglas:
+No inventes cifras, precios, nombres ni datos. Si falta un dato, escribe «a confirmar» y sigue.
+Sin números de cuenta, de tarjeta ni datos personales de huéspedes.
+Nadie queda acusado: todo va como «para revisar».
+Termina con un bloque PARA REVISAR con lo que tengo que comprobar antes de usarlo.</pre></div><h4>Revísalo tú</h4><ul class="rev"><li>Que cada caso raro tiene una explicación normal posible antes de hablar con nadie, como un cambio de habitación o un error de tecleo</li><li>Que las facturas que parecen duplicadas corresponden de verdad a la misma entrega del proveedor</li></ul><div class="acc"><button class="hecho" type="button" data-m="50">Marcar como hecho</button></div></div>
+    </details></div>
+</section>
+
+<section class="cta" id="diagnostico">
+  <h2>El paso siguiente: que trabajen solos</h2>
+  <p>Con estas 50 skills cada tarea la lanzas tú cuando la necesitas. El paso siguiente es que te la dejen preparada cada semana sin que se lo pidas, y aprender a construirlos tú. En una llamada corta vemos qué tareas te quitan más horas en tu hotel y por cuál empezaría yo.</p>
+  <a class="btn" href="/analisis?desde=finanzas">Quiero que analicéis mi caso</a>
+</section>
+<footer>Héctor García · verticeqr.com<br>Claude es una marca de Anthropic. Este recurso es independiente de Anthropic.</footer>
+</div>
+<script>
+(function () {
+  var CLAVE = 'finanzas-hechos', hechos = {};
+  try { hechos = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch (err) { hechos = {}; }
+  var ids = [].map.call(document.querySelectorAll('.mod'), function (m) { return m.dataset.m; });
+  var N = ids.length;
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(hechos)); } catch (err) {} }
+  function pintar() {
+    var n = 0;
+    ids.forEach(function (id) {
+      var h = !!hechos[id]; if (h) n++;
+      var mod = document.getElementById('m-' + id); mod.classList.toggle('done', h);
+      mod.querySelector('.hecho').textContent = h ? 'Hecho · desmarcar' : 'Marcar como hecho';
+      document.querySelectorAll('[data-ir="' + id + '"]').forEach(function (a) { a.classList.toggle('done', h); });
+    });
+    var c = document.getElementById('cuenta'); if (c) c.textContent = n + ' de ' + N + ' hechos';
+    var b = document.getElementById('barra'); if (b) b.style.width = (n / N * 100) + '%';
+  }
+  function abrir(id) {
+    var mod = document.getElementById('m-' + id); if (!mod) return;
+    mod.open = true;
+    setTimeout(function () { mod.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+  }
+  document.querySelectorAll('[data-ir]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault(); abrir(a.dataset.ir);
+      try { history.replaceState(null, '', '#m-' + a.dataset.ir); } catch (err) {}
+    });
+  });
+  document.querySelectorAll('.hecho').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.dataset.m; if (hechos[id]) delete hechos[id]; else hechos[id] = 1; guardar(); pintar();
+    });
+  });
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.dataset.t), t = el.innerText;
+      var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1600); };
+      var sel = function () { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Seleccionado'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, sel); else sel();
+    });
+  });
+  var m = location.hash.match(/^#m-([a-z0-9-]+)$/); if (m) abrir(m[1]);
+  pintar();
+})();
+</script>
+</body></html>
