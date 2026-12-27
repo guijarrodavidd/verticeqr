@@ -162,7 +162,7 @@ export default async function AjustesPage({ searchParams }: { searchParams: Prom
         )}
         <h2 style={{ fontSize: "1.1rem", margin: "0 0 0.8rem" }}>Contactos de antes</h2>
         <p style={{ margin: "0 0 0.8rem", color: "#9ca3af" }}>
-          Los que pidieron un recurso desde el 3 de diciembre a las 11:08 (lo de antes entró con la importación) y la web no pudo pasar a MailerLite. Las pruebas no cuentan.
+          Los que pidieron un recurso desde el 3 de diciembre a las 11:08 (lo de antes entró con la importación) y no están en MailerLite: se comprueba uno a uno con MailerLite cada vez que abres esta página. Las pruebas no cuentan.
           {pendientes ? ` Pendientes de pasar: ${totalPendientes} (${pendientes.hector} de recursos de Héctor y ${pendientes.vertice} de Vértice).` : ""}
         </p>
         <p style={{ margin: "0 0 1rem", color: "#fbbf24", fontSize: "0.9rem" }}>

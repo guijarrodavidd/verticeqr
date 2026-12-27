@@ -135,6 +135,13 @@ export async function altaMailerLite(a: Alta) {
     const grupos = await gruposDe(a, c);
     if (!grupos.length) throw new Error("Falta el grupo de MailerLite: este contacto no ha pasado.");
     await altaSegura(c.clave, grupos, a, c);
+    // Queda apuntado como pasado, para que no salga como pendiente en /app/ajustes.
+    const email = a.email.trim().toLowerCase();
+    const pasados = await yaPasados(a.marca);
+    if (!pasados.has(email)) {
+      pasados.add(email);
+      await guardarAjuste(`mailerlite_pasados_${a.marca}`, [...pasados].join("\n"));
+    }
   } catch (err) {
     // Si MailerLite falla, el lead sigue guardado en la BD y en la hoja, y el fallo se ve en /app/ajustes.
     console.error("[mailerlite] no se pudo dar de alta", a.slug, err);
@@ -236,11 +243,38 @@ async function yaPasados(marca: Marca): Promise<Set<string>> {
   return new Set((v ?? "").split("\n").filter(Boolean));
 }
 
+/**
+ * Quita de la lista a los que ya están en MailerLite (en cualquier estado) y los apunta como pasados.
+ * Hasta el 27-dic-2026 las altas que salían bien desde la web no se apuntaban, y el panel enseñaba
+ * como pendientes a 80 personas que ya recibían la bienvenida. Va de 5 en 5 (límite: 120 por minuto).
+ */
+async function quitarLosQueYaEstan(lista: Alta[], pasados: Record<Marca, Set<string>>): Promise<Alta[]> {
+  const c = await config();
+  if (!c.clave || !lista.length) return lista;
+  const quedan: Alta[] = [];
+  const nuevos: Record<Marca, boolean> = { hector: false, vertice: false };
+  for (let i = 0; i < lista.length; i += 5) {
+    const tanda = lista.slice(i, i + 5);
+    const vistos = await Promise.all(tanda.map((a) => buscar(c.clave!, a.email).catch(() => undefined)));
+    tanda.forEach((a, j) => {
+      if (vistos[j]) {
+        pasados[a.marca].add(a.email);
+        nuevos[a.marca] = true;
+      } else quedan.push(a); // no está, o MailerLite no ha contestado: sigue pendiente
+    });
+  }
+  for (const m of ["hector", "vertice"] as Marca[]) {
+    if (nuevos[m]) await guardarAjuste(`mailerlite_pasados_${m}`, [...pasados[m]].join("\n"));
+  }
+  return quedan;
+}
+
 /** Pendientes de pasar a MailerLite, por marca, y quiénes son (para verlo antes de pasarlos). */
 export async function contarAnteriores() {
   const lista = await anterioresQueAceptaron();
   const [h, v] = await Promise.all([yaPasados("hector"), yaPasados("vertice")]);
-  const quedan = lista.filter((a) => !(a.marca === "hector" ? h : v).has(a.email));
+  const sinApuntar = lista.filter((a) => !(a.marca === "hector" ? h : v).has(a.email));
+  const quedan = await quitarLosQueYaEstan(sinApuntar, { hector: h, vertice: v });
   return {
     hector: quedan.filter((a) => a.marca === "hector").length,
     vertice: quedan.filter((a) => a.marca === "vertice").length,
