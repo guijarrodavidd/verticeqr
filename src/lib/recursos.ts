@@ -24,6 +24,13 @@ export type Recurso = {
   cta: string;
   // De quién es: "vertice" (por defecto, Método Fricción 0) o "hector" (Héctor García: aprender a montarlo tú).
   marca?: "vertice" | "hector";
+  // Pide crear cuenta con correo y contraseña en el mismo formulario (src/lib/cuentas.ts).
+  // Después entra cuando quiera en /mis-recursos y ahí tiene todo lo que ha pedido.
+  cuenta?: boolean;
+  // Descargable privado: vive en privado/recursos/<fichero> (fuera de public/) y solo
+  // se sirve en /recurso/<slug>/descargar a quien lo ha pedido. `nombre` es el del archivo
+  // que se le guarda.
+  archivo?: { fichero: string; nombre: string };
 };
 
 export const RECURSOS: Recurso[] = [
@@ -655,6 +662,25 @@ export const RECURSOS: Recurso[] = [
     ],
     destino: "/100-recursos",
     cta: "Abrir los 100 recursos",
+  },
+  {
+    // Post GUÍA GM (27-dic-2026), calco de «The HR Guide to Claude 2027». PDF con cuenta.
+    slug: "gm2027",
+    marca: "hector",
+    cuenta: true,
+    archivo: { fichero: "la-guia-del-gm-con-claude-2027.pdf", nombre: "La guía del GM con Claude 2027.pdf" },
+    etiqueta: "Guía gratuita en PDF",
+    titulo: "La guía del GM con Claude 2027",
+    subtitulo:
+      "10 capítulos, 40 prompts y 10 plantillas para el trabajo del director de hotel. Cada capítulo acaba con los prompts y una plantilla que puedes usar el mismo día.",
+    incluye: [
+      "Cómo empezar con Claude, el cierre de mes y las reuniones",
+      "Ofertas y tarifas, la llegada del huésped y el manual del hotel",
+      "Reseñas, huéspedes que repiten y el informe a la propiedad",
+      "Huéspedes extranjeros, con los mensajes de recepción traducidos",
+    ],
+    destino: "/recurso/gm2027/descargar",
+    cta: "Descargar la guía en PDF",
   },
   // Plantilla: copia este bloque, cambia el slug, el título y el enlace, y ya
   // está publicada en /recurso/<slug>.

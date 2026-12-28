@@ -802,3 +802,14 @@
     #fff;
 }
 .hector .dark p, .hector .pilares p { color: var(--gris); }
+
+/* 28-dic-2026: formulario más arriba, como en la landing de IPAP. En el ordenador va
+   a la derecha desde arriba; en el móvil, justo después del titular y la entrada. */
+.heroInner { grid-template-areas: "copia tarjeta" "resto tarjeta"; row-gap: 0; }
+.heroCopy { grid-area: copia; }
+.heroResto { grid-area: resto; }
+.cardCol { grid-area: tarjeta; }
+@media (min-width: 901px) { .cardCol { margin-top: 0; } }
+@media (max-width: 900px) {
+  .heroInner { grid-template-areas: "copia" "tarjeta" "resto"; row-gap: 28px; }
+}

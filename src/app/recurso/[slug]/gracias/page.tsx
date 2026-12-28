@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { esDeHector, getRecurso } from "@/lib/recursos";
+import { recursoPedido } from "@/lib/cuentas";
 import styles from "../../recurso.module.css";
 import d from "../../../tu-diagnostico/diagnostico.module.css";
 import { Cabecera, Pie } from "../../Marca";
 import { Cifra } from "../../Cifra";
 import { CIFRAS } from "../../cifras";
 import { Cinta } from "../../Cinta";
+import { AutoDescarga } from "../../AutoDescarga";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,7 +23,7 @@ export default async function GraciasPage({ params }: Props) {
   if (!recurso) notFound();
 
   // Sin la cookie del formulario no hay recurso.
-  if ((await cookies()).get(`rec_${slug}`)?.value !== "1") redirect(`/recurso/${slug}#formulario`);
+  if (!recursoPedido(slug, (await cookies()).get(`rec_${slug}`)?.value)) redirect(`/recurso/${slug}#formulario`);
 
   const externo = recurso.destino.startsWith("http");
   const hector = esDeHector(recurso);
@@ -32,10 +34,19 @@ export default async function GraciasPage({ params }: Props) {
       <section className={d.hero}>
         <Cabecera centrada hector oscuro />
         <div className={d.portada}>
-          <div className={d.aviso}>
-            ¡Tu recurso ya va de camino! Busca mi correo en tu bandeja principal y en Promociones. También lo tienes
-            con acceso directo <a href="#tu-recurso">al final de esta página</a>.
-          </div>
+          {recurso.archivo ? (
+            <div className={d.aviso}>
+              <AutoDescarga href={recurso.destino} />
+              ¡Listo! La guía se está descargando. Si no empieza sola,{" "}
+              <a href={recurso.destino}>descárgala aquí</a>. Cuando quieras la vuelves a tener en{" "}
+              <a href="/mis-recursos">Mis recursos</a> con tu correo y la contraseña de tu cuenta.
+            </div>
+          ) : (
+            <div className={d.aviso}>
+              ¡Tu recurso ya va de camino! Busca mi correo en tu bandeja principal y en Promociones. También lo tienes
+              con acceso directo <a href="#tu-recurso">al final de esta página</a>.
+            </div>
+          )}
           <div className={d.rotulo}>Pero si quieres ayuda personalizada, sigue leyendo…</div>
           <h1 className={d.titulo}>
             Consigue un <span className={d.tituloIrisLinea}>diagnóstico gratuito y personalizado de tu semana en el hotel</span>,
@@ -100,7 +111,7 @@ export default async function GraciasPage({ params }: Props) {
         <div className={d.tuRecurso} id="tu-recurso">
           <div className={d.tuRecursoEtiqueta}>El recurso que pediste hoy</div>
           <div className={d.tuRecursoTitulo}>{recurso.titulo}</div>
-          <p>También lo tienes en tu correo.</p>
+          <p>{recurso.archivo ? "También lo tienes en Mis recursos, con tu correo y tu contraseña." : "También lo tienes en tu correo."}</p>
           {recurso.destino ? (
             <a className={d.abrir} href={recurso.destino} {...(externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
               {recurso.cta} <span aria-hidden="true">→</span>

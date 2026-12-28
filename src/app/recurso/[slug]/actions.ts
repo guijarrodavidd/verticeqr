@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { crearLead } from "@/lib/leads";
 import { getRecurso, esDeHector } from "@/lib/recursos";
 import { altaMailerLite, enlaceRecurso } from "@/lib/mailerlite";
+import { abrirSesionCuenta, CLAVE_MINIMA, crearOEntrar, darRecurso, firmaRecurso, LARGOS } from "@/lib/cuentas";
 
 // Aplicación web del Apps Script de la hoja «Leads recursos Vertice» (cuenta de Héctor).
 const HOJA_HECTOR =
@@ -23,17 +24,33 @@ export async function pedirRecurso(formData: FormData) {
   // Bot: se le devuelve al formulario sin guardar nada.
   if (String(formData.get("hp") ?? "").trim() !== "") volver("campos");
 
-  const nombre = String(formData.get("nombre") ?? "").trim();
+  const nombre = String(formData.get("nombre") ?? "").trim().slice(0, LARGOS.nombre);
   const email = String(formData.get("email") ?? "").trim();
   // El prefijo va en su desplegable; si la persona ya escribe el número con «+», se respeta el suyo.
   const prefijo = String(formData.get("prefijo") ?? "").trim();
   const numeroTel = String(formData.get("telefono") ?? "").trim();
-  const telefono = !numeroTel || numeroTel.startsWith("+") || !prefijo ? numeroTel : `${prefijo} ${numeroTel}`;
+  const telefono = (!numeroTel || numeroTel.startsWith("+") || !prefijo ? numeroTel : `${prefijo} ${numeroTel}`).slice(0, LARGOS.telefono);
   const acepta = formData.get("acepta") === "on";
 
   if (!nombre || !email || !telefono || !acepta) volver("campos");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) volver("email");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > LARGOS.email) volver("email");
   if (numeroTel.replace(/\D/g, "").length < 6) volver("telefono");
+
+  // Recursos con cuenta: correo y contraseña. Si el correo no tiene cuenta, se crea;
+  // si ya la tiene y la contraseña coincide, se entra. Si no coincide, el recurso se
+  // entrega igual pero sin abrir su cuenta: así nadie bloquea a otro ocupando su
+  // correo y el formulario no dice qué correos están registrados.
+  let cuentaId: number | null = null;
+  if (recurso.cuenta) {
+    const clave = String(formData.get("clave") ?? "");
+    if (clave.trim().length < CLAVE_MINIMA) volver("clave");
+    try {
+      cuentaId = (await crearOEntrar({ nombre, email, telefono, clave }))?.id ?? null;
+    } catch (err) {
+      // Si la BD falla, el recurso se entrega igual (con la cookie de abajo): el error queda en el log.
+      console.error("[recurso] no se pudo crear la cuenta", slug, err);
+    }
+  }
 
   try {
     await crearLead({
@@ -114,7 +131,19 @@ export async function pedirRecurso(formData: FormData) {
     path: "/",
     maxAge: 60 * 60 * 24 * 90,
   });
-  (await cookies()).set(`rec_${slug}`, "1", {
+  if (cuentaId) {
+    try {
+      await darRecurso(cuentaId, slug);
+    } catch (err) {
+      console.error("[recurso] no se pudo apuntar el recurso en la cuenta", slug, err);
+    }
+    try {
+      await abrirSesionCuenta(cuentaId);
+    } catch (err) {
+      console.error("[recurso] no se pudo abrir la sesión", slug, err);
+    }
+  }
+  (await cookies()).set(`rec_${slug}`, firmaRecurso(slug), {
     httpOnly: true,
     sameSite: "lax",
     path: "/recurso",

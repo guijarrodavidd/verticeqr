@@ -35,6 +35,7 @@ const ERRORES: Record<string, string> = {
   campos: "Rellena tu nombre, el email y el teléfono, y marca la casilla.",
   email: "El email no parece válido.",
   telefono: "El teléfono no parece válido.",
+  clave: "Elige una contraseña de 8 caracteres o más.",
 };
 
 export function generateStaticParams() {
@@ -98,7 +99,10 @@ export default async function RecursoPage({ params, searchParams }: Props) {
               <span className={styles.titleIris}>{recurso.titulo}</span>
             </h1>
             <p className={styles.subtitle}>{recurso.subtitulo}</p>
+          </div>
 
+          {/* Como en la landing de Martín: en el móvil el formulario sale justo después del titular, y esto debajo. */}
+          <div className={styles.heroResto}>
             <div className={styles.vas}>
               <div className={styles.vasLabel}>Vas a descargar el recurso nº {numero}</div>
               <div className={styles.vasGrid}>
@@ -166,8 +170,12 @@ export default async function RecursoPage({ params, searchParams }: Props) {
 
           <div className={styles.cardCol}>
             <div className={styles.cardMarco} id="formulario">
-              <h2 className={styles.cardTitle}>Recibe el recurso ahora</h2>
-              <p className={styles.cardSub}>Te lo enviamos a tu correo y lo tienes al momento en la página siguiente.</p>
+              <h2 className={styles.cardTitle}>{recurso.cuenta ? "Crea tu cuenta y descárgalo" : "Recibe el recurso ahora"}</h2>
+              <p className={styles.cardSub}>
+                {recurso.cuenta
+                  ? "La descarga empieza en la página siguiente. Con tu correo y tu contraseña lo vuelves a tener cuando quieras en Mis recursos."
+                  : "Te lo enviamos a tu correo y lo tienes al momento en la página siguiente."}
+              </p>
 
               <div className={styles.card}>
               <form action={pedirRecurso} className={styles.form}>
@@ -204,6 +212,20 @@ export default async function RecursoPage({ params, searchParams }: Props) {
                   </span>
                 </div>
 
+                {recurso.cuenta && (
+                  <label className={styles.field}>
+                    <span>Crea tu contraseña *</span>
+                    <input
+                      name="clave"
+                      type="password"
+                      required
+                      minLength={8}
+                      autoComplete="new-password"
+                      placeholder="8 caracteres o más"
+                    />
+                  </label>
+                )}
+
                 <label className={styles.check}>
                   <input name="acepta" type="checkbox" required />
                   <span>
@@ -218,10 +240,15 @@ export default async function RecursoPage({ params, searchParams }: Props) {
                     <rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor" />
                     <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
                   </svg>
-                  Obtener recurso
+                  {recurso.cuenta ? "Crear mi cuenta y descargar" : "Obtener recurso"}
                 </button>
               </form>
               </div>
+              {recurso.cuenta && (
+                <p className={styles.noSpam}>
+                  ¿Ya tienes cuenta? <a href={`/mis-recursos?r=${recurso.slug}`}>Entra en Mis recursos</a> con tu correo y tu contraseña.
+                </p>
+              )}
               <p className={styles.noSpam}>Nada de spam. Puedes darte de baja en cualquier momento.</p>
             </div>
           </div>
