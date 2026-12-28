@@ -9,7 +9,6 @@ import { Cabecera, Pie } from "../../Marca";
 import { Cifra } from "../../Cifra";
 import { CIFRAS } from "../../cifras";
 import { Cinta } from "../../Cinta";
-import { AutoDescarga } from "../../AutoDescarga";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,7 +24,8 @@ export default async function GraciasPage({ params }: Props) {
   // Sin la cookie del formulario no hay recurso.
   if (!recursoPedido(slug, (await cookies()).get(`rec_${slug}`)?.value)) redirect(`/recurso/${slug}#formulario`);
 
-  const externo = recurso.destino.startsWith("http");
+  // Los PDF también se abren en otra pestaña, para que no se vaya de esta página.
+  const externo = recurso.destino.startsWith("http") || recurso.destino.endsWith(".pdf");
   const hector = esDeHector(recurso);
   const diagnostico = `/tu-diagnostico?recurso=${recurso.slug}`;
 
@@ -34,7 +34,6 @@ export default async function GraciasPage({ params }: Props) {
       <section className={d.hero}>
         <Cabecera centrada hector oscuro />
         <div className={d.portada}>
-          {(recurso.archivo || recurso.destino.endsWith(".pdf")) && <AutoDescarga href={recurso.destino} />}
           <div className={d.aviso}>
             ¡Tu recurso ya va de camino! Busca mi correo en tu bandeja principal y en Promociones. También lo tienes
             con acceso directo <a href="#tu-recurso">al final de esta página</a>.
