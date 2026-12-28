@@ -664,11 +664,9 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir los 100 recursos",
   },
   {
-    // Post GUÍA GM (27-dic-2026), calco de «The HR Guide to Claude 2027». PDF con cuenta.
+    // Post GUÍA GM (27-dic-2026), calco de «The HR Guide to Claude 2027». PDF que se descarga solo en la página de gracias.
     slug: "gm2027",
     marca: "hector",
-    cuenta: true,
-    archivo: { fichero: "la-guia-del-gm-con-claude-2027.pdf", nombre: "La guía del GM con Claude 2027.pdf" },
     etiqueta: "Guía gratuita en PDF",
     titulo: "La guía del GM con Claude 2027",
     subtitulo:
@@ -679,7 +677,7 @@ export const RECURSOS: Recurso[] = [
       "Reseñas, huéspedes que repiten y el informe a la propiedad",
       "Huéspedes extranjeros, con los mensajes de recepción traducidos",
     ],
-    destino: "/recurso/gm2027/descargar",
+    destino: "/gm2027/la-guia-del-gm-con-claude-2027.pdf",
     cta: "Descargar la guía en PDF",
   },
   // Plantilla: copia este bloque, cambia el slug, el título y el enlace, y ya
