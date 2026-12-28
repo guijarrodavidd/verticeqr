@@ -170,12 +170,8 @@ export default async function RecursoPage({ params, searchParams }: Props) {
 
           <div className={styles.cardCol}>
             <div className={styles.cardMarco} id="formulario">
-              <h2 className={styles.cardTitle}>{recurso.cuenta ? "Crea tu cuenta y descárgalo" : "Recibe el recurso ahora"}</h2>
-              <p className={styles.cardSub}>
-                {recurso.cuenta
-                  ? "La descarga empieza en la página siguiente. Con tu correo y tu contraseña lo vuelves a tener cuando quieras en Mis recursos."
-                  : "Te lo enviamos a tu correo y lo tienes al momento en la página siguiente."}
-              </p>
+              <h2 className={styles.cardTitle}>Recibe el recurso ahora</h2>
+              <p className={styles.cardSub}>Te lo enviamos a tu correo y lo tienes al momento en la página siguiente.</p>
 
               <div className={styles.card}>
               <form action={pedirRecurso} className={styles.form}>
@@ -240,15 +236,11 @@ export default async function RecursoPage({ params, searchParams }: Props) {
                     <rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor" />
                     <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
                   </svg>
-                  {recurso.cuenta ? "Crear mi cuenta y descargar" : "Obtener recurso"}
+                  Obtener recurso
                 </button>
               </form>
               </div>
-              {recurso.cuenta && (
-                <p className={styles.noSpam}>
-                  ¿Ya tienes cuenta? <a href={`/mis-recursos?r=${recurso.slug}`}>Entra en Mis recursos</a> con tu correo y tu contraseña.
-                </p>
-              )}
+
               <p className={styles.noSpam}>Nada de spam. Puedes darte de baja en cualquier momento.</p>
             </div>
           </div>
