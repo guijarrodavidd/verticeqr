@@ -664,8 +664,26 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir los 100 recursos",
   },
   {
-    // Post GUÍA GM (27-dic-2026), calco de «The HR Guide to Claude 2027». PDF que se descarga solo en la página de gracias.
+    // Post 2027 (28-dic-2026), el del libro que pasa páginas. Se deja el nombre de la landing (decisión de Héctor) y dentro va «La guía completa GM 2027».
+    // El PDF se abre desde la página de gracias.
     slug: "gm2027",
+    marca: "hector",
+    etiqueta: "Guía gratuita en PDF",
+    titulo: "La guía del GM con Claude 2027",
+    subtitulo:
+      "10 capítulos, 50 prompts y 20 asistentes para llevar el hotel con Claude en 2027. Cada capítulo acaba con los prompts y una plantilla que puedes usar el mismo día.",
+    incluye: [
+      "Cierre de mes, turnos del equipo y reuniones",
+      "Mensajes al huésped, carta y room service y experiencias",
+      "Reseñas y venta directa, con menos dependencia de Booking",
+      "20 asistentes listos y tu plan de 30 días",
+    ],
+    destino: "/gm2027/la-guia-del-gm-con-claude-2027.pdf",
+    cta: "Abrir la guía en PDF",
+  },
+  {
+    // Post GUÍA GM (para el miércoles 30-dic-2026), calco de «The HR Guide to Claude 2027». El PDF se abre desde la página de gracias.
+    slug: "guia-gm",
     marca: "hector",
     etiqueta: "Guía gratuita en PDF",
     titulo: "La guía del GM con Claude 2027",
@@ -677,7 +695,7 @@ export const RECURSOS: Recurso[] = [
       "Reseñas, huéspedes que repiten y el informe a la propiedad",
       "Huéspedes extranjeros, con los mensajes de recepción traducidos",
     ],
-    destino: "/gm2027/la-guia-del-gm-con-claude-2027.pdf",
+    destino: "/guia-gm/la-guia-del-gm-con-claude-2027.pdf",
     cta: "Descargar la guía en PDF",
   },
   // Plantilla: copia este bloque, cambia el slug, el título y el enlace, y ya
