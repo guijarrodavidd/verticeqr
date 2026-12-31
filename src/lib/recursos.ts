@@ -566,6 +566,23 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir el agente",
   },
   {
+    // Recurso del post DIRIGIR (31-dic-2026, clon de «The Complete Claude Sales Department»): 48 skills, guías y plantillas en 6 bloques.
+    slug: "dirigir",
+    marca: "hector",
+    etiqueta: "Recurso gratuito",
+    titulo: "La dirección completa de tu hotel · 48 skills de Claude",
+    subtitulo:
+      "48 skills, guías y plantillas para dirigir tu hotel con Claude, ordenadas como lo vives: el cierre de cada mes, la semana de lunes a viernes, lo que te piden los dueños y el equipo. Cada una con su prompt para copiar, lo que le pasas, lo que te devuelve y lo que tienes que revisar tú.",
+    incluye: [
+      "Cierre de mes, desviaciones, presupuesto del año e informe para los dueños",
+      "La semana del director, del lunes a las 8:00 al viernes a las 16:00",
+      "La reunión trimestral, la obra que justificar, las tarifas y el plan del año",
+      "Asistentes, 50 prompts para pegar hoy, plantillas y un plan de 4 semanas para empezar",
+    ],
+    destino: "/dirigir",
+    cta: "Abrir las 48",
+  },
+  {
     // Recurso del post 50 (27-dic-2026, clon del «McKinsey en 50 compétences Claude» con los Reyes Magos): 50 skills de finanzas en 5 bloques.
     slug: "finanzas",
     marca: "hector",
