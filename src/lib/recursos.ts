@@ -566,6 +566,23 @@ export const RECURSOS: Recurso[] = [
     cta: "Abrir el agente",
   },
   {
+    // Recurso del post APRENDE (1-ene-2027, rueda de «Your Claude VP of Sales»): curso de 40 lecciones en 10 módulos.
+    slug: "aprende",
+    marca: "hector",
+    etiqueta: "Curso gratuito",
+    titulo: "Aprende Claude para tu hotel · 40 lecciones",
+    subtitulo:
+      "40 lecciones en 10 módulos, desde la primera vez que abres Claude hasta tener agentes que trabajan solos. Cada lección te deja hecho algo de tu hotel, con los pasos, el prompt listo para pegar y lo que tienes que revisar tú.",
+    incluye: [
+      "Primeros pasos y tu hotel en Claude: la ficha, tus instrucciones y tu tono",
+      "Lo que pide la propiedad y el cierre de mes en una página",
+      "Vender más, menos Booking, turnos y equipo, partes y correos",
+      "Tu primera skill, tu primer agente y las tareas que se hacen solas",
+    ],
+    destino: "/aprende",
+    cta: "Abrir las 40 lecciones",
+  },
+  {
     // Recurso del post DIRIGIR (31-dic-2026, clon de «The Complete Claude Sales Department»): 48 skills, guías y plantillas en 6 bloques.
     slug: "dirigir",
     marca: "hector",
